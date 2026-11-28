@@ -1,0 +1,86 @@
+[
+  {
+    "job_id": "01_exp0_a0_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s0_direct_y100",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 900,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for A0 (t4_instinct_s0_direct_y100)"
+  },
+  {
+    "job_id": "02_exp0_a0_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s0_direct_y100"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for A0 (t4_instinct_s0_direct_y100)"
+  },
+  {
+    "job_id": "03_exp0_a1_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s1_direct_y100",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 1100,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for A1 (t4_instinct_s1_direct_y100)"
+  },
+  {
+    "job_id": "04_exp0_a1_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s1_direct_y100"
+    ],
+    "est_sec": 300,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for A1 (t4_instinct_s1_direct_y100)"
+  },
+  {
+    "job_id": "05_exp0_a2_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s2_direct_y100",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 1150,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for A2 (t4_instinct_s2_direct_y100)"
+  },
+  {
+    "job_id": "06_exp0_a2_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s2_direct_y100"
+    ],
+    "est_sec": 310,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for A2 (t4_instinct_s2_direct_y100)"
+  },
+  {
+    "job_id": "07_exp0_a3_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s3_direct_y100",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 1100,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for A3 (t4_instinct_s3_direct_y100)"
+  },
+  {
+    "job_id": "08_exp0_a3_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s3_direct_y100"
+    ],
+    "est_sec": 300,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for A3 (t4_instinct_s3_direct_y100)"
+  }
+]

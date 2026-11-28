@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":8.001771231,"data":"gpus 2\n"}
+,{"stream_name":"stdout","time":13.633285185,"data":"gpugpu  0 1 results/era_diag/inputs_d.log results/era_diag/inputs_e.log exit 0exit\n"}
+,{"stream_name":"stdout","time":13.633321823,"data":" 0\n"}
+,{"stream_name":"stdout","time":5750.712728048,"data":"gpu 1 results/era_diag/t4_instinct_s1_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":5998.54100275,"data":"gpu 1 results/era_diag/age_t4_instinct_s1_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":6315.645912644,"data":"gpu 1 results/era_diag/why_no_give_t4_instinct_s1_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":7248.855252957,"data":"gpu 1 results/era_diag/t4_instinct_s1_direct_y25_eval.log exit 0\n"}
+,{"stream_name":"stdout","time":17905.134685161,"data":"gpu 1 results/era_diag/t4_instinct_direct_y100_t4.log exit 0\n"}
+,{"stream_name":"stdout","time":18148.555599056,"data":"gpu 1 results/era_diag/age_t4_instinct_direct_y100_t4.log exit 0\n"}
+,{"stream_name":"stdout","time":18429.864822832,"data":"gpu 1 results/era_diag/why_no_give_t4_instinct_direct_y100_t4.log exit 0\n"}
+,{"stream_name":"stdout","time":19361.53461294,"data":"gpu 1 results/era_diag/t4_instinct_direct_y100_t4_eval.log exit 0\n"}
+,{"stream_name":"stdout","time":25732.678785448,"data":"gpu 0 results/era_diag/t4_instinct_s1_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":26028.583756627,"data":"gpu 0 results/era_diag/age_t4_instinct_s1_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":26439.44562955,"data":"gpu 0 results/era_diag/why_no_give_t4_instinct_s1_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":27502.294638609,"data":"gpu 0 results/era_diag/t4_instinct_s1_direct_y100_eval.log exit 0\n"}
+,{"stream_name":"stderr","time":27504.955146173,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27504.955173856,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27505.257857368,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27505.25789189,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27506.156639122,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27507.13792749,"data":"[NbConvertApp] Writing 578720 bytes to __results__.html\n"}
+]

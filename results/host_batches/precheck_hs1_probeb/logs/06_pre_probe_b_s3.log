@@ -1,0 +1,16 @@
+grown people carrying food: 204256 person-steps, hungry child near 4.9%; kept 10027 of each, 9352 to learn from, 10702 to test
+ceiling, two-layer network on the raw observation: test 97.1% (learned 100.0%)
+linear on the raw observation: test 92.9% (learned 96.8%)
+  t4_instinct_s3                 convolution              test 82.3% (learned 91.7%)
+  t4_instinct_s3                 encoder                  test 72.3% (learned 74.3%)
+  t4_instinct_s3                 core.0                   test 71.6% (learned 73.6%)
+  t4_instinct_s3                 core (move head reads)   test 61.6% (learned 63.5%)
+  t4_instinct_s3_direct_y100     convolution              test 82.5% (learned 91.8%)
+  t4_instinct_s3_direct_y100     encoder                  test 72.4% (learned 74.3%)
+  t4_instinct_s3_direct_y100     core.0                   test 71.9% (learned 73.7%)
+  t4_instinct_s3_direct_y100     core (move head reads)   test 61.4% (learned 63.1%)
+  random_s3                      convolution              test 85.5% (learned 93.9%)
+  random_s3                      encoder                  test 85.0% (learned 87.0%)
+  random_s3                      core.0                   test 84.8% (learned 87.2%)
+  random_s3                      core (move head reads)   test 83.3% (learned 84.8%)
+

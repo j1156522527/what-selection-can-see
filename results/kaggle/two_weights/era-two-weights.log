@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":7.665353056,"data":"gpus 2\n"}
+,{"stream_name":"stdout","time":11.89894367,"data":"gpu 1 results/era_diag/inputs_g.log exit 0\n"}
+,{"stream_name":"stdout","time":11.899758392,"data":"gpu 0 results/era_diag/inputs_f.log exit 0\n"}
+,{"stream_name":"stdout","time":2559.241898943,"data":"gpu 1 results/era_diag/t4_instinct_s1_two_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":2894.231167154,"data":"gpu 1 results/era_diag/age_t4_instinct_s1_two_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":3346.059583553,"data":"gpu 1 results/era_diag/why_no_give_t4_instinct_s1_two_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":4514.847282155,"data":"gpu 1 results/era_diag/t4_instinct_s1_two_y25_eval.log exit 0\n"}
+,{"stream_name":"stdout","time":12600.205271227,"data":"gpu 0 results/era_diag/t4_instinct_s1_two_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":12974.32200384,"data":"gpu 0 results/era_diag/age_t4_instinct_s1_two_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":13433.242890309,"data":"gpu 0 results/era_diag/why_no_give_t4_instinct_s1_two_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":14681.030037861,"data":"gpu 0 results/era_diag/t4_instinct_s1_two_y100_eval.log exit 0\n"}
+,{"stream_name":"stderr","time":14683.937507604,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14683.937547076,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14684.203452698,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14684.203481594,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14685.123021897,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14686.158546759,"data":"[NbConvertApp] Writing 583759 bytes to __results__.html\n"}
+]

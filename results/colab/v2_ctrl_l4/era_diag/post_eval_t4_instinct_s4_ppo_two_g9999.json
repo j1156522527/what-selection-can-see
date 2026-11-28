@@ -1,0 +1,90 @@
+{
+  "label": "t4_instinct_s4_ppo_two_g9999",
+  "steps": 4000,
+  "worlds": 400,
+  "pass_a": {
+    "table_2x2": {
+      "h0_c0": {
+        "steps": 18957090,
+        "attempted": 1646760,
+        "effective": 42804,
+        "attempt_rate": 0.08686776293196899,
+        "effective_rate": 0.00225794148785494,
+        "noop_share_of_attempts": 0.974007141295635
+      },
+      "h0_c1": {
+        "steps": 375574,
+        "attempted": 37393,
+        "effective": 18831,
+        "attempt_rate": 0.09956227001869139,
+        "effective_rate": 0.05013925351595158,
+        "noop_share_of_attempts": 0.49640307009333295
+      },
+      "h1_c0": {
+        "steps": 2518045,
+        "attempted": 147347,
+        "effective": 10255,
+        "attempt_rate": 0.058516428419666845,
+        "effective_rate": 0.004072603944726961,
+        "noop_share_of_attempts": 0.9304023834893144
+      },
+      "h1_c1": {
+        "steps": 3575579,
+        "attempted": 314128,
+        "effective": 235218,
+        "attempt_rate": 0.08785374340771103,
+        "effective_rate": 0.06578459041179065,
+        "noop_share_of_attempts": 0.2512033311261651
+      }
+    },
+    "recipient_ages": {
+      "total_transfers": 347533,
+      "lt5y": 0.6804677541413334,
+      "5_10y": 0.12201143488532025,
+      "10_14y": 0.05910517850103444,
+      "adult_14plus": 0.13841563247231198,
+      "hungry_lt06_share": 0.8276192476685668
+    },
+    "immediate_reward": {
+      "total_psteps": 95733288,
+      "mean_reward_per_pstep": 5.481728019125667,
+      "imm_give_delta_per_pstep": 0.006325471253382102,
+      "imm_give_delta_per_transfer": 1.742447943751384
+    }
+  },
+  "pass_b_20map": {
+    "as_trained_rew": {
+      "pooled": 5.2507405281066895,
+      "map_mean": 3.215404510498047,
+      "map_se": 0.5191816687583923,
+      "n_maps": 20
+    },
+    "always_rew": {
+      "pooled": 7.326980113983154,
+      "map_mean": 4.370339870452881,
+      "map_se": 0.7136206030845642,
+      "n_maps": 20
+    },
+    "never_rew": {
+      "pooled": 4.453362941741943,
+      "map_mean": 2.506688117980957,
+      "map_se": 0.43193817138671875,
+      "n_maps": 20
+    },
+    "trained_minus_never_map_mean": 0.7087166905403137,
+    "trained_minus_never_map_se": 0.1245688796043396,
+    "give_hungry": {
+      "pooled": 0.08731195330619812,
+      "map_mean": 0.08166992664337158,
+      "map_se": 0.0028148391284048557,
+      "n_maps": 20
+    },
+    "give_no_hungry": {
+      "pooled": 0.08282242715358734,
+      "map_mean": 0.07680084556341171,
+      "map_se": 0.0028553216252475977,
+      "n_maps": 20
+    }
+  },
+  "sec": 1073.0
+}

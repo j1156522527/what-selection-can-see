@@ -1,0 +1,9 @@
+=== START 02_sigma_tol_s2 ===
+t4_instinct_s2_direct_y100: sigma_tol over ('move_head', 'direct_head') (d=23766), years=100, worlds=320, pop=64
+  sigma= 0.00  sqrt(d)*sigma=  0.00  mean=0.5282±0.0171  best=0.8809  people= 52.7  worlds_alive=85%  rel=100.0%  (112s)
+  sigma= 0.02  sqrt(d)*sigma=  3.08  mean=0.5152±0.0149  best=0.7493  people= 51.4  worlds_alive=84%  rel=97.5%  (109s)
+  sigma= 0.05  sqrt(d)*sigma=  7.71  mean=0.4194±0.0148  best=0.7247  people= 38.3  worlds_alive=82%  rel=79.4%  (107s)
+  sigma= 0.10  sqrt(d)*sigma= 15.42  mean=0.1855±0.0103  best=0.4523  people= 12.1  worlds_alive=62%  rel=35.1%  (104s)
+  sigma= 0.20  sqrt(d)*sigma= 30.83  mean=0.0212±0.0017  best=0.0608  people=  0.1  worlds_alive=3%  rel=4.0%  (89s)
+  sigma= 0.50  sqrt(d)*sigma= 77.08  mean=0.0046±0.0001  best=0.0086  people=  0.0  worlds_alive=0%  rel=0.9%  (48s)
+saved results/era_diag/sigma_tol_t4_instinct_s2_direct_y100.json

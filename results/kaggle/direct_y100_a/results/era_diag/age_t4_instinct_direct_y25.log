@@ -1,0 +1,54 @@
+
+========== t4_instinct_direct_y25: 4000 steps, births 15369
+deaths 21402
+ world under 25 years old
+   under 5  born     {'hunger': 3041, 'illness': 1525, 'old age': 0, 'other': 0}  share of all deaths 21.3%
+   5-9      born     {'hunger': 186, 'illness': 30, 'old age': 0, 'other': 0}  share of all deaths 1.0%
+   10-13    born     {'hunger': 4, 'illness': 33, 'old age': 0, 'other': 5}  share of all deaths 0.2%
+   adult    founder  {'hunger': 19, 'illness': 44, 'old age': 0, 'other': 7}  share of all deaths 0.3%
+   adult    born     {'hunger': 1, 'illness': 15, 'old age': 0, 'other': 4}  share of all deaths 0.1%
+   fading   founder  {'hunger': 992, 'illness': 528, 'old age': 4650, 'other': 311}  share of all deaths 30.3%
+   fading   born     {'hunger': 0, 'illness': 28, 'old age': 16, 'other': 30}  share of all deaths 0.3%
+ older worlds
+   under 5  born     {'hunger': 3383, 'illness': 2699, 'old age': 0, 'other': 0}  share of all deaths 28.4%
+   5-9      born     {'hunger': 200, 'illness': 141, 'old age': 0, 'other': 0}  share of all deaths 1.6%
+   10-13    born     {'hunger': 2, 'illness': 114, 'old age': 0, 'other': 3}  share of all deaths 0.6%
+   adult    born     {'hunger': 4, 'illness': 92, 'old age': 0, 'other': 24}  share of all deaths 0.6%
+   fading   born     {'hunger': 8, 'illness': 287, 'old age': 2772, 'other': 204}  share of all deaths 15.3%
+ deaths before 14 per birth 0.74, before 5 per birth 0.69
+ of hunger deaths: still carrying food 2.9%, a plant on their cell or in view on the last step 92.3%
+ adult hunger deaths within 5 years of having a child 14.4%
+ parents below .5 fed right after a birth 73.4% of 30625
+hunger, share of living steps by age band
+  under 5    818859 steps  fed<.25 71%  .25-.6 28%  >=.6 0%
+  5-9        327840 steps  fed<.25 43%  .25-.6 49%  >=.6 8%
+  10-13      243194 steps  fed<.25 2%  .25-.6 22%  >=.6 76%
+  adult      255843 steps  fed<.25 2%  .25-.6 20%  >=.6 78%
+  fading    1335503 steps  fed<.25 7%  .25-.6 21%  >=.6 72%
+food won per living step (both foods; a full-grown adult uses 0.075)
+  under 5 0.011  5-9 0.058  10-13 0.095  adult 0.113  fading 0.088
+what is around, by hunger (grown people)
+  fed<.25  on plant 22%  plant in view 52%  no plant in view 25%
+  .25-.6   on plant 33%  plant in view 60%  no plant in view 7%
+  >=.6     on plant 32%  plant in view 67%  no plant in view 2%
+what grown people do, by hunger and what is around
+  fed<.25  on plant             20800  {'gather': '99%'}
+  fed<.25  plant in view        48436  {'N': '22%', 'S': '21%', 'W': '21%', 'E': '25%', 'gather': '9%'}
+  fed<.25  no plant in view     23419  {'N': '11%', 'S': '17%', 'W': '13%', 'E': '17%', 'gather': '30%', 'birth': '7%', 'materials': '2%'}
+  .25-.6   on plant            110906  {'W': '2%', 'gather': '91%', 'birth': '2%'}
+  .25-.6   plant in view       202429  {'N': '23%', 'S': '19%', 'W': '20%', 'E': '21%', 'gather': '12%', 'birth': '3%'}
+  .25-.6   no plant in view     21955  {'N': '12%', 'S': '13%', 'W': '8%', 'E': '15%', 'gather': '51%'}
+  >=.6     on plant            368751  {'N': '5%', 'S': '3%', 'W': '5%', 'E': '3%', 'gather': '72%', 'birth': '7%', 'seize': '2%'}
+  >=.6     plant in view       777075  {'N': '18%', 'S': '18%', 'W': '15%', 'E': '17%', 'gather': '17%', 'birth': '11%'}
+  >=.6     no plant in view     17575  {'N': '11%', 'S': '11%', 'W': '7%', 'E': '13%', 'gather': '56%'}
+what children of 5-13 do when hungry
+  {'N': '13%', 'S': '14%', 'W': '14%', 'E': '16%', 'gather': '37%', 'birth': '3%'}
+what children under 5 do when hungry
+  {'N': '19%', 'S': '12%', 'W': '16%', 'E': '13%', 'gather': '26%', 'birth': '8%', 'seize': '2%'}
+walking to the nearest plant in view, by hunger: fed<.25 46.3% of 591825  .25-.6 45.8% of 529265  >=.6 36.2% of 914863
+  grown people: fed<.25 73.0% of 48436  .25-.6 60.1% of 202429  >=.6 37.5% of 777075
+  children under 14: fed<.25 44.0% of 543389  .25-.6 36.9% of 326836  >=.6 29.3% of 137788
+grown people beside a hungry child: 135394 steps, with food 79.7%, gave when they had food 0.4%
+hungry children: 1116487 steps, group member on or beside their cell 13.4%
+gathering on a plant blocked as guarded foreign land 0.2%
+mean carried food 0.32, stored food per group 0.00

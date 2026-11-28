@@ -1,0 +1,14 @@
+[
+ [
+  ["results/era_diag/inputs_a.log", "experiments/kaggle_inputs.py"],
+  ["results/era_diag/t4_instinct_direct_y100.log", "experiments/era_evolve.py", "--generations", "50", "--years", "100", "--sigma", "0.02", "--start-from", "results/era_diag/t4_instinct.pt", "--direct", "--evolve", "move_head,direct_head", "--weight-decay", "0", "--out", "t4_instinct_direct_y100"]
+ ],
+ [
+  ["results/era_diag/inputs_b.log", "experiments/kaggle_inputs.py"],
+  ["results/era_diag/t4_instinct_direct_y25.log", "experiments/era_evolve.py", "--generations", "100", "--years", "25", "--sigma", "0.02", "--start-from", "results/era_diag/t4_instinct.pt", "--direct", "--evolve", "move_head,direct_head", "--weight-decay", "0", "--out", "t4_instinct_direct_y25"],
+  ["results/era_diag/age_t4_instinct_direct_y25.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_direct_y25"],
+  ["results/era_diag/why_no_give_t4_instinct_direct_y25.log", "experiments/why_no_give.py", "t4_instinct_direct_y25"],
+  ["results/era_diag/why_no_give_25y_t4_instinct_direct_y25.log", "experiments/why_no_give.py", "t4_instinct_direct_y25", "--steps", "400"],
+  ["results/era_diag/t4_instinct_direct_y25_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_direct_y25.pt"]
+ ]
+]

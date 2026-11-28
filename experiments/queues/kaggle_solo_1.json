@@ -1,0 +1,10 @@
+[
+ [
+  ["results/era_diag/t4_instinct_solo.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--solo", "--out", "t4_instinct_solo"],
+  ["results/era_diag/why_hungry_t4_instinct_solo.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_solo"]
+ ],
+ [
+  ["results/era_diag/t4_instinct.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--out", "t4_instinct"],
+  ["results/era_diag/why_hungry_t4_instinct.log", "experiments/why_hungry.py", "--instinct", "t4_instinct"]
+ ]
+]

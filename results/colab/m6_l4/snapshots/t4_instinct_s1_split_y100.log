@@ -1,0 +1,16 @@
+=== START 01_t4_instinct_s1_split_y100 ===
+evolving EvolveConfig(maps=('coast_plain_arid', 'coast_plain_cold', 'coast_plain_belts', 'coast_divided_temperate', 'coast_basin_tropical', 'inland_sea_plain_temperate', 'inland_sea_divided_arid', 'inland_sea_divided_tropical', 'inland_sea_basin_cold', 'inland_sea_basin_belts', 'islands_plain_tropical', 'islands_plain_belts', 'islands_divided_cold', 'islands_basin_temperate', 'islands_basin_arid', 'lake_plain_temperate', 'lake_plain_tropical', 'lake_divided_belts', 'lake_basin_arid', 'lake_basin_cold'), copies=32, population=64, sigma=0.5, lr=0.1, weight_decay=0.0, years=100, generations=40, hidden=256, critic_hidden=256, instinct=True, start_from='results/era_diag/t4_instinct_s1_direct_y100.pt', evolve=('direct_head.weight[16][-2]', 'direct_head.weight[16][-1]', 'direct_head.bias[16]'), cue_evolve=(), cue_sigma=0.0, cue_lr=0.0, direct=True, cue=False, fake_cue=False, split_cues=True, distractors=0, plant=False, starving=False, save_to='results/era_diag/t4_instinct_s1_split_y100', resume='', seed=1, chunk=16)
+  generation    1 centre 0.583 mean 0.507 best 0.674 people   47.8 worlds alive 88% 183s peak 3.9GB
+  generation    2 centre 0.538 mean 0.519 best 0.759 people   49.0 worlds alive 89% 184s peak 3.9GB
+  generation    3 centre 0.483 mean 0.526 best 0.767 people   49.6 worlds alive 90% 185s peak 3.9GB
+  generation    4 centre 0.600 mean 0.533 best 0.753 people   49.8 worlds alive 88% 185s peak 3.9GB
+  generation    5 centre 0.464 mean 0.525 best 0.806 people   49.2 worlds alive 88% 186s peak 3.9GB
+  generation    6 centre 0.442 mean 0.547 best 0.807 people   52.0 worlds alive 87% 189s peak 4.2GB
+  generation    7 centre 0.510 mean 0.560 best 0.789 people   53.3 worlds alive 89% 188s peak 4.2GB
+  generation    8 centre 0.500 mean 0.585 best 0.824 people   55.7 worlds alive 91% 190s peak 4.2GB
+  generation    9 centre 0.579 mean 0.572 best 0.872 people   55.1 worlds alive 92% 191s peak 4.2GB
+  generation   10 centre 0.621 mean 0.583 best 0.909 people   56.4 worlds alive 91% 192s peak 4.2GB
+  generation   11 centre 0.603 mean 0.590 best 0.844 people   57.1 worlds alive 93% 190s peak 4.2GB
+  generation   12 centre 0.741 mean 0.602 best 0.822 people   59.3 worlds alive 91% 191s peak 4.2GB
+  generation   13 centre 0.574 mean 0.612 best 0.904 people   60.4 worlds alive 90% 195s peak 4.2GB
+  generation   14 centre 0.714 mean 0.602 best 0.935 people   60.7 worlds alive 91% 194s peak 4.2GB

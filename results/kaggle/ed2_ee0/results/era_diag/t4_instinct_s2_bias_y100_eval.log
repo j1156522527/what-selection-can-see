@@ -1,0 +1,114 @@
+capacity estimate: people one map can feed from wild plants alone, year round, perfect harvest
+  coast_plain_arid               plant cells 4225 rate 0.0044 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_cold               plant cells 4575 rate 0.0041 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_belts              plant cells 5587 rate 0.0080 plants/step 33.52 staple feeds    168 protein feeds    168
+  coast_divided_temperate        plant cells 8968 rate 0.0080 plants/step 53.81 staple feeds    269 protein feeds    269
+  coast_basin_tropical           plant cells 7971 rate 0.0120 plants/step 95.65 staple feeds    478 protein feeds    478
+  inland_sea_plain_temperate     plant cells 8397 rate 0.0080 plants/step 50.38 staple feeds    252 protein feeds    252
+  inland_sea_divided_arid        plant cells 3663 rate 0.0051 plants/step 14.00 staple feeds     70 protein feeds     70
+  inland_sea_divided_tropical    plant cells 8159 rate 0.0120 plants/step 97.91 staple feeds    490 protein feeds    490
+  inland_sea_basin_cold          plant cells 5011 rate 0.0040 plants/step 15.03 staple feeds     75 protein feeds     75
+  inland_sea_basin_belts         plant cells 7535 rate 0.0080 plants/step 45.21 staple feeds    226 protein feeds    226
+  islands_plain_tropical         plant cells 4296 rate 0.0120 plants/step 51.55 staple feeds    258 protein feeds    258
+  islands_plain_belts            plant cells 2886 rate 0.0080 plants/step 17.32 staple feeds     87 protein feeds     87
+  islands_divided_cold           plant cells 2193 rate 0.0085 plants/step 14.00 staple feeds     70 protein feeds     70
+  islands_basin_temperate        plant cells 4240 rate 0.0080 plants/step 25.44 staple feeds    127 protein feeds    127
+  islands_basin_arid             plant cells 1856 rate 0.0101 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_plain_temperate           plant cells 10736 rate 0.0080 plants/step 64.42 staple feeds    322 protein feeds    322
+  lake_plain_tropical            plant cells 10638 rate 0.0120 plants/step 127.66 staple feeds    638 protein feeds    638
+  lake_divided_belts             plant cells 7269 rate 0.0080 plants/step 43.61 staple feeds    218 protein feeds    218
+  lake_basin_arid                plant cells 4435 rate 0.0042 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_basin_cold                plant cells 5987 rate 0.0040 plants/step 17.96 staple feeds     90 protein feeds     90
+
+== random actions: 4000 steps ==
+people per world 11.8 (start 28), worlds ended 2642, mean world life 119
+people per world in the last quarter of the run 11.7
+mean fed staple 0.12 protein 0.25, wild plants per world 2465
+death causes {'both foods': '50%', 'no staple': '43%', 'illness': '5%', 'other': '1%', 'old age': '1%'} deaths 86962 mean age at death 306.0
+deaths by season {'summer': 69549, 'winter': 17413}
+by group {'farm': 37127, 'fish': 24958, 'herd': 24877}
+actions {'N': '6%', 'S': '6%', 'W': '6%', 'E': '6%', 'gather': '6%', 'work': '6%', 'plant': '6%', 'store': '6%', 'eat': '6%', 'teach': '6%', 'birth': '6%', 'take': '6%', 'watch': '6%', 'seize': '6%', 'trade': '6%', 'materials': '6%', 'give': '6%'}
+chose birth when able, by group size {'under 10': '5.9% of 212671', '10-24': '0.0% of 0', '25+': '0.0% of 0'}
+energy era mean 0.00 max 0
+era mean 0.01 max 1, technologies known per world 1.2, fields per world 0.0, herds per world 0.0, land held per world 472 cells
+what each civilisation lives on (fruit, crop, fish, game, herd): {'farm': [13707, 0, 3711, 836, 0], 'fish': [5044, 0, 14384, 802, 0], 'herd': [8918, 0, 141, 19220, 0]}
+labour {'idle': 0.74, 'made_nothing': 0.621, 'only_took': 0.001, 'food_gini': 0.511, 'specialists': 1.0, 'raids': 0.0, 'trades': 0.0, 'cooked_share': 0.0} effect {'gather': '30%', 'work': '19%', 'plant': '0%', 'store': '48%', 'eat': '0%', 'teach': '0%', 'birth': '5%', 'take': '46%', 'watch': '0%', 'seize': '100%', 'trade': '0%', 'materials': '89%', 'give': '0%'}
+ended by map:
+   1 coast_plain_arid               132
+   2 coast_plain_cold               135
+   3 coast_plain_belts              130
+   4 coast_divided_temperate        127
+   5 coast_basin_tropical           128
+   6 inland_sea_plain_temperate     137
+   7 inland_sea_divided_arid        128
+   8 inland_sea_divided_tropical    127
+   9 inland_sea_basin_cold          131
+  10 inland_sea_basin_belts         130
+  11 islands_plain_tropical         133
+  12 islands_plain_belts            139
+  13 islands_divided_cold           139
+  14 islands_basin_temperate        127
+  15 islands_basin_arid             131
+  16 lake_plain_temperate           133
+  17 lake_plain_tropical            129
+  18 lake_divided_belts             135
+  19 lake_basin_arid                135
+  20 lake_basin_cold                136
+
+== random actions, no restart: worlds still going at 25, 50, 100, 150, 200, 250 years ['0%', '0%', '0%', '0%', '0%', '0%']; median life 7 years; people in the worlds left 0.0
+
+== hand-written forager: 4000 steps ==
+people per world 81.7 (start 28), worlds ended 26, mean world life 971
+people per world in the last quarter of the run 108.4
+mean fed staple 0.67 protein 0.63, wild plants per world 3170
+death causes {'illness': '42%', 'old age': '28%', 'no staple': '19%', 'both foods': '7%', 'other': '3%', 'no protein': '1%'} deaths 123642 mean age at death 206.0
+deaths by season {'summer': 108946, 'winter': 14696}
+by group {'farm': 66198, 'fish': 21417, 'herd': 36027}
+actions {'N': '17%', 'S': '17%', 'W': '15%', 'E': '15%', 'gather': '26%', 'work': '0%', 'plant': '0%', 'store': '0%', 'eat': '7%', 'teach': '0%', 'birth': '1%', 'take': '0%', 'watch': '0%', 'seize': '0%', 'trade': '0%', 'materials': '0%', 'give': '2%'}
+chose birth when able, by group size {'under 10': '7.1% of 143047', '10-24': '12.0% of 182062', '25+': '11.7% of 1127573'}
+energy era mean 0.00 max 0
+era mean 0.00 max 0, technologies known per world 1.0, fields per world 0.0, herds per world 0.0, land held per world 229 cells
+what each civilisation lives on (fruit, crop, fish, game, herd): {'farm': [3381748, 0, 0, 0, 0], 'fish': [1066559, 0, 0, 0, 0], 'herd': [1830629, 0, 0, 0, 0]}
+labour {'idle': 0.075, 'made_nothing': 0.0, 'only_took': 0.0, 'food_gini': 0.131, 'specialists': 1.0, 'raids': 0.0, 'trades': 0.0, 'cooked_share': 0.0} effect {'gather': '92%', 'work': '0%', 'plant': '0%', 'store': '0%', 'eat': '100%', 'teach': '0%', 'birth': '79%', 'take': '0%', 'watch': '0%', 'seize': '0%', 'trade': '0%', 'materials': '0%', 'give': '79%'}
+ended by map:
+   1 coast_plain_arid               1
+   2 coast_plain_cold               2
+   3 coast_plain_belts              2
+   7 inland_sea_divided_arid        5
+   9 inland_sea_basin_cold          1
+  12 islands_plain_belts            1
+  13 islands_divided_cold           4
+  15 islands_basin_arid             8
+  19 lake_basin_arid                1
+  20 lake_basin_cold                1
+
+== hand-written forager, no restart: worlds still going at 25, 50, 100, 150, 200, 250 years ['98%', '85%', '84%', '82%', '82%', '82%']; median life 250 years; people in the worlds left 131.6
+
+training without memory person lambda 0.99 instinct stage from scratch
+no training: evaluating results/era_diag/t4_instinct_s2_bias_y100.pt
+
+training curve (lived M, people, reward, ended per rollout)
+
+== trained 0M: 4000 steps ==
+people per world 55.0 (start 28), worlds ended 15, mean world life 1236
+people per world in the last quarter of the run 78.3
+mean fed staple 0.53 protein 0.57, wild plants per world 4005
+death causes {'illness': '38%', 'no staple': '31%', 'old age': '25%', 'both foods': '3%', 'other': '2%', 'no protein': '0%'} deaths 97811 mean age at death 177.0
+deaths by season {'summer': 85720, 'winter': 12091}
+by group {'farm': 46493, 'fish': 24358, 'herd': 26960}
+actions {'N': '14%', 'S': '13%', 'W': '15%', 'E': '14%', 'gather': '31%', 'work': '0%', 'plant': '0%', 'store': '0%', 'eat': '0%', 'teach': '0%', 'birth': '9%', 'take': '0%', 'watch': '0%', 'seize': '0%', 'trade': '0%', 'materials': '0%', 'give': '2%'}
+chose birth when able, by group size {'under 10': '19.7% of 205064', '10-24': '21.8% of 308276', '25+': '22.1% of 962167'}
+energy era mean 0.00 max 0
+era mean 0.00 max 0, technologies known per world 1.1, fields per world 0.0, herds per world 0.0, land held per world 5680 cells
+what each civilisation lives on (fruit, crop, fish, game, herd): {'farm': [1954402, 0, 5521, 47764, 0], 'fish': [1055899, 0, 3145, 21791, 0], 'herd': [1164335, 0, 2390, 33407, 0]}
+labour {'idle': 0.409, 'made_nothing': 0.0, 'only_took': 0.0, 'food_gini': 0.061, 'specialists': 1.0, 'raids': 314.0, 'trades': 0.0, 'cooked_share': 0.0} effect {'gather': '78%', 'work': '4%', 'plant': '0%', 'store': '0%', 'eat': '60%', 'teach': '0%', 'birth': '6%', 'take': '0%', 'watch': '41%', 'seize': '99%', 'trade': '0%', 'materials': '98%', 'give': '6%'}
+ended by map:
+   7 inland_sea_divided_arid        1
+   9 inland_sea_basin_cold          3
+  12 islands_plain_belts            3
+  13 islands_divided_cold           3
+  15 islands_basin_arid             1
+  19 lake_basin_arid                2
+  20 lake_basin_cold                2
+
+== trained 0M, no restart: worlds still going at 25, 50, 100, 150, 200, 250 years ['96%', '93%', '89%', '88%', '82%', '80%']; median life 250 years; people in the worlds left 95.2

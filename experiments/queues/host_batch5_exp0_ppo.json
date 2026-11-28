@@ -1,0 +1,107 @@
+[
+  {
+    "job_id": "01_exp0_ppo_s0_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 840,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for PPO s0 (t4_instinct)"
+  },
+  {
+    "job_id": "02_exp0_ppo_s0_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for PPO s0 (t4_instinct)"
+  },
+  {
+    "job_id": "03_exp0_ppo_s1_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s1",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 840,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for PPO s1 (t4_instinct_s1)"
+  },
+  {
+    "job_id": "04_exp0_ppo_s1_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s1"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for PPO s1 (t4_instinct_s1)"
+  },
+  {
+    "job_id": "05_exp0_ppo_s2_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s2",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 840,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for PPO s2 (t4_instinct_s2)"
+  },
+  {
+    "job_id": "06_exp0_ppo_s2_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s2"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for PPO s2 (t4_instinct_s2)"
+  },
+  {
+    "job_id": "07_exp0_ppo_s3_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s3",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 840,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for PPO s3 (t4_instinct_s3)"
+  },
+  {
+    "job_id": "08_exp0_ppo_s3_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s3"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for PPO s3 (t4_instinct_s3)"
+  },
+  {
+    "job_id": "09_exp0_ppo_s4_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s4",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 840,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for PPO s4 (t4_instinct_s4)"
+  },
+  {
+    "job_id": "10_exp0_ppo_s4_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s4"
+    ],
+    "est_sec": 240,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for PPO s4 (t4_instinct_s4)"
+  }
+]

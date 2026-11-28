@@ -1,0 +1,1917 @@
+[
+ {
+  "job_id": "01_t4_instinct_s4_cue_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.01",
+   "--seed",
+   "4",
+   "--start-from",
+   "results/era_diag/t4_instinct_s4.pt",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "move_head,direct_head",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s4_cue_y100",
+   "--resume",
+   "results/era_diag/t4_instinct_s4_cue_y100_state.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s4_cue_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 14167,
+  "colab_folder": "eb34_l4"
+ },
+ {
+  "job_id": "02_age_t4_instinct_s4_cue_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_cue_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s4_cue_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 251,
+  "colab_folder": "eb34_l4"
+ },
+ {
+  "job_id": "03_why_no_give_t4_instinct_s4_cue_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_cue_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s4_cue_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1277,
+  "colab_folder": "eb34_l4"
+ },
+ {
+  "job_id": "04_t4_instinct_s4_cue_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s4_cue_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s4_cue_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 873,
+  "colab_folder": "eb34_l4"
+ },
+ {
+  "job_id": "s1_01_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 974,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s1_02_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 243,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s1_03_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_l4_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1280,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s0_01_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--start-from",
+   "t4_instinct_s0_direct_y100",
+   "--seed",
+   "0",
+   "--out",
+   "t4_instinct_s0_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s0_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1144,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s0_02_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s0_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s0_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 224,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s0_03_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s0_ppo_two_g9999",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_l4_s0_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1073,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s2_01_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--start-from",
+   "t4_instinct_s2_direct_y100",
+   "--seed",
+   "2",
+   "--out",
+   "t4_instinct_s2_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s2_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 943,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s2_02_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s2_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s2_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 243,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s2_03_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s2_ppo_two_g9999",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_l4_s2_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1261,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s3_01_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--start-from",
+   "t4_instinct_s3_direct_y100",
+   "--seed",
+   "3",
+   "--out",
+   "t4_instinct_s3_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s3_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 953,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s3_02_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s3_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s3_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 236,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s3_03_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s3_ppo_two_g9999",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_l4_s3_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1182,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s4_01_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--start-from",
+   "t4_instinct_s4_direct_y100",
+   "--seed",
+   "4",
+   "--out",
+   "t4_instinct_s4_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s4_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 931,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s4_02_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_ppo_two_g9999"
+  ],
+  "log": "results/era_diag/f3_l4_s4_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 249,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "s4_03_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_l4_s4_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1237,
+  "colab_folder": "f3_l4"
+ },
+ {
+  "job_id": "01_f3_popart_s1_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1002,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "02_f3_popart_s1_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 251,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "03_f3_popart_s1_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999_popart",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_popart_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1307,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "04_f3_popart_s0_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s0_direct_y100",
+   "--seed",
+   "0",
+   "--out",
+   "t4_instinct_s0_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s0_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1204,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "05_f3_popart_s0_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s0_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s0_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 232,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "06_f3_popart_s0_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s0_ppo_two_g9999_popart",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_popart_s0_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1125,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "07_f3_popart_s2_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s2_direct_y100",
+   "--seed",
+   "2",
+   "--out",
+   "t4_instinct_s2_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s2_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 971,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "08_f3_popart_s2_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s2_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s2_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 254,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "09_f3_popart_s2_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s2_ppo_two_g9999_popart",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_popart_s2_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1335,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "10_f3_popart_s3_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s3_direct_y100",
+   "--seed",
+   "3",
+   "--out",
+   "t4_instinct_s3_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s3_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1019,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "11_f3_popart_s3_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s3_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s3_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 248,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "12_f3_popart_s3_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s3_ppo_two_g9999_popart",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_popart_s3_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1284,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "13_f3_popart_s4_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s4_direct_y100",
+   "--seed",
+   "4",
+   "--out",
+   "t4_instinct_s4_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s4_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1001,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "14_f3_popart_s4_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_ppo_two_g9999_popart"
+  ],
+  "log": "results/era_diag/f3_popart_s4_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 271,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "15_f3_popart_s4_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999_popart",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/f3_popart_s4_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1323,
+  "colab_folder": "f3_popart_l4"
+ },
+ {
+  "job_id": "01_t4_instinct_s2_m4b_y100_resume2",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.01",
+   "--seed",
+   "2",
+   "--start-from",
+   "results/era_diag/t4_instinct_s2_direct_y100.pt",
+   "--resume",
+   "results/era_diag/t4_instinct_s2_m4b_y100_state.pt",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "move_head,direct_head",
+   "--cue-evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--cue-sigma",
+   "0.5",
+   "--cue-lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s2_m4b_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_m4b_y100_resume2.log",
+  "status": "succeeded",
+  "elapsed_sec": 3153,
+  "colab_folder": "m4b_l4"
+ },
+ {
+  "job_id": "02_age_t4_instinct_s2_m4b_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s2_m4b_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s2_m4b_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 278,
+  "colab_folder": "m4b_l4"
+ },
+ {
+  "job_id": "03_why_no_give_t4_instinct_s2_m4b_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s2_m4b_y100",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s2_m4b_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1333,
+  "colab_folder": "m4b_l4"
+ },
+ {
+  "job_id": "04_t4_instinct_s2_m4b_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--trained-only",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s2_m4b_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_m4b_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 441,
+  "colab_folder": "m4b_l4"
+ },
+ {
+  "job_id": "01_t4_instinct_s1_m4b_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.01",
+   "--seed",
+   "1",
+   "--start-from",
+   "results/era_diag/t4_instinct_s1_direct_y100.pt",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "move_head,direct_head",
+   "--cue-evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--cue-sigma",
+   "0.5",
+   "--cue-lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s1_m4b_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_m4b_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 19759,
+  "colab_folder": "m4b_l4_partial"
+ },
+ {
+  "job_id": "02_age_t4_instinct_s1_m4b_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_m4b_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s1_m4b_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 271,
+  "colab_folder": "m4b_l4_partial"
+ },
+ {
+  "job_id": "03_why_no_give_t4_instinct_s1_m4b_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_m4b_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s1_m4b_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1340,
+  "colab_folder": "m4b_l4_partial"
+ },
+ {
+  "job_id": "04_t4_instinct_s1_m4b_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s1_m4b_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_m4b_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 911,
+  "colab_folder": "m4b_l4_partial"
+ },
+ {
+  "job_id": "05_t4_instinct_s2_m4b_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.01",
+   "--seed",
+   "2",
+   "--start-from",
+   "results/era_diag/t4_instinct_s2_direct_y100.pt",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "move_head,direct_head",
+   "--cue-evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--cue-sigma",
+   "0.5",
+   "--cue-lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s2_m4b_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_m4b_y100.log",
+  "status": "interrupted (resumed later)",
+  "elapsed_sec": null,
+  "colab_folder": "m4b_l4_partial"
+ },
+ {
+  "job_id": "01_t4_instinct_s1_split_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "40",
+   "--years",
+   "100",
+   "--sigma",
+   "0.5",
+   "--lr",
+   "0.1",
+   "--seed",
+   "1",
+   "--start-from",
+   "results/era_diag/t4_instinct_s1_direct_y100.pt",
+   "--direct",
+   "--split-cues",
+   "--evolve",
+   "direct_head.weight[16][-2],direct_head.weight[16][-1],direct_head.bias[16]",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "16",
+   "--out",
+   "t4_instinct_s1_split_y100",
+   "--resume",
+   "results/era_diag/t4_instinct_s1_split_y100_state.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 5153,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "02_age_t4_instinct_s1_split_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_split_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s1_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 266,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "03_why_no_give_t4_instinct_s1_split_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_split_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s1_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1308,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "04_t4_instinct_s1_split_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s1_split_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_split_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 863,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "05_t4_instinct_s1_dist_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "40",
+   "--years",
+   "100",
+   "--sigma",
+   "0.5",
+   "--lr",
+   "0.1",
+   "--seed",
+   "1",
+   "--start-from",
+   "results/era_diag/t4_instinct_s1_direct_y100.pt",
+   "--direct",
+   "--cue",
+   "--distractors",
+   "6",
+   "--evolve",
+   "direct_head.weight[16][-7],direct_head.weight[16][-6],direct_head.weight[16][-5],direct_head.weight[16][-4],direct_head.weight[16][-3],direct_head.weight[16][-2],direct_head.weight[16][-1],direct_head.bias[16]",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "16",
+   "--out",
+   "t4_instinct_s1_dist_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 8012,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "06_age_t4_instinct_s1_dist_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_dist_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s1_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 268,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "07_why_no_give_t4_instinct_s1_dist_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_dist_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s1_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1318,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "08_t4_instinct_s1_dist_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s1_dist_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_dist_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 881,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "09_t4_instinct_s2_split_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "40",
+   "--years",
+   "100",
+   "--sigma",
+   "0.5",
+   "--lr",
+   "0.1",
+   "--seed",
+   "2",
+   "--start-from",
+   "results/era_diag/t4_instinct_s2_direct_y100.pt",
+   "--direct",
+   "--split-cues",
+   "--evolve",
+   "direct_head.weight[16][-2],direct_head.weight[16][-1],direct_head.bias[16]",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "16",
+   "--out",
+   "t4_instinct_s2_split_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 7918,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "10_age_t4_instinct_s2_split_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s2_split_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s2_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 268,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "11_why_no_give_t4_instinct_s2_split_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s2_split_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s2_split_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1311,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "12_t4_instinct_s2_split_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s2_split_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_split_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 874,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "13_t4_instinct_s2_dist_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "40",
+   "--years",
+   "100",
+   "--sigma",
+   "0.5",
+   "--lr",
+   "0.1",
+   "--seed",
+   "2",
+   "--start-from",
+   "results/era_diag/t4_instinct_s2_direct_y100.pt",
+   "--direct",
+   "--cue",
+   "--distractors",
+   "6",
+   "--evolve",
+   "direct_head.weight[16][-7],direct_head.weight[16][-6],direct_head.weight[16][-5],direct_head.weight[16][-4],direct_head.weight[16][-3],direct_head.weight[16][-2],direct_head.weight[16][-1],direct_head.bias[16]",
+   "--weight-decay",
+   "0",
+   "--chunk",
+   "16",
+   "--out",
+   "t4_instinct_s2_dist_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 8187,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "14_age_t4_instinct_s2_dist_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s2_dist_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s2_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 264,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "15_why_no_give_t4_instinct_s2_dist_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s2_dist_y100"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s2_dist_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1339,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "16_t4_instinct_s2_dist_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s2_dist_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_dist_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 870,
+  "colab_folder": "m6_l4"
+ },
+ {
+  "job_id": "01_post_eval_m6_s1_split",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s1_split_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_m6_s1_split.log",
+  "status": "succeeded",
+  "elapsed_sec": 1133,
+  "colab_folder": "v2_ctrl_l4"
+ },
+ {
+  "job_id": "02_post_eval_m6_s1_dist",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s1_dist_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_m6_s1_dist.log",
+  "status": "succeeded",
+  "elapsed_sec": 1150,
+  "colab_folder": "v2_ctrl_l4"
+ },
+ {
+  "job_id": "03_post_eval_m6_s2_split",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s2_split_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_m6_s2_split.log",
+  "status": "succeeded",
+  "elapsed_sec": 1165,
+  "colab_folder": "v2_ctrl_l4"
+ },
+ {
+  "job_id": "04_post_eval_m6_s2_dist",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s2_dist_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_m6_s2_dist.log",
+  "status": "succeeded",
+  "elapsed_sec": 1184,
+  "colab_folder": "v2_ctrl_l4"
+ },
+ {
+  "job_id": "01_sigma_tol_s1",
+  "script": "sigma_tol_check.py",
+  "args": [
+   "t4_instinct_s1_direct_y100",
+   "--sigmas",
+   "0,0.02,0.05,0.1,0.2,0.5",
+   "--years",
+   "100",
+   "--copies",
+   "16",
+   "--population",
+   "64",
+   "--chunk",
+   "16"
+  ],
+  "log": "results/era_diag/sigma_tol_s1.log",
+  "status": "succeeded",
+  "elapsed_sec": 577,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "02_sigma_tol_s2",
+  "script": "sigma_tol_check.py",
+  "args": [
+   "t4_instinct_s2_direct_y100",
+   "--sigmas",
+   "0,0.02,0.05,0.1,0.2,0.5",
+   "--years",
+   "100",
+   "--copies",
+   "16",
+   "--population",
+   "64",
+   "--chunk",
+   "16"
+  ],
+  "log": "results/era_diag/sigma_tol_s2.log",
+  "status": "succeeded",
+  "elapsed_sec": 574,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "03_post_eval_d_s0",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s0_two_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_d_s0.log",
+  "status": "succeeded",
+  "elapsed_sec": 822,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "04_post_eval_d_s1",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s1_two_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_d_s1.log",
+  "status": "succeeded",
+  "elapsed_sec": 1126,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "05_post_eval_d_s2",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s2_two_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_d_s2.log",
+  "status": "succeeded",
+  "elapsed_sec": 1154,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "06_post_eval_d_s3",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s3_two_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_d_s3.log",
+  "status": "succeeded",
+  "elapsed_sec": 1009,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "07_post_eval_d_s4",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s4_two_y100",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_d_s4.log",
+  "status": "succeeded",
+  "elapsed_sec": 1154,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "08_post_eval_f3_s1",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_f3_s1.log",
+  "status": "succeeded",
+  "elapsed_sec": 1050,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "09_post_eval_f3_s4",
+  "script": "post_eval_details.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999",
+   "--steps",
+   "4000",
+   "--copies",
+   "20"
+  ],
+  "log": "results/era_diag/post_eval_f3_s4.log",
+  "status": "succeeded",
+  "elapsed_sec": 1075,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "10_m3b_200y_s0",
+  "script": "m3b_200y_binned.py",
+  "args": [
+   "t4_instinct_s0_direct_y100",
+   "--warmup-years",
+   "100",
+   "--years",
+   "100",
+   "--bin-years",
+   "25",
+   "--copies",
+   "32",
+   "--repeats",
+   "3",
+   "--chunk",
+   "1"
+  ],
+  "log": "results/era_diag/m3b_200y_s0.log",
+  "status": "succeeded",
+  "elapsed_sec": 991,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "11_m3b_200y_s1",
+  "script": "m3b_200y_binned.py",
+  "args": [
+   "t4_instinct_s1_direct_y100",
+   "--warmup-years",
+   "100",
+   "--years",
+   "100",
+   "--bin-years",
+   "25",
+   "--copies",
+   "32",
+   "--repeats",
+   "3",
+   "--chunk",
+   "1"
+  ],
+  "log": "results/era_diag/m3b_200y_s1.log",
+  "status": "succeeded",
+  "elapsed_sec": 1282,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "12_m3b_200y_s2",
+  "script": "m3b_200y_binned.py",
+  "args": [
+   "t4_instinct_s2_direct_y100",
+   "--warmup-years",
+   "100",
+   "--years",
+   "100",
+   "--bin-years",
+   "25",
+   "--copies",
+   "32",
+   "--repeats",
+   "3",
+   "--chunk",
+   "1"
+  ],
+  "log": "results/era_diag/m3b_200y_s2.log",
+  "status": "succeeded",
+  "elapsed_sec": 1326,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "13_m3b_200y_s3",
+  "script": "m3b_200y_binned.py",
+  "args": [
+   "t4_instinct_s3_direct_y100",
+   "--warmup-years",
+   "100",
+   "--years",
+   "100",
+   "--bin-years",
+   "25",
+   "--copies",
+   "32",
+   "--repeats",
+   "3",
+   "--chunk",
+   "1"
+  ],
+  "log": "results/era_diag/m3b_200y_s3.log",
+  "status": "succeeded",
+  "elapsed_sec": 1199,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "14_m3b_200y_s4",
+  "script": "m3b_200y_binned.py",
+  "args": [
+   "t4_instinct_s4_direct_y100",
+   "--warmup-years",
+   "100",
+   "--years",
+   "100",
+   "--bin-years",
+   "25",
+   "--copies",
+   "32",
+   "--repeats",
+   "3",
+   "--chunk",
+   "1"
+  ],
+  "log": "results/era_diag/m3b_200y_s4.log",
+  "status": "interrupted (resumed later)",
+  "elapsed_sec": null,
+  "colab_folder": "v2_ctrl_live"
+ },
+ {
+  "job_id": "01_t4_instinct_s1_two_y100_l4",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "40",
+   "--years",
+   "100",
+   "--sigma",
+   "0.5",
+   "--lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--seed",
+   "1",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--resume",
+   "results/era_diag/t4_instinct_s1_two_y100_l4_state.pt",
+   "--chunk",
+   "16",
+   "--out",
+   "t4_instinct_s1_two_y100_l4"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_two_y100_l4.log",
+  "status": "succeeded",
+  "elapsed_sec": 2775,
+  "colab_folder": "v2_ctrl_t4_live"
+ },
+ {
+  "job_id": "02_t4_instinct_s1_two_y100_l4_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--trained-only",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s1_two_y100_l4.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_two_y100_l4_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 421,
+  "colab_folder": "v2_ctrl_t4_live"
+ },
+ {
+  "job_id": "03_age_t4_instinct_s1_two_y100_l4",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_two_y100_l4"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s1_two_y100_l4.log",
+  "status": "succeeded",
+  "elapsed_sec": 265,
+  "colab_folder": "v2_ctrl_t4_live"
+ },
+ {
+  "job_id": "04_why_no_give_t4_instinct_s1_two_y100_l4",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_two_y100_l4",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s1_two_y100_l4.log",
+  "status": "interrupted (resumed later)",
+  "elapsed_sec": null,
+  "colab_folder": "v2_ctrl_t4_live"
+ },
+ {
+  "job_id": "01_g9999_popart_400m_s1_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999_popart_400m"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 264,
+  "colab_folder": "v2_f3ext_l4"
+ },
+ {
+  "job_id": "02_g9999_popart_400m_s1_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999_popart_400m",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1259,
+  "colab_folder": "v2_f3ext_l4"
+ },
+ {
+  "job_id": "03_g9999_popart_400m_s4_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "400e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s4_direct_y100",
+   "--seed",
+   "4",
+   "--out",
+   "t4_instinct_s4_ppo_two_g9999_popart_400m"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s4_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 4962,
+  "colab_folder": "v2_f3ext_l4"
+ },
+ {
+  "job_id": "04_g9999_popart_400m_s4_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_ppo_two_g9999_popart_400m"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s4_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 256,
+  "colab_folder": "v2_f3ext_l4"
+ },
+ {
+  "job_id": "05_g9999_popart_400m_s4_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999_popart_400m",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s4_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1271,
+  "colab_folder": "v2_f3ext_l4"
+ },
+ {
+  "job_id": "01_g9999_popart_mc_s1_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--lam",
+   "1.0",
+   "--copies",
+   "2",
+   "--minibatches",
+   "512",
+   "--rollout",
+   "1024",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999_popart_mc"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1628,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "02_g9999_popart_mc_s1_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999_popart_mc"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 249,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "03_g9999_popart_mc_s1_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999_popart_mc",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1345,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "04_g9999_popart_mc_s4_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--lam",
+   "1.0",
+   "--copies",
+   "2",
+   "--minibatches",
+   "512",
+   "--rollout",
+   "1024",
+   "--start-from",
+   "t4_instinct_s4_direct_y100",
+   "--seed",
+   "4",
+   "--out",
+   "t4_instinct_s4_ppo_two_g9999_popart_mc"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s4_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1429,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "05_g9999_popart_mc_s4_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_ppo_two_g9999_popart_mc"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s4_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 258,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "06_g9999_popart_mc_s4_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999_popart_mc",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_mc_s4_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1306,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "07_g9999_popart_lr3e3_s1_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--lr",
+   "3e-3",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999_popart_lr3e3"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1002,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "08_g9999_popart_lr3e3_s1_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999_popart_lr3e3"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 259,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "09_g9999_popart_lr3e3_s1_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999_popart_lr3e3",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1329,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "10_g9999_popart_lr3e3_s4_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--lr",
+   "3e-3",
+   "--start-from",
+   "t4_instinct_s4_direct_y100",
+   "--seed",
+   "4",
+   "--out",
+   "t4_instinct_s4_ppo_two_g9999_popart_lr3e3"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s4_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 983,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "11_g9999_popart_lr3e3_s4_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s4_ppo_two_g9999_popart_lr3e3"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s4_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 267,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "12_g9999_popart_lr3e3_s4_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s4_ppo_two_g9999_popart_lr3e3",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_lr3e3_s4_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1303,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "13_g9999_popart_ent05_s1_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "40e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--entropy",
+   "0.05",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999_popart_ent05"
+  ],
+  "log": "results/era_diag/g9999_popart_ent05_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 1015,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "14_g9999_popart_ent05_s1_hungry",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_ppo_two_g9999_popart_ent05"
+  ],
+  "log": "results/era_diag/g9999_popart_ent05_s1_hungry.log",
+  "status": "succeeded",
+  "elapsed_sec": 265,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "15_g9999_popart_ent05_s1_nogive5",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_ppo_two_g9999_popart_ent05",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/g9999_popart_ent05_s1_nogive5.log",
+  "status": "succeeded",
+  "elapsed_sec": 1319,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "16_g9999_popart_400m_s1_train",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "400e6",
+   "--trained-only",
+   "--instinct",
+   "--direct",
+   "--cue",
+   "--two-weights",
+   "--gamma",
+   "0.9999",
+   "--popart",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--seed",
+   "1",
+   "--out",
+   "t4_instinct_s1_ppo_two_g9999_popart_400m"
+  ],
+  "log": "results/era_diag/g9999_popart_400m_s1_train.log",
+  "status": "succeeded",
+  "elapsed_sec": 5189,
+  "colab_folder": "v2_f3ext_live"
+ },
+ {
+  "job_id": "01_t4_instinct_s1_m4a_lr01_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--seed",
+   "1",
+   "--start-from",
+   "t4_instinct_s1_direct_y100",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s1_m4a_lr01_y100",
+   "--resume",
+   "results/era_diag/t4_instinct_s1_m4a_lr01_y100_state.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_m4a_lr01_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 14159,
+  "colab_folder": "v2_m4alr01_live"
+ },
+ {
+  "job_id": "02_age_t4_instinct_s1_m4a_lr01_y100",
+  "script": "experiments/why_hungry.py",
+  "args": [
+   "--instinct",
+   "t4_instinct_s1_m4a_lr01_y100"
+  ],
+  "log": "results/era_diag/age_t4_instinct_s1_m4a_lr01_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 244,
+  "colab_folder": "v2_m4alr01_live"
+ },
+ {
+  "job_id": "03_why_no_give_t4_instinct_s1_m4a_lr01_y100",
+  "script": "experiments/why_no_give.py",
+  "args": [
+   "t4_instinct_s1_m4a_lr01_y100",
+   "--repeats",
+   "5"
+  ],
+  "log": "results/era_diag/why_no_give_t4_instinct_s1_m4a_lr01_y100.log",
+  "status": "succeeded",
+  "elapsed_sec": 1312,
+  "colab_folder": "v2_m4alr01_live"
+ },
+ {
+  "job_id": "04_t4_instinct_s1_m4a_lr01_y100_eval",
+  "script": "experiments/era_diagnose.py",
+  "args": [
+   "0",
+   "--trained-only",
+   "--instinct",
+   "--evaluate",
+   "results/era_diag/t4_instinct_s1_m4a_lr01_y100.pt"
+  ],
+  "log": "results/era_diag/t4_instinct_s1_m4a_lr01_y100_eval.log",
+  "status": "succeeded",
+  "elapsed_sec": 392,
+  "colab_folder": "v2_m4alr01_live"
+ },
+ {
+  "job_id": "05_t4_instinct_s2_m4a_lr01_y100",
+  "script": "experiments/era_evolve.py",
+  "args": [
+   "--generations",
+   "100",
+   "--years",
+   "100",
+   "--sigma",
+   "0.02",
+   "--lr",
+   "0.1",
+   "--weight-decay",
+   "0",
+   "--seed",
+   "2",
+   "--start-from",
+   "t4_instinct_s2_direct_y100",
+   "--direct",
+   "--cue",
+   "--evolve",
+   "direct_head.weight[16][-1],direct_head.bias[16]",
+   "--chunk",
+   "32",
+   "--out",
+   "t4_instinct_s2_m4a_lr01_y100"
+  ],
+  "log": "results/era_diag/t4_instinct_s2_m4a_lr01_y100.log",
+  "status": "interrupted (resumed later)",
+  "elapsed_sec": null,
+  "colab_folder": "v2_m4alr01_live"
+ }
+]

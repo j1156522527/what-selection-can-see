@@ -1,0 +1,231 @@
+=== START 16_g9999_popart_400m_s1_train ===
+capacity estimate: people one map can feed from wild plants alone, year round, perfect harvest
+  coast_plain_arid               plant cells 4225 rate 0.0044 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_cold               plant cells 4575 rate 0.0041 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_belts              plant cells 5587 rate 0.0080 plants/step 33.52 staple feeds    168 protein feeds    168
+  coast_divided_temperate        plant cells 8968 rate 0.0080 plants/step 53.81 staple feeds    269 protein feeds    269
+  coast_basin_tropical           plant cells 7971 rate 0.0120 plants/step 95.65 staple feeds    478 protein feeds    478
+  inland_sea_plain_temperate     plant cells 8397 rate 0.0080 plants/step 50.38 staple feeds    252 protein feeds    252
+  inland_sea_divided_arid        plant cells 3663 rate 0.0051 plants/step 14.00 staple feeds     70 protein feeds     70
+  inland_sea_divided_tropical    plant cells 8159 rate 0.0120 plants/step 97.91 staple feeds    490 protein feeds    490
+  inland_sea_basin_cold          plant cells 5011 rate 0.0040 plants/step 15.03 staple feeds     75 protein feeds     75
+  inland_sea_basin_belts         plant cells 7535 rate 0.0080 plants/step 45.21 staple feeds    226 protein feeds    226
+  islands_plain_tropical         plant cells 4296 rate 0.0120 plants/step 51.55 staple feeds    258 protein feeds    258
+  islands_plain_belts            plant cells 2886 rate 0.0080 plants/step 17.32 staple feeds     87 protein feeds     87
+  islands_divided_cold           plant cells 2193 rate 0.0085 plants/step 14.00 staple feeds     70 protein feeds     70
+  islands_basin_temperate        plant cells 4240 rate 0.0080 plants/step 25.44 staple feeds    127 protein feeds    127
+  islands_basin_arid             plant cells 1856 rate 0.0101 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_plain_temperate           plant cells 10736 rate 0.0080 plants/step 64.42 staple feeds    322 protein feeds    322
+  lake_plain_tropical            plant cells 10638 rate 0.0120 plants/step 127.66 staple feeds    638 protein feeds    638
+  lake_divided_belts             plant cells 7269 rate 0.0080 plants/step 43.61 staple feeds    218 protein feeds    218
+  lake_basin_arid                plant cells 4435 rate 0.0042 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_basin_cold                plant cells 5987 rate 0.0040 plants/step 17.96 staple feeds     90 protein feeds     90
+
+training without memory person lambda 0.99 instinct stage from t4_instinct_s1_direct_y100
+     1.4M people   24.8 reward 0.58 ended 0 birth 8.6% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue -0.005 b16 +0.098 70k/s peak 6.4GB
+     1.9M people   10.2 reward 0.43 ended 5 birth 11.6% idle 35% made_nothing 5% only_took 0% gini 0.13 w_cue +0.019 b16 +0.083 54k/s peak 6.4GB
+     2.5M people   15.9 reward 0.55 ended 6 birth 13.9% idle 39% made_nothing 0% only_took 0% gini 0.04 w_cue +0.041 b16 +0.070 47k/s peak 6.4GB
+     3.1M people   14.4 reward 0.72 ended 4 birth 13.0% idle 36% made_nothing 2% only_took 0% gini 0.08 w_cue +0.048 b16 +0.087 45k/s peak 6.4GB
+     3.8M people   19.7 reward 0.93 ended 10 birth 15.0% idle 40% made_nothing 1% only_took 0% gini 0.06 w_cue +0.064 b16 +0.110 43k/s peak 6.4GB
+     4.6M people   21.3 reward 1.18 ended 6 birth 13.2% idle 37% made_nothing 1% only_took 0% gini 0.06 w_cue +0.056 b16 +0.111 44k/s peak 6.4GB
+     5.5M people   23.2 reward 1.40 ended 4 birth 14.4% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.075 b16 +0.133 45k/s peak 6.7GB
+     6.6M people   26.4 reward 1.66 ended 6 birth 13.2% idle 38% made_nothing 2% only_took 0% gini 0.07 w_cue +0.072 b16 +0.149 47k/s peak 7.0GB
+     7.6M people   26.8 reward 1.90 ended 4 birth 13.5% idle 39% made_nothing 1% only_took 0% gini 0.06 w_cue +0.100 b16 +0.188 48k/s peak 7.3GB
+     8.8M people   30.6 reward 2.13 ended 2 birth 13.2% idle 39% made_nothing 1% only_took 0% gini 0.06 w_cue +0.118 b16 +0.218 49k/s peak 7.8GB
+    10.1M people   32.7 reward 2.40 ended 4 birth 12.9% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.152 b16 +0.236 51k/s peak 8.0GB
+    11.5M people   36.6 reward 2.67 ended 7 birth 12.9% idle 39% made_nothing 1% only_took 0% gini 0.07 w_cue +0.169 b16 +0.255 53k/s peak 8.5GB
+    13.0M people   38.2 reward 2.88 ended 3 birth 12.6% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.184 b16 +0.266 55k/s peak 9.1GB
+    14.7M people   41.3 reward 3.13 ended 4 birth 12.7% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.227 b16 +0.278 57k/s peak 9.4GB
+    16.4M people   44.2 reward 3.37 ended 2 birth 12.6% idle 39% made_nothing 1% only_took 0% gini 0.06 w_cue +0.249 b16 +0.318 58k/s peak 9.8GB
+    18.3M people   46.1 reward 3.60 ended 3 birth 12.5% idle 39% made_nothing 1% only_took 0% gini 0.06 w_cue +0.293 b16 +0.371 60k/s peak 10.1GB
+    20.2M people   49.2 reward 3.89 ended 3 birth 12.5% idle 39% made_nothing 1% only_took 0% gini 0.06 w_cue +0.317 b16 +0.427 61k/s peak 10.6GB
+    22.3M people   50.7 reward 4.21 ended 5 birth 12.4% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.353 b16 +0.462 63k/s peak 10.8GB
+    24.4M people   52.0 reward 4.46 ended 2 birth 12.4% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.406 b16 +0.491 64k/s peak 11.3GB
+    26.5M people   52.4 reward 4.68 ended 3 birth 12.3% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.436 b16 +0.517 65k/s peak 11.3GB
+    28.7M people   54.2 reward 4.99 ended 1 birth 12.3% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.464 b16 +0.544 66k/s peak 11.6GB
+    30.9M people   55.6 reward 5.26 ended 1 birth 12.3% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.516 b16 +0.570 67k/s peak 11.9GB
+    33.2M people   55.1 reward 5.43 ended 0 birth 12.2% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.532 b16 +0.604 68k/s peak 11.9GB
+    35.4M people   52.7 reward 5.44 ended 3 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.563 b16 +0.615 69k/s peak 13.3GB
+    37.5M people   52.1 reward 5.46 ended 1 birth 12.0% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.591 b16 +0.641 70k/s peak 13.3GB
+    39.7M people   53.7 reward 5.62 ended 4 birth 12.0% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.622 b16 +0.670 70k/s peak 13.3GB
+    41.9M people   54.3 reward 5.88 ended 2 birth 12.0% idle 40% made_nothing 1% only_took 0% gini 0.07 w_cue +0.654 b16 +0.701 71k/s peak 13.3GB
+    44.1M people   53.4 reward 5.97 ended 4 birth 12.0% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.682 b16 +0.729 71k/s peak 13.3GB
+    46.2M people   50.2 reward 5.95 ended 1 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.07 w_cue +0.718 b16 +0.757 72k/s peak 13.3GB
+    48.2M people   47.0 reward 5.59 ended 0 birth 12.0% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.738 b16 +0.791 72k/s peak 13.3GB
+    50.1M people   46.6 reward 5.41 ended 2 birth 12.0% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.759 b16 +0.810 72k/s peak 13.3GB
+    52.0M people   45.4 reward 5.34 ended 3 birth 12.0% idle 40% made_nothing 1% only_took 0% gini 0.06 w_cue +0.775 b16 +0.825 73k/s peak 13.3GB
+    53.9M people   45.9 reward 5.31 ended 1 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.794 b16 +0.869 73k/s peak 13.3GB
+    55.8M people   46.9 reward 5.54 ended 4 birth 12.2% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.838 b16 +0.901 73k/s peak 13.3GB
+    57.7M people   48.5 reward 5.59 ended 0 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.852 b16 +0.933 73k/s peak 13.3GB
+    59.7M people   51.5 reward 5.87 ended 2 birth 12.3% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.881 b16 +0.970 74k/s peak 13.3GB
+    61.9M people   54.1 reward 6.03 ended 4 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.906 b16 +0.992 74k/s peak 13.3GB
+    64.2M people   56.4 reward 6.24 ended 1 birth 12.1% idle 40% made_nothing 0% only_took 0% gini 0.07 w_cue +0.920 b16 +1.035 74k/s peak 13.3GB
+    66.5M people   58.9 reward 6.38 ended 5 birth 11.9% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +0.931 b16 +1.055 75k/s peak 13.3GB
+    69.0M people   61.4 reward 6.57 ended 3 birth 11.9% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +0.947 b16 +1.078 75k/s peak 13.3GB
+    71.5M people   62.5 reward 6.69 ended 2 birth 11.7% idle 40% made_nothing 1% only_took 0% gini 0.06 w_cue +0.952 b16 +1.113 75k/s peak 13.3GB
+    74.1M people   64.1 reward 6.75 ended 1 birth 11.6% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +0.963 b16 +1.152 76k/s peak 13.3GB
+    76.7M people   65.0 reward 6.88 ended 4 birth 11.7% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +0.998 b16 +1.174 76k/s peak 13.3GB
+    79.3M people   60.6 reward 6.84 ended 2 birth 11.6% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.013 b16 +1.199 76k/s peak 13.3GB
+    81.7M people   55.5 reward 6.17 ended 0 birth 11.5% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +1.029 b16 +1.231 77k/s peak 13.3GB
+    83.9M people   53.6 reward 5.51 ended 2 birth 11.4% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.039 b16 +1.217 77k/s peak 13.3GB
+    86.1M people   51.5 reward 5.32 ended 2 birth 11.4% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +1.057 b16 +1.227 77k/s peak 13.3GB
+    88.2M people   52.8 reward 5.28 ended 2 birth 11.5% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +1.073 b16 +1.231 77k/s peak 13.3GB
+    90.4M people   54.7 reward 5.38 ended 3 birth 11.4% idle 40% made_nothing 1% only_took 0% gini 0.07 w_cue +1.083 b16 +1.245 77k/s peak 13.3GB
+    92.7M people   56.2 reward 5.49 ended 1 birth 11.5% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.114 b16 +1.257 77k/s peak 13.3GB
+    95.0M people   57.3 reward 5.58 ended 2 birth 11.6% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +1.125 b16 +1.257 78k/s peak 13.3GB
+    97.4M people   59.0 reward 5.73 ended 2 birth 11.7% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +1.135 b16 +1.266 78k/s peak 13.3GB
+    99.8M people   62.1 reward 5.82 ended 3 birth 11.7% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.158 b16 +1.277 78k/s peak 13.3GB
+   102.4M people   63.8 reward 5.94 ended 0 birth 11.7% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.169 b16 +1.296 78k/s peak 13.3GB
+   105.0M people   65.5 reward 6.07 ended 1 birth 11.5% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.190 b16 +1.321 78k/s peak 13.3GB
+   107.7M people   66.3 reward 6.27 ended 3 birth 11.6% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.204 b16 +1.332 79k/s peak 13.3GB
+   110.4M people   65.5 reward 6.55 ended 1 birth 11.5% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.201 b16 +1.342 79k/s peak 13.3GB
+   113.1M people   65.0 reward 6.68 ended 1 birth 11.6% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.221 b16 +1.359 79k/s peak 13.6GB
+   115.8M people   66.0 reward 6.85 ended 3 birth 11.6% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.242 b16 +1.386 79k/s peak 13.6GB
+   118.5M people   68.2 reward 7.01 ended 3 birth 11.5% idle 41% made_nothing 1% only_took 0% gini 0.06 w_cue +1.257 b16 +1.404 79k/s peak 13.6GB
+   121.2M people   64.7 reward 7.03 ended 2 birth 11.3% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.272 b16 +1.412 79k/s peak 13.6GB
+   123.8M people   60.7 reward 6.72 ended 0 birth 11.3% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.282 b16 +1.418 80k/s peak 13.6GB
+   126.3M people   61.6 reward 6.64 ended 3 birth 11.2% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.283 b16 +1.418 80k/s peak 13.6GB
+   128.8M people   62.1 reward 6.77 ended 1 birth 11.2% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.308 b16 +1.420 80k/s peak 13.6GB
+   131.4M people   61.9 reward 6.80 ended 2 birth 11.1% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.303 b16 +1.412 80k/s peak 13.6GB
+   133.9M people   58.8 reward 6.75 ended 3 birth 11.3% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.306 b16 +1.432 80k/s peak 13.6GB
+   136.2M people   54.5 reward 6.33 ended 2 birth 11.2% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.311 b16 +1.454 80k/s peak 13.6GB
+   138.3M people   51.4 reward 5.71 ended 4 birth 11.2% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.327 b16 +1.464 80k/s peak 13.6GB
+   140.4M people   50.7 reward 5.46 ended 1 birth 11.3% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.330 b16 +1.482 80k/s peak 13.6GB
+   142.5M people   50.2 reward 5.35 ended 1 birth 11.4% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.341 b16 +1.500 80k/s peak 13.6GB
+   144.5M people   51.7 reward 5.43 ended 3 birth 11.4% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.358 b16 +1.517 80k/s peak 13.6GB
+   146.7M people   54.7 reward 5.58 ended 2 birth 11.4% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.385 b16 +1.529 80k/s peak 13.7GB
+   149.0M people   56.4 reward 5.73 ended 1 birth 11.3% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.394 b16 +1.540 80k/s peak 13.7GB
+   151.3M people   59.4 reward 5.82 ended 0 birth 11.3% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.402 b16 +1.550 80k/s peak 13.7GB
+   153.8M people   61.8 reward 5.99 ended 2 birth 11.3% idle 42% made_nothing 1% only_took 0% gini 0.06 w_cue +1.421 b16 +1.553 81k/s peak 13.7GB
+   156.4M people   64.0 reward 6.17 ended 0 birth 11.2% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.441 b16 +1.559 81k/s peak 13.7GB
+   159.0M people   66.6 reward 6.33 ended 2 birth 11.2% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.447 b16 +1.575 81k/s peak 13.7GB
+   161.8M people   68.7 reward 6.47 ended 3 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.458 b16 +1.578 81k/s peak 13.7GB
+   164.6M people   70.4 reward 6.79 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.465 b16 +1.585 81k/s peak 14.2GB
+   167.6M people   71.9 reward 7.00 ended 3 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.469 b16 +1.582 81k/s peak 14.3GB
+   170.5M people   69.3 reward 7.12 ended 2 birth 10.7% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.470 b16 +1.587 81k/s peak 14.3GB
+   173.2M people   64.1 reward 6.67 ended 4 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.473 b16 +1.580 81k/s peak 14.3GB
+   175.7M people   59.8 reward 5.86 ended 1 birth 10.7% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.473 b16 +1.573 81k/s peak 14.3GB
+   178.1M people   57.7 reward 5.66 ended 2 birth 10.8% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.480 b16 +1.579 81k/s peak 14.3GB
+   180.5M people   56.7 reward 5.43 ended 3 birth 10.7% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.502 b16 +1.590 81k/s peak 14.3GB
+   182.8M people   57.5 reward 5.57 ended 2 birth 10.9% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.511 b16 +1.590 82k/s peak 14.3GB
+   185.2M people   59.0 reward 5.66 ended 3 birth 10.9% idle 41% made_nothing 1% only_took 0% gini 0.07 w_cue +1.531 b16 +1.603 82k/s peak 14.3GB
+   187.6M people   60.5 reward 5.76 ended 0 birth 11.0% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.530 b16 +1.623 82k/s peak 14.3GB
+   190.1M people   61.6 reward 5.90 ended 0 birth 11.1% idle 41% made_nothing 0% only_took 0% gini 0.06 w_cue +1.536 b16 +1.623 82k/s peak 14.3GB
+   192.7M people   63.9 reward 5.98 ended 1 birth 11.2% idle 41% made_nothing 1% only_took 0% gini 0.06 w_cue +1.543 b16 +1.624 82k/s peak 14.3GB
+   195.3M people   66.1 reward 6.03 ended 2 birth 11.1% idle 41% made_nothing 0% only_took 0% gini 0.07 w_cue +1.559 b16 +1.638 82k/s peak 14.3GB
+   198.1M people   68.7 reward 6.16 ended 1 birth 11.2% idle 41% made_nothing 1% only_took 0% gini 0.06 w_cue +1.564 b16 +1.638 82k/s peak 14.3GB
+   200.9M people   69.0 reward 6.30 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.571 b16 +1.648 82k/s peak 14.3GB
+   203.7M people   68.3 reward 6.52 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.583 b16 +1.655 82k/s peak 14.3GB
+   206.5M people   68.6 reward 6.67 ended 2 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.588 b16 +1.671 82k/s peak 14.3GB
+   209.3M people   68.0 reward 6.73 ended 2 birth 11.0% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.585 b16 +1.675 82k/s peak 14.3GB
+   212.1M people   69.3 reward 6.91 ended 0 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.588 b16 +1.666 82k/s peak 14.3GB
+   214.9M people   68.7 reward 7.03 ended 4 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.587 b16 +1.659 82k/s peak 14.3GB
+   217.7M people   65.3 reward 6.85 ended 2 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.581 b16 +1.667 83k/s peak 14.3GB
+   220.3M people   64.0 reward 6.76 ended 0 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.587 b16 +1.673 83k/s peak 14.3GB
+   222.9M people   64.8 reward 6.82 ended 1 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.593 b16 +1.677 83k/s peak 14.3GB
+   225.6M people   64.7 reward 6.91 ended 7 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.588 b16 +1.682 83k/s peak 14.3GB
+   228.2M people   63.1 reward 6.82 ended 2 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.600 b16 +1.682 83k/s peak 14.3GB
+   230.7M people   58.7 reward 6.68 ended 3 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.609 b16 +1.690 83k/s peak 14.3GB
+   233.0M people   54.5 reward 6.11 ended 2 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.612 b16 +1.688 83k/s peak 14.3GB
+   235.2M people   53.5 reward 5.63 ended 1 birth 10.8% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.607 b16 +1.691 83k/s peak 14.3GB
+   237.4M people   53.1 reward 5.55 ended 6 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.618 b16 +1.700 83k/s peak 14.3GB
+   239.6M people   53.4 reward 5.54 ended 2 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.628 b16 +1.699 83k/s peak 14.3GB
+   241.8M people   55.3 reward 5.69 ended 3 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.625 b16 +1.711 83k/s peak 14.3GB
+   244.1M people   57.1 reward 5.85 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.625 b16 +1.718 83k/s peak 14.3GB
+   246.5M people   60.3 reward 5.98 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.627 b16 +1.726 83k/s peak 14.3GB
+   249.0M people   61.7 reward 6.11 ended 0 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.637 b16 +1.723 83k/s peak 14.3GB
+   251.6M people   64.1 reward 6.22 ended 2 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.716 83k/s peak 14.3GB
+   254.2M people   66.5 reward 6.31 ended 1 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.628 b16 +1.718 83k/s peak 14.3GB
+   257.0M people   68.1 reward 6.29 ended 3 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.625 b16 +1.724 83k/s peak 14.3GB
+   259.8M people   69.4 reward 6.44 ended 1 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.624 b16 +1.735 83k/s peak 14.3GB
+   262.7M people   70.5 reward 6.57 ended 3 birth 10.7% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.618 b16 +1.740 83k/s peak 14.3GB
+   265.6M people   70.7 reward 6.66 ended 2 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.623 b16 +1.742 83k/s peak 14.5GB
+   268.3M people   65.6 reward 6.66 ended 6 birth 10.7% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.618 b16 +1.746 83k/s peak 14.5GB
+   270.9M people   59.0 reward 6.03 ended 4 birth 10.6% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.627 b16 +1.746 83k/s peak 14.5GB
+   273.3M people   56.9 reward 5.43 ended 1 birth 10.5% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.635 b16 +1.748 83k/s peak 14.5GB
+   275.6M people   55.1 reward 5.42 ended 4 birth 10.6% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.637 b16 +1.751 83k/s peak 14.5GB
+   277.8M people   56.5 reward 5.42 ended 2 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.639 b16 +1.758 83k/s peak 14.5GB
+   280.2M people   58.3 reward 5.57 ended 5 birth 10.8% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.638 b16 +1.760 83k/s peak 14.5GB
+   282.6M people   60.0 reward 5.69 ended 3 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.637 b16 +1.761 83k/s peak 14.5GB
+   285.1M people   61.2 reward 5.79 ended 3 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.634 b16 +1.763 83k/s peak 14.5GB
+   287.6M people   62.6 reward 5.94 ended 1 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.632 b16 +1.764 83k/s peak 14.5GB
+   290.2M people   65.6 reward 6.03 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.634 b16 +1.766 83k/s peak 14.5GB
+   293.0M people   67.5 reward 6.16 ended 3 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.634 b16 +1.770 83k/s peak 14.5GB
+   295.7M people   68.1 reward 6.37 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.769 83k/s peak 14.5GB
+   298.5M people   67.8 reward 6.45 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.631 b16 +1.774 84k/s peak 14.5GB
+   301.3M people   67.0 reward 6.60 ended 4 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.631 b16 +1.780 84k/s peak 14.5GB
+   304.0M people   66.9 reward 6.78 ended 0 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.634 b16 +1.779 84k/s peak 14.5GB
+   306.8M people   68.0 reward 6.99 ended 4 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.638 b16 +1.782 84k/s peak 14.5GB
+   309.6M people   70.2 reward 7.29 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.635 b16 +1.786 84k/s peak 14.5GB
+   312.4M people   66.5 reward 7.33 ended 2 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.635 b16 +1.787 84k/s peak 14.5GB
+   315.0M people   62.3 reward 7.21 ended 1 birth 10.9% idle 43% made_nothing 0% only_took 0% gini 0.06 w_cue +1.636 b16 +1.789 84k/s peak 14.5GB
+   317.6M people   63.7 reward 7.28 ended 2 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.637 b16 +1.787 84k/s peak 14.5GB
+   320.2M people   64.7 reward 7.44 ended 1 birth 10.9% idle 43% made_nothing 1% only_took 0% gini 0.07 w_cue +1.634 b16 +1.782 84k/s peak 14.5GB
+   322.8M people   63.7 reward 7.52 ended 0 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.631 b16 +1.784 84k/s peak 14.5GB
+   325.4M people   60.9 reward 7.50 ended 2 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.784 84k/s peak 14.5GB
+   327.8M people   57.3 reward 7.18 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.628 b16 +1.785 84k/s peak 14.5GB
+   330.1M people   53.6 reward 6.43 ended 0 birth 10.9% idle 43% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.789 84k/s peak 14.5GB
+   332.2M people   52.9 reward 6.20 ended 4 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.633 b16 +1.790 84k/s peak 14.5GB
+   334.4M people   51.9 reward 6.05 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.787 84k/s peak 14.5GB
+   336.5M people   53.7 reward 6.15 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.791 84k/s peak 14.5GB
+   338.7M people   55.2 reward 6.32 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.631 b16 +1.791 84k/s peak 14.5GB
+   341.0M people   57.0 reward 6.46 ended 2 birth 11.2% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.632 b16 +1.796 84k/s peak 14.5GB
+   343.4M people   58.7 reward 6.45 ended 0 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.633 b16 +1.794 84k/s peak 14.5GB
+   345.9M people   61.8 reward 6.53 ended 1 birth 11.2% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.634 b16 +1.795 84k/s peak 14.5GB
+   348.4M people   64.3 reward 6.66 ended 1 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.798 84k/s peak 14.5GB
+   351.1M people   66.3 reward 6.77 ended 0 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.799 84k/s peak 14.5GB
+   353.9M people   68.3 reward 6.92 ended 4 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.633 b16 +1.800 84k/s peak 14.5GB
+   356.7M people   70.7 reward 7.10 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.631 b16 +1.801 84k/s peak 14.5GB
+   359.6M people   71.0 reward 7.27 ended 1 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.629 b16 +1.802 84k/s peak 14.5GB
+   362.5M people   69.8 reward 7.44 ended 3 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.629 b16 +1.803 84k/s peak 14.5GB
+   365.3M people   64.5 reward 6.80 ended 6 birth 10.5% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.802 84k/s peak 14.5GB
+   367.8M people   59.4 reward 5.94 ended 2 birth 10.5% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.628 b16 +1.800 84k/s peak 14.5GB
+   370.2M people   57.1 reward 5.57 ended 7 birth 10.5% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.628 b16 +1.800 84k/s peak 14.5GB
+   372.4M people   55.5 reward 5.49 ended 0 birth 10.7% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.626 b16 +1.800 84k/s peak 14.5GB
+   374.7M people   56.5 reward 5.62 ended 1 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.628 b16 +1.800 84k/s peak 14.5GB
+   377.1M people   59.1 reward 5.79 ended 2 birth 10.9% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.629 b16 +1.801 84k/s peak 14.5GB
+   379.5M people   60.4 reward 5.94 ended 2 birth 10.8% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.629 b16 +1.802 84k/s peak 14.5GB
+   382.0M people   62.2 reward 6.17 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.629 b16 +1.803 84k/s peak 14.5GB
+   384.6M people   64.4 reward 6.27 ended 5 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.803 84k/s peak 14.5GB
+   387.3M people   66.2 reward 6.27 ended 2 birth 11.0% idle 42% made_nothing 1% only_took 0% gini 0.07 w_cue +1.630 b16 +1.805 84k/s peak 14.5GB
+   390.0M people   67.6 reward 6.33 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.630 b16 +1.805 84k/s peak 14.5GB
+   392.8M people   68.3 reward 6.37 ended 3 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.805 84k/s peak 14.5GB
+   395.6M people   67.3 reward 6.55 ended 2 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.630 b16 +1.805 84k/s peak 14.5GB
+   398.4M people   68.1 reward 6.80 ended 3 birth 11.1% idle 42% made_nothing 0% only_took 0% gini 0.07 w_cue +1.632 b16 +1.804 84k/s peak 14.5GB
+   401.2M people   68.7 reward 7.02 ended 1 birth 11.0% idle 42% made_nothing 0% only_took 0% gini 0.06 w_cue +1.632 b16 +1.804 84k/s peak 14.5GB
+
+training curve (lived M, people, reward, ended per rollout)
+     1.4M   24.8 0.58 0
+    30.9M   55.6 5.26 1
+    76.7M   65.0 6.88 4
+   128.8M   62.1 6.77 1
+   180.5M   56.7 5.43 3
+   235.2M   53.5 5.63 1
+   287.6M   62.6 5.94 1
+   341.0M   57.0 6.46 2
+   395.6M   67.3 6.55 2
+
+== trained 400M: 4000 steps ==
+people per world 56.5 (start 28), worlds ended 30, mean world life 728
+people per world in the last quarter of the run 78.8
+mean fed staple 0.55 protein 0.56, wild plants per world 3952
+death causes {'illness': '38%', 'no staple': '28%', 'old age': '27%', 'both foods': '5%', 'other': '3%', 'no protein': '0%'} deaths 96455 mean age at death 185.0
+deaths by season {'summer': 84499, 'winter': 11956}
+by group {'farm': 46899, 'fish': 23753, 'herd': 25803}
+actions {'N': '12%', 'S': '13%', 'W': '15%', 'E': '15%', 'gather': '28%', 'work': '0%', 'plant': '0%', 'store': '0%', 'eat': '0%', 'teach': '0%', 'birth': '11%', 'take': '0%', 'watch': '0%', 'seize': '1%', 'trade': '0%', 'materials': '0%', 'give': '4%'}
+chose birth when able, by group size {'under 10': '16.5% of 265425', '10-24': '18.3% of 395259', '25+': '19.3% of 1205235'}
+energy era mean 0.00 max 0
+era mean 0.00 max 0, technologies known per world 1.0, fields per world 0.0, herds per world 0.0, land held per world 5596 cells
+what each civilisation lives on (fruit, crop, fish, game, herd): {'farm': [2050968, 0, 5649, 13941, 0], 'fish': [1053330, 0, 4376, 6090, 0], 'herd': [1145818, 0, 2907, 12796, 0]}
+labour {'idle': 0.422, 'made_nothing': 0.0, 'only_took': 0.0, 'food_gini': 0.064, 'specialists': 1.0, 'raids': 768.0, 'trades': 0.0, 'cooked_share': 0.0} effect {'gather': '84%', 'work': '2%', 'plant': '0%', 'store': '0%', 'eat': '58%', 'teach': '0%', 'birth': '5%', 'take': '0%', 'watch': '49%', 'seize': '97%', 'trade': '0%', 'materials': '97%', 'give': '8%'}
+ended by map:
+   1 coast_plain_arid               11
+   7 inland_sea_divided_arid        7
+   9 inland_sea_basin_cold          3
+  12 islands_plain_belts            1
+  13 islands_divided_cold           1
+  15 islands_basin_arid             4
+  19 lake_basin_arid                2
+  20 lake_basin_cold                1
+
+== trained 400M, no restart: worlds still going at 25, 50, 100, 150, 200, 250 years ['96%', '94%', '93%', '93%', '91%', '91%']; median life 250 years; people in the worlds left 89.6

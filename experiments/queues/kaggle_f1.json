@@ -1,0 +1,12 @@
+[
+ [
+  ["results/era_diag/t4_instinct_400m.log", "experiments/era_diagnose.py", "400e6", "--trained-only", "--instinct", "--seed", "0", "--out", "t4_instinct_400m"],
+  ["results/era_diag/age_t4_instinct_400m.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_400m"],
+  ["results/era_diag/why_no_give_t4_instinct_400m.log", "experiments/why_no_give.py", "t4_instinct_400m"]
+ ],
+ [
+  ["results/era_diag/t4_instinct_s1_400m.log", "experiments/era_diagnose.py", "400e6", "--trained-only", "--instinct", "--seed", "1", "--out", "t4_instinct_s1_400m"],
+  ["results/era_diag/age_t4_instinct_s1_400m.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s1_400m"],
+  ["results/era_diag/why_no_give_t4_instinct_s1_400m.log", "experiments/why_no_give.py", "t4_instinct_s1_400m"]
+ ]
+]

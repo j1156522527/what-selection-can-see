@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/kaggle/working/experiments/probe_give.py", line 49, in <module>
+    actor = network(labels[0])
+  File "/kaggle/working/experiments/probe_give.py", line 37, in network
+    state = {} if label.startswith("random") else torch.load(f"results/era_diag/{label}.pt", map_location=device)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/era_diag/t4_instinct_s4.pt'

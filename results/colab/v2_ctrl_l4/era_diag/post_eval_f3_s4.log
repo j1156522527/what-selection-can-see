@@ -1,0 +1,6 @@
+=== START 09_post_eval_f3_s4 ===
+=== t4_instinct_s4_ppo_two_g9999 (1073.0s) ===
+  2x2: {'h0_c0': (8.7, 0.2, 97.4), 'h0_c1': (10.0, 5.0, 49.6), 'h1_c0': (5.9, 0.4, 93.0), 'h1_c1': (8.8, 6.6, 25.1)}
+  recip_ages: {'total_transfers': 347533, 'lt5y': 0.6804677541413334, '5_10y': 0.12201143488532025, '10_14y': 0.05910517850103444, 'adult_14plus': 0.13841563247231198, 'hungry_lt06_share': 0.8276192476685668}
+  imm_reward: {'total_psteps': 95733288, 'mean_reward_per_pstep': 5.481728019125667, 'imm_give_delta_per_pstep': 0.006325471253382102, 'imm_give_delta_per_transfer': 1.742447943751384}
+  20m clustered: {'tr_rew': (3.215, 0.519), 'nv_rew': (2.507, 0.432), 'diff': (0.709, 0.125), 'give_h': (8.7, 0.3), 'give_n': (8.3, 0.3)}

@@ -1,0 +1,8 @@
+# Exact versions the tests, fingerprint, statistics and figures were checked with (Python 3.11.15, CPU).
+# The GPU runs used the CUDA build of torch available on each platform (Kaggle T4, Colab L4, RTX 4080).
+torch==2.6.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+pytest==9.2.0

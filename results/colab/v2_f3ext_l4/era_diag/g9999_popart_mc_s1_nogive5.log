@@ -1,0 +1,13 @@
+=== START 03_g9999_popart_mc_s1_nogive5 ===
+
+========== t4_instinct_s1_ppo_two_g9999_popart_mc: 4000 steps x 5 repeats (400 worlds, lifespan 30y), groups per arm [914, 927, 959]
+  as trained   reward per person-step 3.8279 (world 1.6470±0.0878 (372w))  person-steps 19478432  births 110105  deaths under 5 per birth 0.58 (world 0.6719±0.0074 (369w))  grown hunger deaths per 1000 grown steps 0.31  children's mean least food 0.236  groups still there 30%  people per group 5.9
+  always give  reward per person-step 9.9142 (world 4.8352±0.2584 (372w))  person-steps 63430308  births 333488  deaths under 5 per birth 0.50 (world 0.5925±0.0091 (365w))  grown hunger deaths per 1000 grown steps 0.31  children's mean least food 0.285  groups still there 49%  people per group 28.2
+  never give   reward per person-step 3.7197 (world 1.5504±0.0879 (369w))  person-steps 18679272  births 106198  deaths under 5 per birth 0.59 (world 0.6891±0.0079 (367w))  grown hunger deaths per 1000 grown steps 0.32  children's mean least food 0.228  groups still there 26%  people per group 5.0
+  as trained   chances to give (food, hungry child near) 900841, given 1.6% (world 2.3%±0.2% (364w));  carrying food, no hungry child near 5251394, given 1.7% (world 2.4%±0.1% (370w))
+  always give  chances to give (food, hungry child near) 969049, given 100.0% (world 100.0%±0.0% (350w));  carrying food, no hungry child near 12775595, given 1.6% (world 2.1%±0.1% (367w))
+  never give   chances to give (food, hungry child near) 902882, given 0.0% (world 0.0%±0.0% (359w));  carrying food, no hungry child near 5136013, given 0.0% (world 0.0%±0.0% (363w))
+  split by hungry child (grown with food, as trained):
+    own hungry child  all 1.6% (736010, world 2.5%±0.3% (364w)) | not starving 1.6% (735956, world 2.5%±0.3% (364w)) | starving 5.6% (54, world 8.1%±6.3% (16w))
+    only other child  all 1.4% (191163, world 2.5%±0.4% (304w)) | not starving 1.4% (191111, world 2.5%±0.4% (304w)) | starving 0.0% (52, world 0.0%±0.0% (18w))
+    no hungry child   all 1.7% (5225062, world 2.4%±0.1% (370w)) | not starving 1.7% (5219878, world 2.4%±0.1% (370w)) | starving 3.7% (5184, world 1.4%±0.2% (132w))

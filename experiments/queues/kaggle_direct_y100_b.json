@@ -1,0 +1,10 @@
+[
+ [
+  ["results/era_diag/inputs_c.log", "experiments/kaggle_inputs.py"],
+  ["results/era_diag/t4_instinct_direct_y100.log", "experiments/era_evolve.py", "--generations", "100", "--years", "100", "--sigma", "0.02", "--start-from", "results/era_diag/t4_instinct.pt", "--direct", "--evolve", "move_head,direct_head", "--weight-decay", "0", "--resume", "results/era_diag/t4_instinct_direct_y100_state.pt", "--out", "t4_instinct_direct_y100"],
+  ["results/era_diag/age_t4_instinct_direct_y100.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_direct_y100"],
+  ["results/era_diag/why_no_give_t4_instinct_direct_y100.log", "experiments/why_no_give.py", "t4_instinct_direct_y100"],
+  ["results/era_diag/why_no_give_100y_t4_instinct_direct_y100.log", "experiments/why_no_give.py", "t4_instinct_direct_y100", "--steps", "1600"],
+  ["results/era_diag/t4_instinct_direct_y100_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_direct_y100.pt"]
+ ]
+]

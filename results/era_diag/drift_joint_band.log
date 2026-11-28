@@ -1,0 +1,4 @@
+5000 runs x (w_cue, b_16), 40 generations, population 64, sigma 0.5, lr 0.1, seed 0
+w + delta_b: median 0.006, 95% null band [-1.958, 1.999]
+  share at or above 2.487: 0.760%
+  share at or above 2.536: 0.720%

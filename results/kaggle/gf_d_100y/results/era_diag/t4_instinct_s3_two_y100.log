@@ -1,0 +1,43 @@
+evolving EvolveConfig(maps=('coast_plain_arid', 'coast_plain_cold', 'coast_plain_belts', 'coast_divided_temperate', 'coast_basin_tropical', 'inland_sea_plain_temperate', 'inland_sea_divided_arid', 'inland_sea_divided_tropical', 'inland_sea_basin_cold', 'inland_sea_basin_belts', 'islands_plain_tropical', 'islands_plain_belts', 'islands_divided_cold', 'islands_basin_temperate', 'islands_basin_arid', 'lake_plain_temperate', 'lake_plain_tropical', 'lake_divided_belts', 'lake_basin_arid', 'lake_basin_cold'), copies=32, population=64, sigma=0.5, lr=0.1, weight_decay=0.0, years=100, generations=40, hidden=256, critic_hidden=256, instinct=True, start_from='results/era_diag/t4_instinct_s3_direct_y100.pt', evolve=('direct_head.weight[16][-1]', 'direct_head.bias[16]'), direct=True, cue=True, plant=False, starving=False, save_to='results/era_diag/t4_instinct_s3_two_y100', resume='', seed=3, chunk=16)
+/kaggle/working/tensorworld/eraworld.py:559: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /root/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  fed = self.body.prod(2).sqrt() * self.alive  # both foods are needed; a full person scores 1
+  generation    1 centre 0.286 mean 0.421 best 0.591 people   40.8 worlds alive 81% 266s peak 3.6GB
+  generation    2 centre 0.491 mean 0.407 best 0.605 people   38.8 worlds alive 83% 256s peak 3.6GB
+  generation    3 centre 0.462 mean 0.423 best 0.646 people   40.4 worlds alive 82% 260s peak 3.6GB
+  generation    4 centre 0.374 mean 0.415 best 0.585 people   39.7 worlds alive 82% 254s peak 3.9GB
+  generation    5 centre 0.494 mean 0.418 best 0.569 people   40.4 worlds alive 81% 255s peak 3.9GB
+  generation    6 centre 0.372 mean 0.410 best 0.542 people   38.9 worlds alive 81% 252s peak 3.9GB
+  generation    7 centre 0.470 mean 0.417 best 0.671 people   40.7 worlds alive 82% 262s peak 3.9GB
+  generation    8 centre 0.384 mean 0.426 best 0.625 people   41.0 worlds alive 83% 258s peak 3.9GB
+  generation    9 centre 0.349 mean 0.438 best 0.595 people   42.7 worlds alive 82% 257s peak 3.9GB
+  generation   10 centre 0.570 mean 0.435 best 0.671 people   42.7 worlds alive 85% 262s peak 3.9GB
+  generation   11 centre 0.444 mean 0.434 best 0.576 people   42.0 worlds alive 83% 256s peak 3.9GB
+  generation   12 centre 0.436 mean 0.431 best 0.575 people   42.4 worlds alive 85% 255s peak 3.9GB
+  generation   13 centre 0.388 mean 0.433 best 0.597 people   41.9 worlds alive 82% 256s peak 3.9GB
+  generation   14 centre 0.427 mean 0.451 best 0.686 people   43.8 worlds alive 84% 265s peak 3.9GB
+  generation   15 centre 0.385 mean 0.436 best 0.622 people   42.0 worlds alive 86% 259s peak 3.9GB
+  generation   16 centre 0.438 mean 0.448 best 0.587 people   43.8 worlds alive 85% 257s peak 3.9GB
+  generation   17 centre 0.425 mean 0.446 best 0.601 people   43.6 worlds alive 82% 256s peak 3.9GB
+  generation   18 centre 0.508 mean 0.456 best 0.693 people   44.8 worlds alive 84% 265s peak 3.9GB
+  generation   19 centre 0.375 mean 0.454 best 0.686 people   44.4 worlds alive 84% 264s peak 3.9GB
+  generation   20 centre 0.593 mean 0.458 best 0.674 people   45.5 worlds alive 85% 265s peak 3.9GB
+  generation   21 centre 0.532 mean 0.466 best 0.757 people   46.1 worlds alive 86% 272s peak 3.9GB
+  generation   22 centre 0.380 mean 0.464 best 0.628 people   45.2 worlds alive 84% 262s peak 3.9GB
+  generation   23 centre 0.533 mean 0.473 best 0.701 people   46.8 worlds alive 87% 269s peak 3.9GB
+  generation   24 centre 0.348 mean 0.482 best 0.785 people   47.6 worlds alive 86% 275s peak 4.2GB
+  generation   25 centre 0.436 mean 0.472 best 0.699 people   47.0 worlds alive 85% 268s peak 4.2GB
+  generation   26 centre 0.454 mean 0.482 best 0.755 people   48.5 worlds alive 85% 273s peak 4.2GB
+  generation   27 centre 0.327 mean 0.481 best 0.719 people   48.1 worlds alive 85% 268s peak 4.2GB
+  generation   28 centre 0.402 mean 0.485 best 0.757 people   49.2 worlds alive 85% 272s peak 4.2GB
+  generation   29 centre 0.416 mean 0.503 best 0.757 people   50.6 worlds alive 86% 275s peak 4.2GB
+  generation   30 centre 0.405 mean 0.506 best 0.678 people   51.2 worlds alive 85% 269s peak 4.2GB
+  generation   31 centre 0.488 mean 0.508 best 0.720 people   51.0 worlds alive 87% 273s peak 4.2GB
+  generation   32 centre 0.509 mean 0.513 best 0.674 people   51.6 worlds alive 85% 270s peak 4.2GB
+  generation   33 centre 0.382 mean 0.500 best 0.757 people   51.2 worlds alive 85% 273s peak 4.2GB
+  generation   34 centre 0.606 mean 0.528 best 0.766 people   54.5 worlds alive 85% 278s peak 4.2GB
+  generation   35 centre 0.513 mean 0.521 best 0.716 people   54.1 worlds alive 86% 275s peak 4.2GB
+  generation   36 centre 0.601 mean 0.516 best 0.726 people   53.5 worlds alive 85% 273s peak 4.2GB
+  generation   37 centre 0.647 mean 0.532 best 0.802 people   55.6 worlds alive 86% 280s peak 4.2GB
+  generation   38 centre 0.533 mean 0.535 best 0.901 people   55.1 worlds alive 88% 299s peak 14.0GB
+  generation   39 centre 0.695 mean 0.538 best 0.896 people   56.9 worlds alive 86% 290s peak 14.0GB
+  generation   40 centre 0.499 mean 0.533 best 0.799 people   54.7 worlds alive 87% 281s peak 14.0GB

@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\newif\ifreviewmode
+\reviewmodetrue % set to \reviewmodefalse for clean arXiv preprint (no line numbers, tighter spacing)
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{xltabular}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[natbibapa]{apacite}
+\usepackage{setspace}
+\usepackage[switch]{lineno}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\shortcites{alomari2025,bedau2000,clune2013,dohare2024,foerster2018,franzmeyer2022,hamon2026,hung2019,jaques2019,kumar2021,leibo2017,leibo2019,lu2024,lyle2022,maheswaranathan2019,matthews2024,nikishin2022,packard2019,raposo2021,salimans2017,schulman2016,schulman2017,taylordavies2024,vanhasselt2016,waibel2009,waibel2011}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\emergencystretch}{3em}
+\ifreviewmode
+  \doublespacing
+  \captionsetup{font={small,doublespacing},labelfont=bf}
+  \linenumbers
+\else
+  \setstretch{1.12}
+\fi
+
+\title{What Selection Can See: Persistence, Credit Assignment, and Exploration Scale in the Evolution of Offspring Provisioning}
+\author{Qingwen Ji\\
+\small Nanjing Institute of Technology, Nanjing 211167, China\\
+\small Corresponding author: \href{mailto:j1156522527@gmail.com}{j1156522527@gmail.com}}
+\date{}
+
+\begin{document}
+\ifreviewmode
+  \vspace*{-0.55in}
+  \begin{center}
+    {\Large\bfseries What Selection Can See: Persistence, Credit Assignment, and\\ Exploration Scale in the Evolution of Offspring Provisioning\par}
+    \vspace{0.5em}
+    \begin{singlespace}
+      {\large Qingwen Ji\par}
+      {\small Nanjing Institute of Technology, Nanjing 211167, China\par}
+      {\small Corresponding author: \href{mailto:j1156522527@gmail.com}{j1156522527@gmail.com}\par}
+    \end{singlespace}
+  \end{center}
+  \vspace{-0.4em}
+\else
+  \maketitle
+\fi
+
+\begin{abstract}
+A central challenge in artificial life is understanding why ecologically beneficial social behaviors fail to emerge in open-ended multi-agent systems even when the relevant cues are observable. In EraWorld, a non-episodic ecology with birth, development, senescence, mortality, and local food transfer, feeding hungry juveniles of one's own group (offspring provisioning) raises long-term collective return by $1.95{\times}\text{--}3.04\times$ in high-survival colonies, yet parameter-sharing, group-reward Proximal Policy Optimization (PPO) trained from scratch learns only rare, indiscriminate giving. Holding the ecological dynamics and unmodified group-satiation reward fixed across five independent lineages, we combine training-free fitness landscapes, causal interventions, and condition-matched optimization controls to map when cross-generational care enters the gradient range of evolutionary or reinforcement-learning optimizers. First, provisioning benefits are multiplicatively gated by baseline survival and evaluation horizon ($R^2 = 0.83$), growing from $+0.9\%\text{--}6.6\%$ over 25 years to $+53\%\text{--}119\%$ over 200 years and compounding monotonically even in mature colonies. Second, two-parameter evolution strategies (ES) reliably evolve targeted provisioning under a 100-year horizon (5/5 lineages; $8.1{\times}\text{--}12.2\times$ selectivity), whereas 25-year horizons suppress indiscriminate bias first and slow cue-weight growth ($p = 0.0014$). Third, matched PPO on the same frozen backbones, two-parameter channel, and $\gamma = 0.9999$ fails across value-normalization, 64-year Monte Carlo, hyperparameter, and 400M-step controls, chasing the immediate same-step transfer reward into an indiscriminate-bias attractor. Fourth, isotropic ES over the 23,783-parameter action head fails because $O(\sigma\sqrt{d})$ viability limits compress per-coordinate scale into low signal-to-noise regimes; relaxing scale solely on the two cue coordinates restores learning (2/2 lineages), and conjunction-free controls confirm local scale drives success. These three coupled boundaries (ecological persistence, credit assignment, and exploration scale) inform the design of open-ended artificial ecologies and adaptive agents.
+\end{abstract}
+
+\noindent\textbf{Keywords:} artificial life, offspring provisioning, multi-agent reinforcement learning, evolution strategies, credit assignment, exploration scale
+\ifreviewmode
+\clearpage
+\fi
+
+\section{Introduction}\label{sec:intro}
+Providing food to juveniles who are not yet capable of independent foraging, hereafter termed \emph{offspring provisioning} (a core form of parental care), is a classic cross-generational cooperation problem in evolutionary biology and artificial life \citep{trivers1972,cluttonbrock1991,stearns1992,bedau2000}. The donor incurs an immediate cost in carried food and action opportunity, whereas the primary collective return manifests as reduced juvenile mortality and, decades later, sustained production as surviving young mature into foraging and reproducing adults. Yet in EraWorld, a non-episodic continuous multi-agent ecological simulator with birth, development, senescence, mortality, and resource competition, standard parameter-sharing, group-reward Proximal Policy Optimization (PPO; \citealp{schulman2017}) trained from scratch remains confined to low-frequency, indiscriminate food giving. This failure persists even though post-hoc causal intervention reveals that mandating food transfer when adjacent to hungry juveniles increases long-term collective return by $1.95{\times}\text{--}3.04\times$ in high-survival colonies.
+
+Prior studies have examined resource sharing and long-horizon social behaviors in artificial ecologies from two complementary angles. In artificial life, open-ended digital ecologies have long probed how ecological persistence and evolutionary dynamics generate complex adaptive behaviors \citep{ofria2004,packard2019}. Recent studies show that multi-agent reinforcement learning (MARL) can give rise to tolerated theft and resource exchange under localized foraging pressures \citep{garbus2024}, that non-episodic familial neuroevolution without external fitness scoring spontaneously evolves energy transfer to offspring modulated by juvenile vulnerability and natal proximity \citep{taylordavies2024,hamilton1964}, and that agricultural transitions under high-discount independent PPO remain acutely sensitive to group size and temporal horizon \citep{hamon2026}. In MARL and black-box optimization, sequential social dilemmas and Malthusian dynamics likewise show how resource regeneration and population turnover decouple single-step actions from collective outcomes \citep{leibo2017,leibo2019}, motivating value-scale normalization \citep{vanhasselt2016} and whole-horizon evolution strategies \citep{salimans2017,maheswaranathan2019}. However, existence proofs of emergent care do not explain why standard optimizers routinely miss ecologically profitable behaviors even when the required information is directly observable. Holding fixed a single set of ecological dynamics and an unmodified instantaneous group-satiation reward, we address a more general boundary question: \emph{when a cross-generational social behavior yields substantial long-term demographic and collective-return benefits, under what baseline survival, evaluation horizon, algorithmic credit structure, and parameter exploration scale does it enter the signal range detectable by selection or gradient optimizers?}
+
+To answer this question systematically, we organize our investigation around four falsifiable core claims (C1--C4), tested across five independent random-seed lineages in the exact order of our empirical analyses (Sections~\ref{sec:landscape}--\ref{sec:scale}):
+
+\begin{itemize}
+\item \textbf{C1 (Ecological persistence and cross-generational compounding gate benefit visibility; Section~\ref{sec:landscape}):} The fitness gradient of targeted offspring provisioning scales multiplicatively with baseline colony survival and evaluation duration in generations. Weak signals at short horizons (25 years) do not arise merely from higher sampling variance, but jointly from early founding-phase scarcity and the multi-generational demographic compounding required for rescued juveniles to mature and reproduce; even after bypassing the first 100 founding years, returns in mature colonies continue to compound monotonically over the subsequent century.
+\item \textbf{C2 (Evaluation horizon regulates evolutionary response rate and bias direction; Section~\ref{sec:horizon}):} Given high baseline survival and a low-dimensional evolvable channel, 100-year whole-generation ES robustly evolves high-frequency targeted provisioning across all lineages and approaches the forced-giving ceiling under extended evolution. By contrast, a 25-year horizon prioritizes suppressing the indiscriminate giving bias and slows cue-weight growth, producing a monotonic increase in net cue log-odds across 25, 50, and 100 years.
+\item \textbf{C3 (Matched-condition algorithmic credit-assignment gap; Section~\ref{sec:ppo}):} The failure of parameter-sharing, group-reward PPO is not explained solely by low-survival initialization, backbone representation loss, unnormalized value scales, or short-window bootstrapping. When strictly matched to whole-generation ES on the same frozen high-survival backbones, the same 2-parameter decision channel, and $\gamma = 0.9999$, PPO still fails to establish targeted provisioning across value-normalization, Monte Carlo, hyperparameter, and scaled-budget controls, instead chasing the immediate same-step transfer reward by inflating indiscriminate giving bias.
+\item \textbf{C4 (Dimensionality constrains exploration scale via stability boundaries without requiring hand-crafted conjunctions; Section~\ref{sec:scale}):} Isotropic evolution on the full high-dimensional action head fails not because high dimensionality is intrinsically unsolvable, but because global $O(\sigma\sqrt{d})$ stability constraints force per-coordinate perturbation radius into a low signal-to-noise regime. Relaxing perturbation scale solely on the local cue coordinates within the exact same dimensionality restores strong learning (2/2 lineages), while bias-only, sham-cue, split-cue, and multi-distractor controls show that evolution selects hungry-juvenile combinations autonomously without engineered conjunction gates.
+\end{itemize}
+
+\section{Related Work}\label{sec:related}
+\paragraph{Artificial ecologies, open-ended evolution, and emergent resource sharing.}
+A foundational goal of artificial life is to understand the ecological and evolutionary conditions under which open-ended systems generate sustained adaptive complexity and major social transitions \citep{bedau2000,packard2019}. Classic computational evolution platforms such as Avida demonstrated how explicit resource ecologies and reproductive dynamics shape evolutionary trajectories \citep{ofria2004}, while recent GPU-vectorized simulators enable quantitative experiments across thousands of parallel non-episodic worlds, including JaxLife \citep{lu2024}, Craftax \citep{matthews2024}, and Multi-Agent Craftax \citep{alomari2025}. In evolutionary biology, classical theory established the cost--benefit structure of intergenerational investment through kin selection \citep{hamilton1964} and life-history trade-offs \citep{trivers1972,cluttonbrock1991,stearns1992}, and multi-level artificial evolution experiments quantitatively tested how genetic composition and units of selection constrain altruism \citep{waibel2009,waibel2011}. Within modern artificial life, \citet{garbus2024} showed that multi-agent reinforcement learning in spatial foraging worlds can produce emergent resource exchange and tolerated theft driven by immediate asymmetric foraging incentives, \citet{taylordavies2024} demonstrated spontaneous offspring provisioning under reward-free familial neuroevolution, and \citet{hamon2026} documented pronounced credit-assignment fragility in long-discount independent PPO during agricultural transitions. Through training-free fitness-landscape mapping, equal-budget and mature-start mechanistic separations, and strictly condition-matched PPO--ES comparisons, the present study shifts focus from existence demonstrations to a quantitative characterization of gradient visibility and optimization boundaries.
+
+\paragraph{Lifetime learning versus evolutionary selection and long-horizon credit assignment.}
+The interplay and divergence between within-lifetime learning and cross-generational evolution has been a central theme in artificial life since \citet{ackley1992} showed that individual reinforcement learning and population evolution operate on fundamentally different timescales and selective pressures. In modern MARL, sequential social dilemmas \citep{leibo2017} and Malthusian reinforcement learning \citep{leibo2019} highlight how resource regeneration and endogenous population turnover decouple single-step individual actions from long-term collective outcomes. To mitigate sparse and cross-phase delayed rewards, prior work commonly introduces counterfactual baselines and difference rewards \citep{wolpert2001,foerster2018}, social influence or altruistic intrinsic motivation \citep{jaques2019,franzmeyer2022}, or long-range value transport and synthetic returns \citep{hung2019,raposo2021}. Furthermore, ultra-high discount factors and fluctuating population sizes induce severe drift in return magnitudes, motivating adaptive value normalization (PopArt; \citealp{vanhasselt2016}), while deep RL under non-stationary training frequently exhibits feature degradation and plasticity loss \citep{kumar2021,lyle2022,nikishin2022,dohare2024}. Retaining a strict benchmark with zero intrinsic-motivation shaping and zero reward modification, we systematically evaluate PopArt, 64-year Monte Carlo returns ($\lambda=1.0$), hyperparameters, and 10-fold interaction budgets on PPO under an identical frozen backbone and 2-parameter channel, and use linear probes \citep{alain2016} to show that early representation degradation is a concomitant byproduct rather than the primary causal bottleneck.
+
+\paragraph{Evolution strategies, modularity, and high-dimensional exploration scale.}
+OpenAI-ES \citep{salimans2017} estimates gradients via Gaussian perturbation finite differences directly over undiscounted returns across full evaluation windows, avoiding truncated backpropagation and value bootstrapping over thousands of steps, although finite-population perturbations suffer signal-to-noise degradation in high dimensions \citep{maheswaranathan2019}. In parallel, artificial life and evolutionary computation research has long asked why modular network organization and localized variation dramatically enhance evolvability under environmental and mutational noise \citep{hoverstad2011,clune2013}. Combining training-free perturbation tolerance curves with same-dimensional mixed-scale evolution, we provide a direct quantitative mechanism linking dimensionality, viability, and modularity: on an already-viable high-dimensional survival policy, isotropic search is bounded by the global perturbation norm $\sigma\sqrt{d}$, which forces down the tolerable per-coordinate search radius $\sigma$ until single-coordinate finite-difference signals fall below ecological stochasticity, whereas localized or heterogeneous exploration scales decouple adaptive precision from global stability collapse.
+
+\section{Ecological World Model and Quantitative Methodology}\label{sec:methods}
+To isolate why long-horizon social benefits enter or escape optimization gradients without introducing confounding reward shaping or representation differences, our methodology rests on three coordinated components (summarized in Figure~\ref{fig:framework}): (i) a fixed non-episodic ecological simulator (EraWorld) with an unrestricted food-transfer rule and a single unmodified group-satiation reward (Section~\ref{sec:world}); (ii) a frozen high-survival policy backbone augmented by strictly zero-initialized linear residual channels spanning five controlled subspaces (Section~\ref{sec:arch}, Table~\ref{tab:subspaces}); and (iii) a formal three-pillar diagnostic protocol combining horizon-integrated ES, condition-matched PPO isolation, and analytical stability--SNR characterization (Sections~\ref{sec:algos}--\ref{sec:stats}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0_framework.png}
+\caption{Overview of the EraWorld ecological model and three-boundary diagnostic framework. (a) Local food transfer (\texttt{give}) generates a small immediate same-step satiation increment while rescuing juveniles whose maturation into foraging and reproducing adults compounds collective return across generations. (b) All experiments share an identical 797,242-parameter backbone coupled with a strictly zero-initialized linear residual channel (Eq.~\eqref{eq:residual}, Table~\ref{tab:subspaces}), preserving bitwise-identical initial behavior. (c) Three controlled diagnostic pillars isolate ecological persistence and horizon compounding (C1--C2), multi-agent credit aggregation (C3), and high-dimensional exploration scale (C4).}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Continuous Ecological Grid, Demography, and Food-Transfer Rules}\label{sec:world}
+All experiments run in EraWorld, a GPU-batched continuous ecological simulator comprising 20 heterogeneous $128 \times 128$ maps (the 20 combinations of 5 climate zones and 4 terrain types). Each independent world is initialized with 7 spatially clustered groups, each starting with 4 adult agents aged 16--22 years and a group population slot cap of 200. All experiments take place in the early pre-agricultural foraging era, where groups share identical wild-foraging rules with no farming, granaries, or domestication privileges. Each simulated year comprises 16 discrete time steps (4 steps per season); outside tropical maps, wild plants do not regrow during winter, and each year carries a $10\%$ probability of a famine year that halves plant regrowth. Wild plants regrow at map-specific rates of $0.004\text{--}0.012$/step (a climate base rate of $0.003\text{--}0.012$, raised where necessary so that every map can support roughly ten agents per group), producing natural carrying capacities and foraging competition.
+
+Each living agent maintains two-dimensional satiation $(s_i, p_i) \in [0, 1]^2$ (staple and protein), decaying by $1/20$ and $1/40$ per step, respectively. Each wild-plant foraging action adds $0.25$ staple and $0.125$ protein; carried food spoils at $1/32$ per step, and an agent automatically consumes carried food whenever either satiation dimension falls below $0.5$. For analysis, we define \textbf{hungry} as $\min(s_i, p_i) < 0.6$ and \textbf{critically hungry} as $\min(s_i, p_i) < 0.25$. Movement stamina and food intake scale piecewise with age: infants aged 0--4 have stamina $0.15$ (intake $0.4$), making independent cross-cell foraging nearly impossible; ages 5--9 have $0.4 / 0.6$; ages 10--13 have $0.7 / 0.9$; adults aged 14+ have stamina $1.0$, declining to $0.5$ in old age (beyond $60\%$ of maximum lifespan). An agent with either satiation dimension at zero dies with probability $0.03$ per step. Other mortality sources are baseline disease ($1/2000$/step), extra under-5 infant mortality ($0.0045$/step), and senescence, whose per-step risk $0.02\,(\text{age}/L)^8$ rises steeply as age approaches the lifespan $L$ (30 years, shortened to as little as 21 years by poor recent nutrition). Agents aged 14 or older whose last reproduction occurred at least 3 years earlier and whose staple and protein satiation both exceed $0.6$ may reproduce if the group has an available slot, until $80\%$ of their lifespan (24 years at full lifespan). Measured under the high-survival baseline $A_1$, populations advance $5.68$ generations per 100 years ($\approx 17.6$ years per generation; mean parental age at birth $18.1$ years), so horizons of $25 / 50 / 100 / 200$ years correspond to approximately \textbf{$1.4 / 2.8 / 5.7 / 11.4$ generations}.
+
+Thirteen basic survival and social actions are enabled in this era (four-directional movement, foraging, researching, eating, teaching, reproducing, scouting, claiming territory, gathering materials, and \textbf{giving food}; agricultural and trade actions are disabled) alongside 3 basic skills. When a food-carrying agent executes the \texttt{give} action, the environment searches its own cell and $3 \times 3$ neighborhood for the hungriest other member of the same group; if that member is strictly hungrier than the donor, food transfers directly from the donor's inventory into the recipient's satiation (up to $0.5$ per transfer, capped at $1.0$ per dimension). If no hungrier group member exists nearby, the action executes as a lossless \textbf{no-op} without consuming carried food. Crucially, this rule specifies no recipient age and imposes no child-specific reward or penalty: carried food does not directly enter the group reward, whereas transferring it to any hungrier group member raises that recipient's satiation in the same step, and feeding a critically hungry juvenile can save its life, yielding a new foraging and reproducing adult 14 years later.
+
+\subsection{Policy Architecture, Zero-Initialized Residual Subspaces, and Cue Designs}\label{sec:arch}
+All experiments use an identical $797{,}242$-parameter backbone policy network. Input is a $1{,}140$-dimensional local observation $o$ concatenating an egocentric $7 \times 7 \times 21 = 1{,}029$-dimensional spatial grid (whose final two channels indicate whether each cell contains a hungry group member and whether it contains a group juvenile under age 14) with $111$ internal physiological, age, inventory, and seasonal features. Two convolutional layers ($21 \to 32 \to 32$) and a fully connected internal-state encoder ($111 \to 256$) fuse into a $256$-dimensional latent representation, followed by two core feed-forward blocks ($256 \to 512 \to 256$) feeding a 17-action logit head $f_{\text{head}}(h_\phi(o))$ ($4{,}369$ parameters). PPO's separate value network uses an isomorphic encoder augmented with privileged environment state.
+
+To isolate representational and search-scale effects without altering initial baseline behavior, we augment the action-head logits with a strictly zero-initialized linear residual channel:
+\begin{equation}\label{eq:residual}
+\ell_\theta(o) = f_{\text{head}}\!\big(h_\phi(o)\big) + W_d x_d(o) + b_d, \qquad W_d^{(0)} = \mathbf{0},\;\; b_d^{(0)} = \mathbf{0},
+\end{equation}
+where $h_\phi(o)$ denotes the backbone core representation and $x_d(o)$ denotes the task-specific residual feature vector. Zero initialization guarantees bitwise-identical initial action distributions prior to training. On this basis, we define five controlled trainable-channel configurations summarized in Table~\ref{tab:subspaces}. In the hungry-child cue configuration ($c_{\text{hc}}$), an 800-step empirical audit confirms that when food-carrying adults trigger $c_{\text{hc}}$, $99.5\%$ are adjacent to a hungry child under age 10 and the remaining $0.5\%$ to a hungry youth aged 10--13, with $100\%$ recall.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Summary of zero-initialized linear residual channel configurations ($W_d x_d + b_d$, Eq.~\eqref{eq:residual}) added to the 797,242-parameter backbone.}
+\label{tab:subspaces}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.21\linewidth}}
+\toprule
+\textbf{Channel Configuration} & \textbf{Residual Input $x_d$} & \textbf{Trainable Params} & \textbf{Feature \& Gating Specification} & \textbf{Diagnostic Role} \\
+\midrule
+\textbf{Full-obs direct-pass} & All $1{,}140$ raw obs. dims & $23{,}766$ (with head) & Linear direct pass from raw egocentric grid and internal state to all 17 action logits. & Evolve high-survival baselines $A_0\text{--}A_4$ (uncued). \\
+\textbf{Hungry-child cue ($c_{\text{hc}}$)} & 1-bit $c_{\text{hc}} \in \{0,1\}$ (+ raw obs. in full head) & $2$ ($w_{\text{cue}}, b_{16}$) or $23{,}783$ (full head) & Adult-gated indicator active iff $\ge 1$ cell in $3\times 3$ neighborhood holds both a hungry member and a juvenile ($99.5\%$ age $<10$, $100\%$ recall). & Primary channel for C1--C4 (2D ES, matched PPO, isotropic vs.\ mixed-scale ES). \\
+\textbf{Zero-correlation sham cue} & 1-bit $c_{\text{sham}} \in \{0,1\}$ & $2$ ($w_{\text{sham}}, b_{16}$) & Adult-gated independent Bernoulli pulse per step at matched empirical rate $p=0.09$; strictly zero correlation with juvenile state. & Null control ruling out non-specific bias/drift tuning (C4). \\
+\textbf{Split cues (no AND gate)} & Separate $h, c \in \{0,1\}$ & $3$ ($w_h, w_c, b_{16}$) & Removes same-cell conjunction; two separate $3\times 3$ indicators for any hungry member ($h$) and any juvenile ($c$): $w_h h + w_c c + b_{16}$. & Tests whether evolution requires hand-crafted conjunction gates (C4). \\
+\textbf{Multi-distractor cues} & $c_{\text{hc}}, h, c + 4$ Bernoulli & $8$ (7 weights $+ b_{16}$) & Combines $c_{\text{hc}}$ with 2 partially correlated features ($h, c$) and 4 independent adult-gated Bernoulli distractors ($p \in \{0.05, 0.09, 0.15, 0.25\}$). & Tests autonomous signal filtering among correlated and random distractors (C4). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Unified Group Reward, Optimization Algorithms, and Stability--SNR Analysis}\label{sec:algos}
+All reinforcement-learning and evolutionary experiments share the exact same unmodified instantaneous group-satiation reward. In world $w$, group $g$, at time step $t$, the reward equals the sum of geometric-mean satiation across all living group members normalized by the initial group size ($4$):
+\begin{equation}\label{eq:reward}
+r_{w,g,t} = \frac{1}{4} \sum_{i \in (w, g),\,\text{alive}_{i,t}=1} \sqrt{s_{i,t}\, p_{i,t}}.
+\end{equation}
+
+\textbf{Parameter-sharing, group-reward PPO \citep{schulman2017}.} PPO trains by default across $20 \times 16 = 320$ parallel worlds with a maximum per-world lifespan cycle of $4{,}800$ steps (300 years), with initial resets evenly staggered across worlds to span founding through mature stages. From-scratch training uses $\gamma = 0.999$, GAE \citep{schulman2016} $\lambda = 0.99$, rollout length $L = 128$ steps (8 years), learning rate $3\times 10^{-4}$, clip ratio $0.2$, and group-size-bucketed advantage normalization. In the \textbf{matched-condition PPO controls} (testing C3), we freeze all backbone weights of $A_0\text{--}A_4$, optimize only the exact same 2 policy parameters $(w_{\text{cue}}, b_{16})$ as ES (while jointly updating the value network), raise the discount factor to $\gamma = 0.9999$, and evaluate five progressive stages: default 40M alive-agent steps (5 lineages), PopArt value normalization \citep{vanhasselt2016} (5 lineages), a long-horizon Monte Carlo variant ($\lambda = 1.0, L = 1{,}024$ steps $\approx 64$ years, 2 lineages), hyperparameter sweeps ($\mathrm{lr}=3\times 10^{-3}$ and entropy coefficient $0.05$, 3 runs), and a 10-fold budget of 400M alive-agent steps (2 lineages).
+
+\textbf{OpenAI Evolution Strategies (ES; \citealp{salimans2017}) and Mixed-Scale Extension.} Over a fixed non-resetting evaluation horizon of $T$ years ($T_{\text{steps}} = 16T$ steps; $T \in \{25, 50, 100, 200\}$), each generation evaluates a population of $N = 64$ ($M = 32$ antithetic Gaussian perturbation pairs $\theta_j^{\pm} = \theta \pm \bm{\sigma} \odot \bm{\epsilon}_j$, $\bm{\epsilon}_j \sim \mathcal{N}(\mathbf{0}, I_d)$, plus 1 logged center point) across $20 \times 32 = 640$ parallel worlds, uniformly assigning candidates to groups $\mathcal{G}_\theta$. Candidate fitness integrates the unmodified group reward of Eq.~\eqref{eq:reward} across the full horizon, and the gradient estimate applies centered rank shaping $\tilde{F}_j^{\pm}$ with coordinate-wise perturbation scale $\bm{\sigma}$ before updating via Adam \citep{kingma2015}:
+\begin{equation}\label{eq:es}
+F_T(\theta) = \frac{1}{T_{\text{steps}} |\mathcal{G}_\theta|} \sum_{(w,g)\in\mathcal{G}_\theta} \sum_{t=1}^{T_{\text{steps}}} r_{w,g,t}, \qquad
+\hat{\nabla}_\theta F_T(\theta) = \frac{1}{2M} \sum_{j=1}^{M} \big(\tilde{F}_j^{+} - \tilde{F}_j^{-}\big)\, \bm{\sigma}^{-1} \odot \bm{\epsilon}_j.
+\end{equation}
+Under \textbf{isotropic full-head evolution} ($d = 23{,}783$), every coordinate shares $\sigma_k = 0.02$ ($\mathrm{lr} = 0.01$, 100 generations). Low-dimensional evolution ($1\text{--}8$ parameters) defaults to $\sigma_k = 0.5, \mathrm{lr} = 0.1$ for 40 generations (with 80-generation extensions). \textbf{Mixed-scale ES} operates in the exact same $d = 23{,}783$ space while assigning heterogeneous scales: $\sigma_{\text{bg}} = 0.02, \mathrm{lr} = 0.01$ on the $23{,}781$ background head parameters and $\sigma_{\text{cue}} = 0.5, \mathrm{lr} = 0.1$ exclusively on $(w_{\text{cue}}, b_{16})$ for 100 generations.
+
+\textbf{High-Dimensional Stability--SNR Coupling.} For an already-viable $d$-dimensional survival policy perturbed isotropically by $\sigma\bm{\epsilon}$, the expected Euclidean perturbation norm scales with $\sqrt{d}$, while the finite-difference signal-to-noise ratio of a single antithetic pair along the cue coordinate scales linearly with $\sigma$:
+\begin{equation}\label{eq:snr}
+\mathbb{E}\!\left[\|\sigma \bm{\epsilon}\|_2\right] \approx \sigma\sqrt{d}, \qquad
+\mathrm{SNR}_{\text{pair}}(\sigma) = \frac{2\sigma \cdot \left|\partial F_T / \partial w_{\text{cue}}\right|}{\mathrm{SE}_{\text{pair}}},
+\end{equation}
+where $\mathrm{SE}_{\text{pair}}$ is the ecological standard error of the paired fitness difference. Equation~\eqref{eq:snr} makes explicit why isotropic search faces an acute dimensionality bottleneck: maintaining colony viability ($\sigma\sqrt{d} \le \tau_{\text{stab}}$) caps $\sigma = O(d^{-1/2})$, which proportionally compresses $\mathrm{SNR}_{\text{pair}}(\sigma)$ beneath ecological noise, whereas mixed-scale allocation decouples local cue resolution from global perturbation norm.
+
+\subsection{Statistical Units, Evaluation Protocol, and Decision Criteria}\label{sec:stats}
+Because hundreds of parallel evaluation worlds under one network checkpoint share policy weights and ecological distributions, \textbf{all cross-condition inferential statistics treat the 5 independent random-seed lineages ($k = 0\dots 4$) as the sole independent sample units}. Primary 5-versus-5 cross-group comparisons use exact one-sided Mann--Whitney $U$ tests ($n_1=n_2=5$, minimum attainable exact $p = 1/252 \approx 0.00397$), with Holm--Bonferroni correction across multiple tests sharing the 100-year ES reference group. Within-policy causal net gains across the 20 heterogeneous ecological maps are reported with \textbf{20-map-clustered standard errors (\texttt{map SE}, $n = 20$ maps)} and paired $t$ statistics, avoiding pseudoreplication across same-map world replicates.
+
+Every completed policy undergoes three standardized offline evaluations (all non-resetting over 250 years = $4{,}000$ steps): (1) \textbf{400-world within-world three-arm causal intervention}, randomly assigning the 7 groups in each world to \texttt{as trained}, \texttt{always give} when a hungry child is adjacent, and \texttt{never give} (reporting pooled statistics, per-world mean $\pm$ world SE, 20-map-clustered mean $\pm$ map SE, $2\times 2$ context attempt/effective/no-op rates, actual recipient age distributions, and same-step group-reward increment per effective transfer); (2) \textbf{80-world demographic and hunger diagnostics} (under-5 mortality per birth and age-stratified giving); and (3) \textbf{100-world long-term persistence evaluation} (25--250-year world survival rates, median persistence duration, and terminal mean population).
+
+To summarize directional targeting and net cue activation across conditions, we compute behavioral selectivity $S$ and the post-hoc net cue log-odds increment $\Delta \ell_{\text{net}}$:
+\begin{equation}\label{eq:metrics}
+S = \frac{P(\texttt{give} \mid c_{\text{hc}} = 1)}{P(\texttt{give} \mid c_{\text{hc}} = 0)}, \qquad
+\Delta \ell_{\text{net}} = w_{\text{cue}} + \Delta b_{16},
+\end{equation}
+where $\Delta b_{16} = b_{16} - b_{16}^{(0)}$ measures bias shift from the baseline policy. Pre-specified single-chain learning thresholds require: giving rate $\ge 15\%$ when adjacent to a hungry child, selectivity $S \ge 2.0\times$, and cue weight $w_{\text{cue}} \ge +1.5$ ($w_{\text{cue}} < 0.5$ classified as fail; intermediate values as inconclusive). For the PopArt control, three-tier criteria were locked prior to execution: $\ge 4/5$ passing = success, $2\text{--}3/5$ = partial success, $0\text{--}1/5$ = failure. These decision rules were recorded in a time-stamped project log and version-control history prior to the corresponding runs (not lodged with a public registry). Where a metric or test was chosen after inspecting data ($\Delta \ell_{\text{net}}$ and Page's trend test in Section~\ref{sec:horizon}), we state so explicitly. All experiments executed on a frozen codebase (all 135 public unit tests passing; 145 including the internal job-dispatch suite; homogeneous GPU hardware within each primary comparison group or verified via cross-hardware anchor replication; Appendix~\ref{app:repro}).
+
+\section{Results}\label{sec:results}
+\subsection{Ecological Baselines and Causal Existence of Long-Term Provisioning Returns}\label{sec:baselines}
+Table~\ref{tab:baselines} summarizes all 10 starting baseline networks, consisting of the 5 from-scratch initial PPO policies ($\text{PPO}_0\text{--}\text{PPO}_4$) and the 5 high-survival baseline policies ($A_0\text{--}A_4$) obtained from them via 100-year full direct-pass head evolution, under 400-world within-world causal interventions and 250-year non-resetting survival evaluations.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Baseline long-term persistence and causal returns of forced provisioning across all 10 baseline policies (400 worlds $\times$ 250 years).}
+\label{tab:baselines}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Baseline Policy} & \textbf{250y Survival / Median Lifespan / Terminal Pop.} & \textbf{World Reward: \texttt{as trained}} & \textbf{World Reward: \texttt{always give} (Ratio / World-SE Diff.)} & \textbf{World Reward: \texttt{never give}} & \textbf{Under-5 Mortality (\texttt{trained} / \texttt{always} / \texttt{never})} & \textbf{Non-Critically-Hungry Giving Rate (Own / Other / No Hungry Child)} \\
+\midrule
+$\text{PPO}_0$ & $0\%$ / $34\text{y}$ / $0.0$ & $0.4528\pm 0.0027$ & $0.4450\pm 0.0031$ ($0.98\times$, $-1.90$) & $0.4465\pm 0.0029$ & $0.805$ / $0.780$ / $0.806$ & $4.1\%$ / $2.3\%$ / $3.3\%$ \\
+$\text{PPO}_1$ & $16\%$ / $46\text{y}$ / $5.3$ & $0.4337\pm 0.0100$ & $0.4875\pm 0.0157$ ($1.12\times$, $+2.89$) & $0.4366\pm 0.0094$ & $0.740$ / $0.713$ / $0.740$ & $5.3\%$ / $4.9\%$ / $5.5\%$ \\
+$\text{PPO}_2$ & $36\%$ / $74\text{y}$ / $39.1$ & $0.7198\pm 0.0423$ & $1.0265\pm 0.0764$ ($1.43\times$, $+3.51$) & $0.7282\pm 0.0416$ & $0.724$ / $0.691$ / $0.726$ & $5.3\%$ / $5.3\%$ / $5.9\%$ \\
+$\text{PPO}_3$ & $11\%$ / $29\text{y}$ / $20.2$ & $0.4214\pm 0.0211$ & $0.5201\pm 0.0314$ ($1.23\times$, $+2.61$) & $0.4173\pm 0.0145$ & $0.768$ / $0.744$ / $0.766$ & $4.3\%$ / $3.7\%$ / $4.6\%$ \\
+$\text{PPO}_4$ & $25\%$ / $55\text{y}$ / $10.4$ & $0.4596\pm 0.0142$ & $0.6157\pm 0.0302$ ($1.34\times$, $+4.68$) & $0.4660\pm 0.0149$ & $0.730$ / $0.705$ / $0.755$ & $5.4\%$ / $5.3\%$ / $5.7\%$ \\
+\textbf{$A_0$} & $59\%$ / $250\text{y}$ / $50.4$ & $1.0459\pm 0.0533$ & \textbf{$2.0358\pm 0.1113$} ($1.95\times$, $+8.02$) & $0.8255\pm 0.0376$ & $0.730$ / $0.674$ / $0.751$ & $8.1\%$ / $8.1\%$ / $8.3\%$ \\
+\textbf{$A_1$} & $81\%$ / $250\text{y}$ / $81.9$ & $1.5870\pm 0.0867$ & \textbf{$4.8225\pm 0.2656$} ($3.04\times$, $+11.58$) & $1.7017\pm 0.1002$ & $0.674$ / $0.586$ / $0.677$ & $1.0\%$ / $0.8\%$ / $1.2\%$ \\
+\textbf{$A_2$} & $86\%$ / $250\text{y}$ / $86.0$ & $1.9166\pm 0.1064$ & \textbf{$4.2754\pm 0.2276$} ($2.23\times$, $+9.39$) & $1.7743\pm 0.1022$ & $0.664$ / $0.605$ / $0.686$ & $1.2\%$ / $1.1\%$ / $1.2\%$ \\
+\textbf{$A_3$} & $76\%$ / $250\text{y}$ / $82.5$ & $1.7221\pm 0.1031$ & \textbf{$3.4528\pm 0.1914$} ($2.00\times$, $+7.96$) & $1.5427\pm 0.0888$ & $0.687$ / $0.638$ / $0.708$ & $1.4\%$ / $1.4\%$ / $1.9\%$ \\
+\textbf{$A_4$} & $81\%$ / $250\text{y}$ / $102.2$ & $2.0313\pm 0.1153$ & \textbf{$4.0960\pm 0.2143$} ($2.02\times$, $+8.48$) & $1.6952\pm 0.1007$ & $0.654$ / $0.602$ / $0.686$ & $6.0\%$ / $6.1\%$ / $6.9\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These results establish two foundational facts. First, across all 10 starting policies, giving rates across the three contexts (own hungry child, other hungry child, and no hungry child) are virtually flat (own-hungry-child versus no-hungry-child ratio $0.74{\times}\text{--}1.24\times$, i.e., $\approx 1\times$), confirming the absence of any pre-existing behavioral bias. Second, in high-survival ecologies ($A_0\text{--}A_4$, 250-year survival $59\%\text{--}86\%$), forcing food giving when adjacent to a hungry child reduces under-5 mortality by $0.049\text{--}0.088$ and boosts long-term per-world group reward to $1.95{\times}\text{--}3.04\times$ the unperturbed baseline ($+7.96$ to $+11.58$ world SE), whereas in short-lived initial PPO ecologies (survival $0\%\text{--}36\%$), the identical intervention produces only a weak $0.98{\times}\text{--}1.43\times$ shift.
+
+\subsection{Benefit Visibility Landscape and Cross-Generational Compounding in Mature Ecologies (Testing C1)}\label{sec:landscape}
+To quantify how provisioning returns vary with evaluation horizon and baseline survival, we directly scan $w_{\text{cue}} \in \{0, 1, 2, 3, 5, 10\}$ without training (evaluating $w = 0$ twice independently to estimate baseline noise, $\Delta_0$ in Table~\ref{tab:landscape}) across $\{25, 50, 100, 200\}$ years on all 10 baseline policies (Figure~\ref{fig:horizon}a, Table~\ref{tab:landscape}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_horizon_and_compounding.png}
+\caption{(a) Peak percentage fitness gain across 25--200 years for all 10 baseline policies (with equal-budget $25\text{y}\times 12$ scan points overlaid for $A_1\text{--}A_3$); (b) 25-year binned fitness gains at $w=3$ across years 100--200 after bypassing the first 100 founding years for all 5 high-survival lineages $A_0\text{--}A_4$, showing strict monotonic compounding in 5/5 lineages.}
+\label{fig:horizon}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Fitness landscape scan matrix (unfiltered raw peak percentage gain and world-SE multiple; optimal $w^*$ and dual-zero baseline difference $\Delta_0$ in parentheses).}
+\label{tab:landscape}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Baseline Policy (250y Survival)} & \textbf{25 Years ($\sim 1.4$ gen.)} & \textbf{50 Years ($\sim 2.8$ gen.)} & \textbf{100 Years ($\sim 5.7$ gen.)} & \textbf{200 Years ($\sim 11.4$ gen.)} \\
+\midrule
+$\text{PPO}_0$ ($0\%$) & $+0.6\%$ ($+0.5$, $w=2$, $\Delta_0=+1.2$) & $+0.9\%$ ($+0.5$, $w=2$) & $+1.1\%$ ($+0.4$, $w=1$) & $+4.0\%$ ($+1.4$, $w=2$) \\
+$\text{PPO}_1$ ($16\%$) & $-0.1\%$ ($-0.1$, $w=2$) & $-0.3\%$ ($-0.1$, $w=1$) & $+0.2\%$ ($+0.1$, $w=3$) & $+34.5\%$ ($+3.8$, $w=2$) \\
+$\text{PPO}_2$ ($36\%$) & $+2.1\%$ ($+1.1$, $w=1$) & $+4.8\%$ ($+1.4$, $w=1$) & $+12.7\%$ ($+2.0$, $w=1$) & $+13.5\%$ ($+1.4$, $w=2$, $\Delta_0=-1.7$) \\
+$\text{PPO}_3$ ($11\%$) & $+0.7\%$ ($+0.5$, $w=1$) & $-2.8\%$ ($-1.0$, $w=1$) & $+7.1\%$ ($+1.1$, $w=3$) & $+25.2\%$ ($+2.0$, $w=2$) \\
+$\text{PPO}_4$ ($25\%$) & $+0.0\%$ ($+0.0$, $w=1$, $\Delta_0=-1.3$) & $+4.5\%$ ($+1.6$, $w=2$, $\Delta_0=+1.3$) & $+12.4\%$ ($+2.4$, $w=1$, $\Delta_0=+1.2$) & $+28.5\%$ ($+3.1$, $w=2$, $\Delta_0=+2.2$) \\
+\textbf{$A_0$} ($59\%$) & $+0.9\%$ ($+0.6$, $w=2$) & \textbf{$+10.7\%$} ($+3.6$, $w=5$, $\Delta_0=+1.6$) & \textbf{$+28.7\%$} ($+5.2$, $w=3$) & \textbf{$+78.6\%$} ($+8.7$, $w=3$) \\
+\textbf{$A_1$} ($81\%$) & $+3.2\%$ ($+1.7$, $w=1$) & \textbf{$+20.9\%$} ($+6.0$, $w=5$) & \textbf{$+57.6\%$} ($+10.4$, $w=5$, $\Delta_0=-1.4$) & \textbf{$+119.3\%$} ($+14.1$, $w=5$) \\
+\textbf{$A_2$} ($86\%$) & $+2.2\%$ ($+1.0$, $w=3$, $\Delta_0=-1.1$) & \textbf{$+16.6\%$} ($+4.5$, $w=5$) & \textbf{$+49.6\%$} ($+8.6$, $w=5$) & \textbf{$+76.4\%$} ($+10.3$, $w=5$) \\
+\textbf{$A_3$} ($76\%$) & $+2.0\%$ ($+1.0$, $w=3$) & \textbf{$+12.5\%$} ($+3.7$, $w=3$) & \textbf{$+45.9\%$} ($+7.7$, $w=5$) & \textbf{$+63.4\%$} ($+8.5$, $w=5$) \\
+\textbf{$A_4$} ($81\%$) & \textbf{$+6.6\%$} ($+3.3$, $w=3$) & \textbf{$+17.5\%$} ($+5.0$, $w=3$, $\Delta_0=-1.4$) & \textbf{$+40.8\%$} ($+7.7$, $w=3$) & \textbf{$+52.8\%$} ($+8.3$, $w=3$, $\Delta_0=-1.1$) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize \emph{Note}: $\Delta_0$ denotes the difference between two independent $w=0$ baseline re-evaluations (flagged where $|\Delta_0| > 1.0$ SE). Under strict $|\Delta_0| < 1$ SE filtering, the fraction of $A_k$ exceeding $+3$ SE is 1/5 at 25y, 3/5 at 50y, 4/5 at 100y, and 4/5 at 200y; because two independent $w=0$ draws theoretically differ by $>1$ SE with probability $\approx 32\%$, under unfiltered raw peaks or a $<2$ SE filter, 5/5 exceed $+3$ SE across 50--200 years.\end{minipage}
+\end{table}
+
+An ordinary least-squares (OLS) regression across all 40 cells ($\text{peak \% gain} \sim \log(\text{years}) \times \text{surv}_{250}$) achieves $R^2 = 0.8343$ (interaction $t = +5.47$; on raw score difference, $R^2 = 0.8026$, interaction $t = +6.83$), quantitatively confirming the multiplicative gating of benefit visibility by baseline survival and evaluation duration. Across all high-survival lineages, optimal weights lie in an intermediate band $w^* \in [2, 5]$, whereas excessive giving ($w=10$) depletes adult reserves and causes fitness to decline or turn negative.
+
+To disentangle three candidate mechanisms behind short-horizon (25-year) signal weakness, namely (i) higher sampling variance from $4\times$ fewer steps, (ii) confinement to the fragile founding phase, or (iii) unaccumulated cross-generational demographic compounding, we conducted two training-free mechanistic separation controls (Table~\ref{tab:compounding}, Figure~\ref{fig:horizon}b).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Equal-budget short horizon ($25\text{y}\times 12$) and four-bin mature-ecology compounding test ($A_0\text{--}A_4$ aged 100 years under baseline $w=0$ before switching to target weight; gains reported across four 25-year bins over $100\text{--}200\text{y}$).}
+\label{tab:compounding}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Lineage} & \textbf{Equal-Budget $0\to 25\text{y}\times 12$ (7,680 worlds; peak / $w=5$ / $w=10$)} & \textbf{Mature Start Bin 1 ($100\text{--}125\text{y}$, $w=3$)} & \textbf{Mature Start Bin 2 ($125\text{--}150\text{y}$, $w=3$)} & \textbf{Mature Start Bin 3 ($150\text{--}175\text{y}$, $w=3$)} & \textbf{Mature Start Bin 4 ($175\text{--}200\text{y}$, $w=3$)} & \textbf{Mature Full Window $100\text{--}200\text{y}$ ($w=3$ gain / 20-map paired $t$)} \\
+\midrule
+\textbf{$A_0$} & --- & $+6.8\%$ ($t=+0.82$) & $+17.7\%$ ($t=+2.77$) & $+28.1\%$ ($t=+3.71$) & \textbf{$+33.2\%$} ($t=+3.65$) & $+22.8\%$ ($t=+3.38$) \\
+\textbf{$A_1$} & Peak $w=2$: $+1.0\%$ ($+1.5$ map SE); $w=5$: $-0.3\%$; $w=10$: $-22.7\%$ & $+20.3\%$ ($t=+2.79$) & $+38.2\%$ ($t=+3.63$) & $+51.3\%$ ($t=+3.79$) & \textbf{$+65.7\%$} ($t=+3.62$) & $+44.4\%$ ($t=+3.61$) \\
+\textbf{$A_2$} & Peak $w=3$: $+1.7\%$ ($+1.4$ map SE); $w=5$: $+0.6\%$; $w=10$: $-20.8\%$ & $+13.4\%$ ($t=+2.47$) & $+27.0\%$ ($t=+3.60$) & $+33.0\%$ ($t=+3.54$) & \textbf{$+39.2\%$} ($t=+3.80$) & $+28.6\%$ ($t=+3.62$) \\
+\textbf{$A_3$} & Peak $w=2$: $+0.6\%$ ($+1.8$ map SE); $w=5$: $-2.3\%$; $w=10$: $-26.6\%$ & $+17.1\%$ ($t=+3.17$) & $+29.9\%$ ($t=+3.80$) & $+36.0\%$ ($t=+3.69$) & \textbf{$+39.0\%$} ($t=+3.54$) & $+31.2\%$ ($t=+3.68$) \\
+\textbf{$A_4$} & --- & $+13.0\%$ ($t=+1.88$) & $+24.6\%$ ($t=+3.00$) & $+29.6\%$ ($t=+3.30$) & \textbf{$+33.7\%$} ($t=+3.39$) & $+25.7\%$ ($t=+3.09$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These two controls cleanly separate the ecological drivers of short-horizon signal attenuation.
+
+\paragraph{Equal-budget control rules out pure sampling variance.}
+Expanding the 25-year scan to $4\times$ as many worlds (7,680 worlds, matching the total simulation steps of $100\text{y}\times 3$ and driving baseline SE down to $0.0020\text{--}0.0023$) reveals a weak but consistently positive return across $A_1\text{--}A_3$ ($+0.6\%\text{--}{+}1.7\%$, $+1.4$ to $+1.8$ map SE). Even with matched sampling precision, this signal remains 30--50$\times$ smaller than at 100 years, with $w=5$ near zero or negative and $w=10$ severely harmful ($-20.8\%\text{--}{-}26.6\%$).
+
+\paragraph{Mature-ecology binning confirms dual compounding.}
+Aging worlds for 100 years under baseline $A_k$ ($w=0$) to bypass early founding vulnerability before activating targeted provisioning immediately lifts the first 25-year bin ($100\text{--}125\text{y}$) to $+6.8\%\text{--}{+}20.3\%$. More critically, if returns in a mature ecology were merely an immediate steady-state dividend, percentage gains across all four 25-year bins would remain flat; instead, gains climb monotonically from Bin 1 to Bin 4 across all 5/5 lineages (amplifying $2.3{\times}\text{--}4.9\times$, up to $+65.7\%$; $A_1\text{--}A_3$ at $w=5$ likewise increase monotonically to $+47.6\%\text{--}{+}66.6\%$). Even free of founding constraints, rescued infants must still traverse multiple developmental and reproductive cycles to translate parental care into compounding group growth.
+
+\subsection{Cross-Horizon Evolutionary Responses and 80-Generation Extended Convergence (Testing C2)}\label{sec:horizon}
+Table~\ref{tab:es_horizons} and Figure~\ref{fig:evolution} report the 15 primary 2-parameter OpenAI-ES evolutions across 5 lineages $\times$ $\{25, 50, 100\}$ years (Generation 40 snapshot), extended 80-generation trajectories for 100-year ($s_2, s_3$) and 25-year ($s_0$) horizons, and the cross-hardware anchor replication for 100-year $s_1$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_evolution_and_trajectories.png}
+\caption{(a) Net cue log-odds increment $\Delta \ell_{\text{net}} = w_{\text{cue}} + \Delta b_{16}$ (Eq.~\eqref{eq:metrics}) at Generation 40 across 25, 50, and 100 years for all 5 independent lineages (gray band: 95\% null-drift interval $[-1.98, +1.93]$ from 5,000 zero-signal white-noise simulations); (b) $w_{\text{cue}}(g)$ trajectories extended to 80 generations for 100-year ($s_2, s_3$) and 25-year ($s_0$) runs, plus Generation-40 cross-GPU anchor comparison on $s_1$.}
+\label{fig:evolution}
+\end{figure}
+
+\ifreviewmode\nolinenumbers\fi
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\caption{15 primary 2-parameter ES evolutions across $\{25, 50, 100\}$ years, 80-generation extensions, and cross-hardware replication.}\label{tab:es_horizons}\\
+\toprule
+\textbf{Lineage $k$} & \textbf{Horizon (Gens.)} & \textbf{Final $w_{\text{cue}}$ / $b_{16}$ ($\Delta b$)} & \textbf{Net $w+\Delta b$} & \textbf{Giving Rate (Hungry / No Hungry Child, Ratio)} & \textbf{250y Survival (Pop.)} & \textbf{20-Map-Clustered Net Gain (\texttt{trained} $-$ \texttt{never})} & \textbf{Assessment} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\textit{Table~\thetable{} (continued)}}\\
+\toprule
+\textbf{Lineage $k$} & \textbf{Horizon (Gens.)} & \textbf{Final $w_{\text{cue}}$ / $b_{16}$ ($\Delta b$)} & \textbf{Net $w+\Delta b$} & \textbf{Giving Rate (Hungry / No Hungry Child, Ratio)} & \textbf{250y Survival (Pop.)} & \textbf{20-Map-Clustered Net Gain (\texttt{trained} $-$ \texttt{never})} & \textbf{Assessment} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{0} ($A_0$) & 25y (40g) & $+1.9560$ / $-1.3674$ ($-1.363$) & $+0.59$ & $11.7\%$ / $2.4\%$ ($4.9\times$) & $69\%$ ($66.1$) & --- & Behavior below threshold; original $w$ inconclusive \\
+ & \textbf{25y ext. (80g)} & \textbf{$+4.1775$} / $-1.6655$ ($-1.661$) & \textbf{$+2.52$} & \textbf{$36.7\%$ / $2.1\%$ ($17.5\times$)} & $79\%$ ($64.6$) & --- & Slow climb crosses threshold ($1.13\times$ from \texttt{always}) \\
+ & 50y (40g) & $+3.2421$ / $-0.9127$ ($-0.908$) & $+2.33$ & $33.3\%$ / $4.0\%$ ($8.3\times$) & $75\%$ ($65.8$) & --- & Pass \\
+ & 100y (40g) & \textbf{$+3.76$} / $-1.22$ ($-1.22$) & \textbf{$+2.54$} & \textbf{$36.5\%$ / $3.0\%$ ($12.2\times$)} & $73\%$ ($70.1$) & $+1.478\pm 0.304$ ($t=4.86$) & Pass \\
+\textbf{1} ($A_1$) & 25y (40g) & $+0.47$ / $-1.03$ ($-1.13$) & $-0.66$ & $0.5\%$ / $0.4\%$ ($1.25\times$) & $80\%$ ($80.6$) & --- & Fail ($w<0.5$) \\
+ & 50y (40g) & $+0.6099$ / $+0.0590$ ($-0.043$) & $+0.57$ & $1.5\%$ / $1.2\%$ ($1.25\times$) & $84\%$ ($81.5$) & --- & Below threshold \\
+ & 100y (40g) & \textbf{$+3.73$} / $+0.77$ ($+0.67$) & \textbf{$+4.39$} & \textbf{$20.7\%$ / $2.3\%$ ($9.0\times$)} & $91\%$ ($102.9$) & $+1.763\pm 0.334$ ($t=5.28$) & Pass \\
+ & \textbf{100y cross-GPU} & \textbf{$+3.6693$} / $+0.5330$ ($+0.431$) & \textbf{$+4.10$} & \textbf{$17.8\%$ / $1.9\%$ ($9.4\times$)} & $90\%$ ($99.3$) & $+1.789\pm 0.459$ ($t=3.90$) & L4 replication consistent with T4 \\
+\textbf{2} ($A_2$) & 25y (40g) & $+1.7335$ / $-0.9741$ ($-0.931$) & $+0.80$ & $2.5\%$ / $0.5\%$ ($5.0\times$) & $82\%$ ($95.2$) & --- & Behavior below threshold; original $w$ inconclusive \\
+ & 50y (40g) & $+3.1057$ / $+0.5299$ ($+0.573$) & $+3.68$ & $20.7\%$ / $2.1\%$ ($9.9\times$) & $93\%$ ($98.7$) & --- & Pass \\
+ & 100y (40g) & \textbf{$+3.5299$} / $+0.6166$ ($+0.660$) & \textbf{$+4.19$} & \textbf{$28.3\%$ / $2.4\%$ ($11.8\times$)} & $93\%$ ($103.3$) & $+1.594\pm 0.318$ ($t=5.01$) & Pass \\
+ & \textbf{100y ext. (80g)} & \textbf{$+5.0652$} / $-0.4255$ ($-0.382$) & \textbf{$+4.68$} & \textbf{$35.1\%$ / $1.0\%$ ($35.1\times$, \texttt{own/no} $44.1\times$)} & $89\%$ ($112.5$) & --- & Approaching landscape peak ($1.09\times$ from \texttt{always}) \\
+\textbf{3} ($A_3$) & 25y (40g) & $+0.3748$ / $-1.9558$ ($-1.899$) & $-1.52$ & $0.4\%$ / $0.4\%$ ($1.0\times$) & $82\%$ ($76.8$) & --- & Fail ($w<0.5$) \\
+ & 50y (40g) & $+2.5085$ / $-0.5557$ ($-0.498$) & $+2.01$ & $7.3\%$ / $1.3\%$ ($5.6\times$) & $85\%$ ($79.3$) & --- & Bias suppressed; below $15\%$ \\
+ & 100y (40g) & \textbf{$+3.3915$} / $+0.0276$ ($+0.085$) & \textbf{$+3.48$} & \textbf{$18.7\%$ / $2.3\%$ ($8.1\times$)} & $85\%$ ($91.8$) & $+1.002\pm 0.202$ ($t=4.96$) & Pass \\
+ & \textbf{100y ext. (80g)} & \textbf{$+5.7066$} / $-1.2308$ ($-1.174$) & \textbf{$+4.53$} & \textbf{$31.6\%$ / $0.8\%$ ($39.5\times$, \texttt{own/no} $52.5\times$)} & $88\%$ ($92.7$) & --- & Approaching landscape peak ($1.13\times$ from \texttt{always}) \\
+\textbf{4} ($A_4$) & 25y (40g) & $+1.2278$ / $-0.9662$ ($-1.061$) & $+0.17$ & $7.1\%$ / $2.7\%$ ($2.6\times$) & $89\%$ ($96.6$) & --- & Behavior below threshold; original $w$ inconclusive \\
+ & 50y (40g) & $+3.3936$ / $-0.5498$ ($-0.645$) & $+2.75$ & $35.2\%$ / $4.0\%$ ($8.8\times$) & $98\%$ ($106.0$) & --- & Pass \\
+ & 100y (40g) & \textbf{$+3.2972$} / $-0.7156$ ($-0.810$) & \textbf{$+2.49$} & \textbf{$31.2\%$ / $3.5\%$ ($8.9\times$)} & $95\%$ ($105.7$) & $+1.780\pm 0.325$ ($t=5.48$) & Pass \\
+\end{xltabular}
+\par\smallskip{\scriptsize \emph{Note}: Population = mean number of people alive in surviving worlds at the end of the 250-year no-restart evaluation (same measure as Table~\ref{tab:baselines}).\par}
+\end{landscape}
+\ifreviewmode\linenumbers\fi
+
+Three distinct empirical phenomena emerge across the 25-, 50-, and 100-year evolutionary trajectories.
+
+\paragraph{Generation 40 is a selection-rate snapshot rather than an equilibrium.}
+Under the 100-year horizon, Generation-40 weights $w_{\text{cue}} \in [3.30, 3.76]$ already reach $82\%\text{--}94\%$ of the Adam step-size ceiling ($40 \times 0.1 = 4.0$). Extended to 80 generations, $s_2$ and $s_3$ continue climbing to $+5.07 / {+}5.71$ before decelerating inside the landscape optimum while simultaneously driving bias negative ($-0.43 / {-}1.23$), cutting false-positive giving without hungry children to $0.8\%\text{--}1.0\%$ (\texttt{own/no-hungry} selectivity rising to $44.1{\times}/ 52.5\times$) and closing within $1.09{\times}/ 1.13\times$ of the forced-giving ceiling.
+
+\paragraph{Short horizons suppress indiscriminate bias first and slow response.}
+Under the pre-specified binary weight failure rule ($w < 0.5$), the 25-year group records only $2/5$ failures plus $3/5$ inconclusive cases, so it does not satisfy the pre-specified ``$\ge 4/5$ weight failure'' clause. Behaviorally, however, all $5/5$ lineages remain below the $15\%$ giving threshold ($0.4\%\text{--}11.7\%$), and all $5/5$ strongly depress the indiscriminate bias ($\Delta b \in [-1.90, -0.93]$). Crucially, extending 25-year $s_0$ to 80 generations shows that $w$ does not stall at a local equilibrium near $w \approx 2$, but continues climbing at roughly half speed to $+4.18$ (Gen 60: $+2.83 \to$ Gen 80: $+4.18$) while keeping bias strongly negative ($b = -1.67$), eventually reaching $36.7\% / 2.1\%$ ($17.5\times$) by Generation 80. Thus, for $s_0$, the 25-year horizon does not invert the gradient; rather, the weak early positive signal is outweighed by the cost of indiscriminate giving, slowing selection and forcing elimination of blind giving first.
+
+\paragraph{Continuous cross-horizon monotonicity.}
+For the pre-specified $25 < 50 < 100$ year ordering direction, the post-hoc net cue log-odds increment $\Delta \ell_{\text{net}} = w_{\text{cue}} + \Delta b_{16}$ exhibits zero overlap between 25 years ($[-1.52, +0.80]$, 5/5 inside the zero-signal drift band $[-1.98, +1.93]$) and 100 years ($[+2.49, +4.39]$, 5/5 above the upper bound), yielding Page's trend test $L = 69$, exact one-sided $p = 0.0014$ (paired difference $+3.54$, $t = 5.44$).
+
+\subsection{Matched-Condition Isolation of Algorithmic Credit Assignment (Testing C3)}\label{sec:ppo}
+To eliminate potential confounds (starting survival, network dimensionality, feature visibility, value scale, truncated bootstrapping, hyperparameters, and interaction budget), we conducted a five-stage mechanistic isolation on $\gamma = 0.9999$ PPO using the exact same frozen high-survival backbones $A_0\text{--}A_4$ and the exact same 2-parameter channel $(w_{\text{cue}}, b_{16})$ as 100-year ES (Tables~\ref{tab:ppo_variants}--\ref{tab:budgets}, Figure~\ref{fig:ppo_vs_es}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_ppo_vs_es_isolation.png}
+\caption{(a) Selectivity ratios across matched-condition PPO variants (default 40M, PopArt 40M, 64-year Monte Carlo $\lambda=1.0$, hyperparameter sweep, 10-fold budget 400M) versus 100-year ES (T4 5/5 and L4 anchor); (b) Parameter-space plot $(w_{\text{cue}}, \Delta b_{16})$ cleanly separates three optimization regimes: PPO generally elevates indiscriminate bias $\Delta b > 0$, 25-year ES suppresses bias $\Delta b < 0$, and 100-year ES selectively raises $w_{\text{cue}}$.}
+\label{fig:ppo_vs_es}
+\end{figure}
+
+\ifreviewmode\nolinenumbers\fi
+\begin{landscape}
+\centering
+\begin{adjustbox}{max totalheight=0.95\textheight}
+\begin{minipage}{\linewidth}
+\captionsetup{type=table}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Matched-condition PPO isolation variants and from-scratch baselines (all on frozen $A_k$, 2 parameters, $\gamma = 0.9999$, except the final two from-scratch rows).}
+\label{tab:ppo_variants}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Experimental Group} & \textbf{Configuration} & \textbf{Lineages} & \textbf{Final $w_{\text{cue}}$ / $b_{16}$ ($\Delta b$)} & \textbf{Giving Rate (Hungry / No Hungry Child, Ratio)} & \textbf{\texttt{always / trained} (World Mean)} & \textbf{250y Survival} & \textbf{Joint 3-Threshold Assessment} \\
+\midrule
+\textbf{Matched PPO (40M)} & Default, no PopArt & $s_0\text{--}s_4$ (5/5) & $+0.256\text{--}{+}0.399$ ($-0.08\text{--}{+}0.46$) & $2.0\%\text{--}10.0\%$ / $1.8\%\text{--}8.4\%$ ($0.89{\times}\text{--}1.28\times$) & $1.62{\times}\text{--}2.56\times$ & $55\%\text{--}84\%$ & \textbf{0/5 Fail} \\
+\textbf{PPO + PopArt (40M)} & PopArt value normalization & $s_0$ & $+0.3708$ / $-0.0768$ ($-0.072$) & $10.3\%$ / $8.1\%$ ($1.27\times$) & $1.65\times$ & $64\%$ & Fail \\
+ &  & $s_1$ & $+0.2434$ / $+0.4465$ ($+0.345$) & $1.6\%$ / $1.7\%$ ($0.94\times$) & $2.79\times$ & $82\%$ & Fail \\
+ &  & $s_2$ & $+0.2399$ / $+0.3411$ ($+0.384$) & $2.1\%$ / $1.7\%$ ($1.24\times$) & $2.29\times$ & $89\%$ & Fail \\
+ &  & $s_3$ & $+0.2138$ / $+0.2652$ ($+0.323$) & $2.3\%$ / $2.7\%$ ($0.85\times$) & $1.70\times$ & $84\%$ & Fail \\
+ &  & $s_4$ & $+0.3101$ / $+0.3794$ ($+0.285$) & $9.6\%$ / $8.8\%$ ($1.09\times$) & $1.62\times$ & $79\%$ & Fail \\
+\textbf{PPO + Monte Carlo (40M)} & PopArt, $\lambda=1.0$, $L=1{,}024$ ($\sim 64\text{y}$) & $s_1$, $s_4$ & $+0.2314$ / ${+}0.1975$ ($+0.39$ / ${+}0.24$) & $1.6/1.7\%$ ($0.94\times$) \textperiodcentered{} $8.5/8.4\%$ ($1.01\times$) & $2.94{\times}/ 1.59\times$ & $81\%$ / $81\%$ & \textbf{0/2 Fail} \\
+\textbf{PPO Hyperparam Sweep (40M)} & PopArt, $\mathrm{lr}=3\times 10^{-3}$ & $s_1$, $s_4$ & $+1.0489$ / ${+}0.3786$ ($+1.96$ / ${+}0.50$) & $8.6/6.1\%$ ($1.41\times$) \textperiodcentered{} $11.6/10.3\%$ ($1.13\times$) & $1.76{\times}/ 1.39\times$ & $82\%$ / $88\%$ & \textbf{0/2 Fail} \\
+ & PopArt, entropy coeff. $0.05$ & $s_1$ & $+0.8520$ / $+2.1140$ ($+2.012$) & $7.9\%$ / $6.5\%$ ($1.22\times$) & $1.87\times$ & $84\%$ & \textbf{0/1 Fail} \\
+\textbf{PPO + PopArt (400M)} & \textbf{10$\times$ budget}, PopArt & $s_1$ & $+1.6319$ / $+1.8039$ ($+1.702$) & $10.8\%$ / $5.0\%$ ($2.16\times$) & $1.71\times$ & $91\%$ & Below joint threshold ($<15\%$) \\
+ &  & $s_4$ & $+0.9330$ / $+0.3347$ ($+0.240$) & $14.4\%$ / $8.4\%$ ($1.71\times$) & $1.30\times$ & $90\%$ & Below joint threshold ($<15\%$, $<2\times$) \\
+From-Scratch Scaled PPO (400M) & Uncued, full network from scratch & $s_0$, $s_1$ & --- & $4.1/4.1\%$ ($1.0\times$) \textperiodcentered{} $4.6/4.6\%$ ($1.0\times$) & $\sim 2\times$ & $23\%$ / $23\%$ & 0/2 Fail \\
+From-Scratch Direct-Cue PPO (40M) & With $c_{\text{hc}}$, trained from scratch & $s_0\text{--}s_4$ & $+0.062\text{--}{+}0.192$ & $3.1\%\text{--}7.9\%$ vs $2.6\%\text{--}5.8\%$ ($1.1{\times}\text{--}1.4\times$) & --- & $12\%\text{--}24\%$ & 0/5 Fail \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{adjustbox}
+\end{landscape}
+\ifreviewmode\linenumbers\fi
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Interaction-budget and world-age distribution accounting for matched PPO versus 100-year ES.}
+\label{tab:budgets}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.155\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Optimization Group} & \textbf{Alive-Agent Step Budget} & \textbf{Parallel Worlds} & \textbf{Sim. Years per World} & \textbf{Total Sim. World-Years} & \textbf{Policy Updates} & \textbf{Training World-Age Distribution} \\
+\midrule
+Matched PPO / PopArt (40M) & $40.0\text{--}41.2\text{M}$ & 320 & $184\text{--}376\text{y}$ & $5.89\times 10^4\text{--}1.20\times 10^5$ & $23\text{--}47$ & 300y staggered resets; roughly half in $>50\text{y}$ mature state \\
+PPO + Monte Carlo (40M) & $40.4\text{--}41.2\text{M}$ & 320 & $1{,}024\text{--}1{,}280\text{y}$ & $3.28\times 10^5\text{--}4.10\times 10^5$ & $16\text{--}20$ & Spans 3--4 full 300y cycles; approx. uniform over $[0,300)\text{y}$ \\
+PPO + PopArt (400M) & $401.0\text{--}401.2\text{M}$ & 320 & $1{,}232\text{--}1{,}368\text{y}$ & $3.94\times 10^5\text{--}4.38\times 10^5$ & $154\text{--}171$ & Stationary uniform over $[0,300)\text{y}$ ($83\%$ in $>50\text{y}$) \\
+\textbf{100-Year ES (40 gens.)} & $\sim 1.0\text{--}2.8\text{B}$ ($2.4\text{B}$ for $s_1$, $2.8\text{B}$ for $s_4$) & 640 & $100\text{y}$/gen. & $2.56\times 10^6$ & $40$ & Non-resetting full $0\to 100\text{y}$ span each generation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This progressive isolation yields three well-bounded mechanistic findings.
+
+\paragraph{Value-scale mismatch and 8-year truncated bootstrapping are not sufficient explanations.}
+With PopArt enabled, 0/5 lineages pass, formally meeting the pre-specified ``PopArt still fails'' criterion (Mann--Whitney selectivity comparison against 100-year ES: $U = 25, n_1=n_2=5, p = 0.00397$, Holm-adjusted $p_{\mathrm{adj}} = 0.0198$). More critically, setting GAE to $\lambda = 1.0$ and extending rollout length to $1{,}024$ steps (64 years, spanning $\approx 3.6$ generations and $3.3\text{--}4.1\times 10^5$ world-years) to remove 8-year bootstrapping still yields 0/2 passing lineages ($0.94{\times}/ 1.01\times$, $w = +0.23 / {+}0.20$). Temporal-difference truncation is therefore not the sole bottleneck; the remaining failure is consistent with high single-step credit-assignment variance under a group reward shared by up to 200 members, although we did not isolate that factor directly with individual or difference rewards.
+
+\paragraph{Immediate transfer incentives create an indiscriminate-bias attractor.}
+Offline reward decomposition shows that every effective food transfer increases group satiation reward in the very same step by $+1.10\text{--}{+}2.15$ ($+1.841$ and $+1.742$ per transfer on matched PPO $s_1, s_4$), regardless of whether the recipient is a child. Consequently, raising step size ($\mathrm{lr}=3\times 10^{-3}$), increasing the entropy bonus ($0.05$), or expanding the budget 10-fold (400M steps) causes PPO first to inflate the indiscriminate bias ($\Delta b = +1.70$ to $+2.01$ on $s_1$, lifting no-child giving from baseline $1.2\%$ to $5.0\%\text{--}6.5\%$), only slowly developing weak directional differentiation by 400M steps ($10.8\% / 5.0\% = 2.16\times$ and $14.4\% / 8.4\% = 1.71\times$). This remains far below the $8.1{\times}\text{--}12.2\times$ precision achieved by 100-year ES in 40 generations. Because selectivity was still rising at 400M steps, and that budget remains roughly $6\text{--}7\times$ below the ES budget for the same lineages (Table~\ref{tab:budgets}), we cannot exclude that PPO would eventually reach the threshold; our claim concerns sample efficiency at the budgets tested rather than asymptotic impossibility.
+
+\paragraph{Early representation degradation plays a subordinate role.}
+On raw observations, a linear classifier already achieves $93.9\%\text{--}97.8\%$ accuracy in detecting adjacent hungry children (two-layer MLP: $96.9\%\text{--}99.3\%$; Appendix~\ref{app:probes} and Figure~\ref{fig:demography}c), confirming that the cue is linearly readable from raw inputs. Evaluated on identical PPO states, readability in the core layer of from-scratch PPO ($58.0\%\text{--}63.7\%$) drops by $18.0\text{--}26.7$ percentage points relative to untrained random networks ($81.2\%\text{--}85.1\%$). However, because both from-scratch direct-cue PPO (0/5) and matched-condition PPO (0/5) fail identically even when bypassing the backbone with a lossless cue, backbone representation loss is a concomitant byproduct of ignoring delayed signals early in training rather than the dominant causal bottleneck.
+
+\subsection{Dimensionality--Scale Stability Boundary and Feature-Engineering Controls (Testing C4)}\label{sec:scale}
+Tables~\ref{tab:ablations}--\ref{tab:context_matrix} and Figure~\ref{fig:scale_boundary} summarize the full 5/5 ablation suite (uncued full head, cued full head, bias-only, zero-correlation sham cue), the dimensionality--search-scale decoupling predicted by Eq.~\eqref{eq:snr}, and the conjunction-free and distractor-filtering controls.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_scale_boundary_and_m6.png}
+\caption{(a) Training-free isotropic Gaussian perturbation tolerance across all $d = 23{,}766$ action-head parameters of $A_1, A_2$: $\sigma = 0.5$ ($\sigma\sqrt{d} = 77.1$) drives 100-year survival to zero; (b) Scale-separation controls: mixed-scale ES relaxing only 2 coordinates to $\sigma=0.5$ on the same 23,783 dimensions reaches $w = +7.00 / {+}6.72$ ($45{\times}/ 57\times$), whereas shrinking 2D ES to $\sigma=0.02$ fails even at $\mathrm{lr}=0.1$ (x-axis: Full head = isotropic ES on all 23,783 head parameters, $\sigma=0.02$, 5/5; 2p small = 2-parameter ES, $\sigma=0.02$, $\mathrm{lr}=0.01$, 2/2; 2p small+lr = $\sigma=0.02$, $\mathrm{lr}=0.1$, 2/2; 2p large = $\sigma=0.5$, $\mathrm{lr}=0.1$, 5/5; Mixed scale = all 23,783 parameters with $\sigma=0.5$ on the two cue coordinates, 2/2); (c) Giving-attempt rates across the $2\times 2$ (\texttt{hungry\_near $\times$ child\_near}) context grid.}
+\label{fig:scale_boundary}
+\end{figure}
+
+\ifreviewmode\nolinenumbers\fi
+\begin{landscape}
+\centering
+\begin{adjustbox}{max totalheight=0.95\textheight}
+\begin{minipage}{\linewidth}
+\captionsetup{type=table}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Complete 100-year ablations, dimensionality--scale decoupling, and cue-selection controls.}
+\label{tab:ablations}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Experimental Group} & \textbf{Dimensionality \& Search Setup} & \textbf{Lineages} & \textbf{Final $w_{\text{cue}}$ or Key Weights ($\Delta b$)} & \textbf{Giving Rate (Hungry / No Hungry Child, Ratio)} & \textbf{250y Survival} & \textbf{Statistical Test / Assessment} \\
+\midrule
+\textbf{Uncued full head} ($A_k$) & $23{,}766\text{D}$, $\sigma=0.02$, $\mathrm{lr}=0.01$, 100g & 5/5 & No cue & $0.9\%\text{--}8.1\%$ vs $1.2\%\text{--}8.3\%$ ($0.71{\times}\text{--}1.00\times$) & $59\%\text{--}86\%$ & 5/5 undifferentiated \\
+\textbf{Cued full head} (isotropic) & $23{,}783\text{D}$, $\sigma=0.02$, $\mathrm{lr}=0.01$, 100g & \textbf{5/5} & $-0.2065$, $-0.0302$, $+0.0123$, $+0.0486$, $+0.1219$ & $0.3\%\text{--}4.9\%$ vs $0.6\%\text{--}5.6\%$ ($0.50{\times}\text{--}1.00\times$) & $55\%\text{--}88\%$ & \textbf{0/5 learned} (vs 100y ES selectivity $U=25$, $p=.00397$) \\
+\textbf{100-year 2D ES} (reference) & $2\text{D}$, $\sigma=0.5$, $\mathrm{lr}=0.1$, 40g & \textbf{5/5} & $+3.30\text{--}{+}3.76$ & \textbf{$18.7\%\text{--}36.5\%$} vs $2.3\%\text{--}3.5\%$ (\textbf{$8.1{\times}\text{--}12.2\times$}) & $73\%\text{--}95\%$ & \textbf{5/5 all learned} \\
+\textbf{Bias-only control} & $1\text{D}$ ($b_{16}$ only, $w\equiv 0$), $\sigma=0.5$, $\mathrm{lr}=0.1$, 40g & \textbf{5/5} & $\Delta b \in [-0.894,\allowbreak +0.984]$ & $0.7\%\text{--}7.5\%$ vs $0.9\%\text{--}8.7\%$ ($0.750{\times}\text{--}1.033\times$) & --- & \textbf{0/5 differentiated} (vs 100y ES selectivity $U=25$, $p=.00397$) \\
+\textbf{Zero-correlation sham cue} & $2\text{D}$ (indep. $p=0.09$ pulse), $\sigma=0.5$, $\mathrm{lr}=0.1$, 40g & \textbf{5/5} & $+1.0018$, $-0.4180$, $-0.1420$, $+0.2278$, $-0.5418$ & $1.1\%\text{--}6.8\%$ vs $1.5\%\text{--}6.6\%$ ($0.733{\times}\text{--}1.030\times$) & $55\%\text{--}85\%$ & \textbf{0/5 behaviorally learned} (vs 100y ES selectivity $U=25$, $p=.00397$)* \\
+\textbf{Small-scale control} & $2\text{D}$, $\sigma=0.02$, $\mathrm{lr}=0.01$, 100g & 2/2 ($s_1$, $s_2$) & $-0.0438$ / ${+}0.0750$ ($-0.041$ / ${+}0.180$) & $0.9/1.2\%$ ($0.75\times$) \textperiodcentered{} $1.5/1.4\%$ ($1.07\times$) & --- & \textbf{0/2 learned} \\
+\textbf{Learning-rate control} & $2\text{D}$, $\sigma=0.02$, $\mathrm{lr}=0.1$, 100g & \textbf{2/2} ($s_1$, $s_2$) & $-0.8470$ / ${+}0.4137$ ($+0.671$ / ${+}1.673$) & $0.8/2.2\%$ ($0.36\times$) \textperiodcentered{} $6.8/5.3\%$ ($1.28\times$) & $79\%$ / $84\%$ & \textbf{0/2 learned} (\texttt{al/tr} $2.74{\times}/ 1.60\times$; L4 $s_1$: $-0.7200$, $0.40\times$) \\
+\textbf{Mixed-scale ES} & \textbf{$23{,}783\text{D}$} (bg $\sigma=.02$, 2D $\sigma=.5$, $\mathrm{lr}=.1$), 100g & \textbf{2/2} ($s_1$, $s_2$) & \textbf{$+6.9970$ / ${+}6.7212$} ($-0.453$ / ${-}0.638$) & \textbf{$45.0/1.0\%$ ($45.0\times$)} \textperiodcentered{} \textbf{$51.6/0.9\%$ ($57.3\times$)} & \textbf{$94\%$ / $94\%$} & \textbf{2/2 strongly learned} (\texttt{al/tr} $1.16{\times}/ 1.02\times$) \\
+\textbf{Split cues} (no AND gate) & $3\text{D}$ ($h$, $c$, $b_{16}$), $\sigma=0.5$, $\mathrm{lr}=0.1$, 40g & \textbf{2/2} ($s_1$, $s_2$) & $s_1: (+1.992,\allowbreak +3.288,\allowbreak -0.599)$; $s_2: (+1.794,\allowbreak +3.094,\allowbreak -0.559)$ & \textbf{$22.3/1.3\%$ ($17.2\times$)} \textperiodcentered{} \textbf{$30.3/1.6\%$ ($18.9\times$)} & \textbf{$94\%$ / $95\%$} & \textbf{2/2 pass} (20-map net gain $+2.04$ / ${+}1.78$) \\
+\textbf{6-distractor cues} & $8\text{D}$ (true cue + $h,c$ + 4 Bernoulli + $b_{16}$), 40g & \textbf{2/2} ($s_1$, $s_2$) & True cue \textbf{$+2.971$ / ${+}2.472$}; $c$ $+2.49$ / ${+}2.43$; 4 noise $\in [-1.73,\allowbreak +0.56]$ & \textbf{$30.8/0.7\%$ ($44.0\times$)} \textperiodcentered{} \textbf{$33.6/0.8\%$ ($42.0\times$)} & \textbf{$91\%$ / $93\%$} & \textbf{2/2 pass} (\texttt{al/tr} $1.12{\times}/ 1.15\times$) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize \emph{Notes}: All 5-versus-5 Mann--Whitney tests compare \textbf{selectivity ratio} (comparisons on $w_{\text{cue}}$ against cued full head, sham cue, matched PPO, and PopArt likewise yield $U=25, p=0.00397$); across all 5 primary control groups, Holm--Bonferroni correction retains $p_{\mathrm{adj}} = 0.0198$. *Under the original $w<0.5$ failure threshold, 4/5 sham-cue lineages stay below $0.5$ and one ($s_0$, $w=+1.00$) exceeds it; 3,000 pure white-noise drift simulations give a 95\% null interval for Generation-40 $w$ of $[-1.349, +1.433]$ (single-run probability of exceeding $+0.5$ is $24.6\%$, so the null probability that all 5 seeds stay below $0.5$ is only $(0.754)^5 \approx 24\%$), making 4/5 fully consistent with the null.\end{minipage}
+\end{minipage}
+\end{adjustbox}
+\end{landscape}
+\ifreviewmode\linenumbers\fi
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{$2\times 2$ contextual behavior matrix (attempt rate / effective transfer rate / attempt no-op share) and recipient age structure for split cues, 6-distractor cues, 100-year ES, and matched PPO.}
+\label{tab:context_matrix}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Policy Group} & \textbf{No Hungry, No Child ($h=0,c=0$)} & \textbf{Hungry Adult Only ($h=1,c=0$)} & \textbf{Non-Hungry Child Only ($h=0,c=1$)} & \textbf{Hungry Child ($h=1,c=1$)} & \textbf{Recipient Age ($<5\text{y}$ / $5\text{--}9\text{y}$ / $10\text{--}13\text{y}$ / $\ge 14\text{y}$)} & \textbf{Same-Step Reward Increment per Transfer} \\
+\midrule
+Matched PPO ($s_1$, $s_4$) & $1.8\%\text{--}8.7\%$ / $0.0\%\text{--}0.2\%$ (98\%) & $1.5\%\text{--}5.9\%$ / $0.1\%\text{--}0.4\%$ (94\%) & $2.1\%\text{--}10.0\%$ / $1.0\%\text{--}5.0\%$ (50\%) & $1.9\%\text{--}8.8\%$ / $1.4\%\text{--}6.6\%$ (26\%) & $68.0\%\text{--}77.8\%$ / $10.1\%\text{--}12.2\%$ / $3.9\%\text{--}5.9\%$ / \textbf{$8.3\%\text{--}13.8\%$} & $+1.74\text{--}{+}1.84$ \\
+\textbf{100y ES ($s_0\text{--}s_4$)} & $2.1\%\text{--}3.4\%$ / $0.0\%\text{--}0.1\%$ (98\%) & $1.5\%\text{--}2.2\%$ / $0.1\%\text{--}0.2\%$ (93\%) & $2.0\%\text{--}3.6\%$ / $1.0\%\text{--}1.9\%$ (49\%) & \textbf{$18.1\%\text{--}34.9\%$ / $11.9\%\text{--}22.7\%$ (33\%)} & \textbf{$77.0\%\text{--}83.1\%$} / $10.0\%\text{--}13.1\%$ / $3.0\%\text{--}4.5\%$ / \textbf{$3.3\%\text{--}5.4\%$} & $+1.10\text{--}{+}2.10$ \\
+\textbf{Split cues ($s_1$, $s_2$)} & $0.6\%\text{--}0.7\%$ / $0.0\%$ (98\%) & $2.8\%\text{--}3.3\%$ / $0.2\%$ (93\%) & \textbf{$9.8\%\text{--}11.8\%$ / $4.5\%\text{--}5.1\%$ (56\%)} & \textbf{$23.6\%\text{--}30.8\%$ / $15.2\%\text{--}19.4\%$ (36\%)} & \textbf{$80.8\%\text{--}82.7\%$} / $10.4\%\text{--}11.9\%$ / $3.5\%\text{--}4.1\%$ / \textbf{$3.2\%\text{--}3.5\%$} & $+1.94\text{--}{+}2.11$ \\
+\textbf{6-distractor cues ($s_1$, $s_2$)} & $0.3\%\text{--}0.4\%$ / $0.0\%$ (98\%) & $0.7\%\text{--}0.8\%$ / $0.0\%\text{--}0.1\%$ (93\%) & $2.4\%\text{--}4.3\%$ / $1.2\%\text{--}2.0\%$ (52\%) & \textbf{$31.7\%\text{--}33.0\%$ / $20.5\%\text{--}21.4\%$ (35\%)} & \textbf{$81.2\%\text{--}83.8\%$} / $10.7\%\text{--}12.6\%$ / $3.1\%\text{--}3.8\%$ / \textbf{$2.4\%\text{--}2.5\%$} & $+1.99\text{--}{+}2.15$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Together, Tables~\ref{tab:ablations}--\ref{tab:context_matrix} and Figures~\ref{fig:scale_boundary}--\ref{fig:demography} clarify the exact mechanics of high-dimensional failure and feature-selection boundaries.
+
+\paragraph{Dimensionality constrains per-coordinate exploration scale via stability bounds.}
+Across all $d = 23{,}766$ parameters of the uncued action head (the cued head used for evolution adds one cue-input column of 17 weights, giving 23,783), training-free isotropic perturbations preserve $93.9\%\text{--}97.5\%$ of relative fitness at $\sigma = 0.02$ ($\sigma\sqrt{d} = 3.08$), plummet to $35.1\%\text{--}36.5\%$ at $\sigma = 0.10$ ($\sigma\sqrt{d} = 15.4$), collapse colony survival to $1.3\%\text{--}2.8\%$ at $\sigma = 0.20$, and drive 100-year survival to zero ($0.0\% / 0.0\%$) at $\sigma = 0.50$ ($\sigma\sqrt{d} = 77.1$). Dimensionality and exploration scale are therefore not competing hypotheses: it is precisely the $O(\sigma\sqrt{d})$ stability constraint of high-dimensional space (Eq.~\eqref{eq:snr}) that forces isotropic ES down to $\sigma \le 0.02$. Computing $\mathrm{SNR}_{\text{pair}}(\sigma)$ directly from local 100-year landscape slopes ($0.048\text{--}0.076$/unit over $w \in [0, 3]$ on $A_1\text{--}A_4$, which are not universally flat but nearly linear on several lineages) shows that at $\sigma = 0.02$, the single-pair antithetic SNR is only $0.016\text{--}0.023$ (and still only $0.09\text{--}0.13$ summed across all 32 pairs in a generation, buried in noise), explaining failure in both 23,783D (5/5 failed) and 2D ($\mathrm{lr}=0.01$: 2/2 failed; $\mathrm{lr}=0.1$: 2/2 failed on T4 at $w=-0.847 / {+}0.414$, selectivity $0.36{\times}/ 1.28\times$, with independent L4 $s_1$ cross-check at $w=-0.720, 0.40\times$). At $\sigma = 0.5$, SNR amplifies 25-fold to $0.41\text{--}0.58$ per pair ($2.3\text{--}3.3$ per generation), allowing mixed-scale ES on the exact same 23,783 dimensions (relaxing only the 2 cue coordinates to $\sigma=0.5$) to evolve extreme provisioning selectivity ($45.0\times$ and $57.3\times$) in 2/2 lineages. Because mixed-scale ES simultaneously evolves the remaining 23,781 head parameters over 100 generations, its high terminal training fitness of $0.91\text{--}0.92$ combines background survival gains with targeted provisioning.
+
+\paragraph{Conjunction-free decomposition and distractor filtering.}
+Under split cues, 2/2 lineages evolve strong positive weights ($w_h \approx 1.8\text{--}2.0, w_c \approx 3.1\text{--}3.3, b \approx -0.56\text{--}{-}0.60$). The $2\times 2$ breakdown transparently captures the division of labor with environment rules: without an explicit conjunction, attempts when adjacent to a non-hungry child ($h=0, c=1$) rise to $9.8\%\text{--}11.8\%$ (of which $54\%\text{--}57\%$ are filtered out as no-ops by the one-way hunger-transfer rule); nevertheless, attempts in the true hungry-child context ($h=1, c=1$) remain more than twice as high ($23.6\%\text{--}30.8\%$), far exceeding hungry-adult-only ($2.8\%\text{--}3.3\%$) and background ($0.6\%\text{--}0.7\%$) contexts, confirming substantial super-additive targeting from a linear combination. In the 8-parameter distractor control, 2/2 lineages concentrate the largest positive weights on the true cue ($+2.97 / {+}2.47$) and correlated \texttt{child\_near} ($+2.49 / {+}2.43$), while driving all 4 independent Bernoulli distractors near zero or strongly negative ($-1.73$ to $+0.56$), achieving $42.0{\times}\text{--}44.0\times$ selectivity.
+
+\subsection{Demographic Causal Validation and Recipient Age Structure}\label{sec:demography}
+To verify that evolved provisioning policies deliver genuine ecological benefits to vulnerable juveniles across heterogeneous habitats rather than exploiting a subset of favorable maps or transferring food predominantly to adults, Figure~\ref{fig:demography} synthesizes three cross-cutting demographic and representational audits. Across all 20 climate--terrain maps (Figure~\ref{fig:demography}a), 100-year ES policies across all 5 lineages (plus the independent L4 anchor) and the split-cue and 6-distractor controls achieve substantial 20-map-clustered causal net reward gains (\texttt{trained} $-$ \texttt{never}) of $+1.00$ to $+2.16$ (paired $t = 3.90\text{--}5.48$), far exceeding matched PPO ($+0.34$ and $+0.71$ on $s_1, s_4$). Recipient age audits of actual effective food transfers (Figure~\ref{fig:demography}b, Table~\ref{tab:context_matrix}) confirm that evolved policies channel $77.0\%\text{--}83.8\%$ of all transfers specifically to infants under age 5 and $94.6\%\text{--}97.6\%$ to minors under age 14, restricting adult transfers ($\ge 14\text{y}$) to $2.4\%\text{--}5.4\%$; by contrast, matched PPO leaks $8.3\%\text{--}13.8\%$ of effective transfers to adults. Finally, Figure~\ref{fig:demography}c summarizes the matched-state layer probes from Appendix~\ref{app:probes}, juxtaposing high linear cue readability in raw observations ($93.9\%\text{--}97.8\%$) against the $18.0\text{--}26.7$ percentage-point drop inside the core layer of from-scratch PPO.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_demography_and_probes.png}
+\caption{(a) 20-map-clustered \texttt{trained - never} net reward gains ($\pm$ map SE): all 100-year ES policies (5/5 plus L4 anchor) and split/distractor controls achieve $+1.00$ to $+2.16$ (paired $t = 3.90\text{--}5.48$), far exceeding matched PPO ($+0.34, +0.71$); (b) Age distribution of recipients of actual effective food transfers (group means): evolved ES policies deliver $81.0\%\text{--}82.5\%$ of transfers to infants under age 5 and $96.0\%\text{--}97.6\%$ to minors (per-lineage ranges $77.0\%\text{--}83.8\%$ and $94.6\%\text{--}97.6\%$, Table~\ref{tab:context_matrix}), whereas matched PPO leaks a mean of $11.1\%$ ($8.3\%\text{--}13.8\%$) to adults; (c) Layer-wise representation probe comparison from Appendix~\ref{app:probes} (5/5 lineages).}
+\label{fig:demography}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Three Coupled Boundaries Governing Gradient Visibility}
+Synthesizing all intervention, landscape, evolutionary, and isolation results (C1--C4), whether group rewards and long-term evolution establish cross-generational offspring provisioning is governed not by a single algorithm ranking or feature availability, but by three coupled ecological and optimization boundaries.
+
+\paragraph{Ecological persistence and horizon compounding (C1--C2).}
+Only when baseline colonies persist over long horizons ($A_0\text{--}A_4$) do rescued infants aged 0--4 have sufficient statistical probability of surviving past age 14 to contribute adult foraging and reproduction back to the group. Equal-budget short windows, mature-ecology 100--200-year binned scans, and cross-horizon 25/50/100-year ES runs jointly demonstrate that long evaluation horizons serve two irreplaceable roles: escaping early founding-phase resource bottlenecks and allowing infant-rescue returns to compound across 3--6 generations before indiscriminate giving costs dominate selection.
+
+\paragraph{Multi-agent shared-reward credit assignment (C3).}
+Even after matching baseline survival, the 2D decision subspace, and $\gamma = 0.9999$, and sequentially introducing PopArt normalization, 64-year Monte Carlo returns ($\lambda=1.0$), hyperparameter sweeps, and a 10-fold budget, standard parameter-sharing group-reward PPO still falls well short of whole-generation ES at the budgets tested. The evidence points beyond short-window temporal-difference bootstrapping to two likely compounding factors, inferred from the data rather than isolated experimentally: severe gradient SNR dilution for any single adult's single-step giving action under a reward shared across up to 200 group members, and an immediate $+1.10\text{--}{+}2.15$ same-step satiation boost per effective transfer that pulls policy gradients toward an indiscriminate bias attractor ($\Delta b > 0$). By contrast, whole-generation ES evaluates century-scale demographic integrals as a scalar fitness (Eq.~\eqref{eq:es}), naturally filtering out myopic same-step arbitrage while preserving net cross-generational growth.
+
+\paragraph{Dimensionality--scale stability coupling (C4).}
+On a viable 23,783-dimensional survival policy, global isotropic perturbations are bounded by the $\sigma\sqrt{d}$ stability limit (colony collapse for $\sigma \ge 0.2$; Eq.~\eqref{eq:snr}), forcing isotropic search down to $\sigma \le 0.02$ where per-coordinate finite-difference SNR falls to $\sim 0.02$ and cannot resolve positive slopes. Evolution requires either localized evolvable modules or heterogeneous parameter-scale allocation to cross the noise floor without disrupting existing survival competencies. At the same time, split-cue and 6-distractor controls confirm that this local subspace need not encode hand-crafted conjunction rules: evolution autonomously filters effective combinations from small subspaces containing correlated and random distractors.
+
+\subsection{Broader Implications for Artificial Life and Multi-Agent Ecologies}
+Beyond EraWorld, these three boundaries speak directly to longstanding questions in artificial life, open-ended evolution, and multi-agent adaptive systems. First, for researchers building open-ended artificial ecologies \citep{bedau2000,packard2019,lu2024}, our landscape and mature-start separations show that the absence of complex social behaviors such as parental care should not automatically be attributed to missing reward terms or insufficient neural capacity. When behavioral payoffs accrue through demographic compounding across multiple generations, any evaluation window shorter than several reproductive cycles, or any baseline ecology prone to early extinction, renders genuinely profitable traits effectively invisible to selection. Comparing our findings with \citet{garbus2024}, where MARL agents readily learned resource exchange and tolerated theft under immediate foraging incentives, underscores a sharp behavioral divide: social transfers that pay off within a single encounter are easily captured by within-lifetime RL, whereas cross-generational care requires sustained ecological persistence and multi-generational credit horizons.
+
+Second, the matched PPO--ES divergence offers a quantitative modern counterpart to classic artificial life investigations of learning versus evolution \citep{ackley1992}. Even when both learners share an identical frozen survival phenotype and a two-parameter adaptive channel, single-step credit assignment under a collective reward is systematically captured by immediate same-step transfer incentives, whereas whole-generation black-box selection aggregates long-term demographic consequences directly. For hybrid ALife architectures combining evolutionary outer loops with lifetime reinforcement learning, this suggests that cross-generational social instincts are more reliably shaped at the evolutionary timescale unless individual-level or counterfactual credit signals are explicitly provided.
+
+Third, our dimensionality--scale decoupling provides a concrete mechanistic explanation for the well-documented link between modularity and evolvability in evolved neural systems \citep{hoverstad2011,clune2013}. Once an embodied agent already possesses a complex, viable high-dimensional survival policy, uniform global mutation faces a severe viability--SNR trade-off governed by $\sigma\sqrt{d}$. Modular architectures, sparse connectivity, or heterogeneous per-module mutation rates break this coupling by permitting large exploratory steps along newly recruited behavioral channels without destabilizing core homeostatic and foraging competencies.
+
+\subsection{Scope and Methodological Limitations}
+To prevent over-generalization, seven boundaries should be stated explicitly:
+
+\begin{enumerate}
+\item \textbf{MARL algorithmic scope:} Our empirical evaluation covers on-policy, parameter-sharing, group-mean-reward PPO (including PopArt and $\lambda=1.0$ Monte Carlo variants). These findings do not directly rule out counterfactual or difference-reward methods (COMA / difference rewards), value decomposition, independent individual rewards (e.g., \citealp{hamon2026}), or explicit long-range credit-transport architectures.
+\item \textbf{Low-dimensional evolvable subspaces rather than end-to-end representation invention from scratch:} Raw $1{,}140$-dimensional observations already carry $93.9\%\text{--}97.8\%$ linear readability; our mixed-scale and low-dimensional controls reveal how parameter exploration scale becomes the decisive bottleneck once task-relevant information is already linearly accessible.
+\item \textbf{Background co-evolution in mixed-scale ES:} Mixed-scale ES simultaneously evolves the remaining 23,781 action-head parameters at $\sigma = 0.02$ across 100 generations, so its high terminal fitness blends background survival optimization with targeted provisioning. Although $45{\times}\text{--}57\times$ behavioral selectivity directly confirms strong activation of the cue channel, completely factoring out background gains would require an uncued mixed-scale baseline.
+\item \textbf{Sample size of mechanistic controls:} The headline comparisons (horizon, matched PPO, PopArt, cued full head, sham cue, bias-only) use all 5 lineages, but several mechanistic controls use only 2 (mixed-scale ES, split cues, 6-distractor cues, Monte Carlo PPO, the 400M PPO budget, and the small-$\sigma$ 2D controls). Their effects are large and consistent within each pair, but they should be read as consistent 2/2 replications rather than population-level estimates.
+\item \textbf{Finite PPO budget:} The largest PPO budget (400M alive-agent steps) is still roughly $6\text{--}7\times$ below the ES budget for the same lineages, and PPO selectivity was still rising at that point. The PPO--ES gap we report is therefore a gap in sample efficiency at the tested budgets, not evidence that PPO cannot learn the behavior asymptotically.
+\item \textbf{Granularity of the give rule and split-cue no-ops:} The environment rule always transfers food to the hungriest neighbor and executes as a lossless no-op when no hungrier neighbor exists. While recipient age audits verify that $95\%\text{--}97\%$ of effective transfers reach minors ($77\%\text{--}84\%$ reaching infants under age 5), environment no-op filtering absorbs part of the selectivity burden in the split-cue control ($54\%\text{--}57\%$ no-op share in the $h=0, c=1$ context).
+\item \textbf{Single ecological simulator and future directions:} Although experiments span 20 heterogeneous climate--terrain maps and 5 independent lineages, cross-platform generality across other continuous multi-agent simulators remains to be verified. Moreover, when group-mean reward is replaced by reward-free familial reproduction (shifting the unit of selection from group to lineage) and parents face critical self-starvation, evolutionary trade-offs between self-preservation and offspring care, together with modulation by residual reproductive value under lifespan caps, constitute a distinct selection-unit problem best investigated in a dedicated follow-up study using a registered-report design.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+Through training-free fitness-landscape scans, equal-budget and mature-ecology binned separations, cross-horizon evolution, five-stage matched-condition PPO isolation, and dimensionality--scale decoupling, this study establishes four aligned empirical findings (C1--C4) that map onto three coupled boundaries governing when cross-generational offspring provisioning becomes visible to evolutionary and learning gradients. First, benefit visibility is multiplicatively gated by baseline colony survival and evaluation duration ($R^2 = 0.834$) and continues to compound $2.3{\times}\text{--}4.9\times$ monotonically across four 25-year bins even in mature ecologies; consequently, 100-year whole-generation ES robustly evolves targeted provisioning across all 5/5 lineages ($8.1{\times}\text{--}12.2\times$ selectivity), whereas 25-year horizons prioritize suppressing indiscriminate bias and slow cue-weight growth (Page's trend test across 25/50/100 years, $p = 0.0014$). Second, even when strictly aligned on frozen high-survival backbones, a 2D decision channel, and $\gamma=0.9999$, parameter-sharing group-reward PPO across PopArt (0/5), 64-year Monte Carlo (0/2), hyperparameter sweeps (0/3), and a 10-fold budget (0/2 meeting joint thresholds) significantly underperforms whole-generation ES at the budgets tested ($p = 0.00397$, Holm $p_{\mathrm{adj}} = 0.0198$), reflecting shared-reward credit variance and a same-step bias attractor. Third, the failure of high-dimensional isotropic evolution (5/5 failed) stems from $O(\sigma\sqrt{d})$ stability limits compressing per-coordinate exploration scale into a low-SNR regime, whereas same-dimensional mixed-scale ES (2/2 reaching $45{\times}\text{--}57\times$) and conjunction-free or distractor controls (4/4 runs, 2 lineages each) show that local exploration scale, rather than hand-crafted conjunction rules, determines evolutionary success.
+
+Taken together, these boundaries clarify why genuinely adaptive, cross-generational social behaviors can remain hidden in complex artificial ecologies even when all requisite sensory cues are present. Designing artificial life systems capable of discovering long-horizon cooperation requires joint attention to ecological persistence across generations, credit-aggregation mechanisms immune to myopic single-step incentives, and modular or heterogeneous exploration scales that preserve viability while resolving weak selective gradients.
+
+\section*{Data and Code Availability}
+The EraWorld simulator, training and evaluation pipelines, figure-generation scripts, and raw experiment logs supporting all tables and figures are prepared for public archival release (repository URL/DOI to be added prior to publication; available to editors and reviewers upon request during peer review).
+
+\section*{Acknowledgments and Funding}
+The author thanks colleagues and anonymous reviewers for constructive feedback on earlier versions of this manuscript. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Competing Interests}
+The author declares no competing financial or non-financial interests.
+
+\section*{Disclosure of Generative AI Use}
+During the preparation of this manuscript, generative AI tools were used to assist with English language editing, LaTeX formatting, and the visual layout of the conceptual overview diagram (Figure~\ref{fig:framework}). All experimental designs, empirical analyses, statistical verifications, and scientific interpretations were verified by the author, who takes full responsibility for the content of the publication.
+
+\FloatBarrier
+\bibliographystyle{apacite}
+\bibliography{references}
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\section{Early Layer-Wise Representation Probes (All 5/5 Lineages)}\label{app:probes}
+Across 80 independent worlds simulated for 2,000 steps, we collected food-carrying adult steps (balanced $1:1$ by presence/absence of an adjacent hungry child under age 10, split evenly into train and test sets by world parity). The \textbf{exact same batch of PPO-sampled states} was passed through trained PPO networks, high-survival $A_k$ networks, and architecture-matched untrained random networks. Logistic regression probes on frozen layer features measured linear readability, alongside a linear classifier and a two-layer 256-wide MLP upper bound on raw $1{,}140$-dimensional observations (Table~\ref{tab:probes}, corresponding to Figure~\ref{fig:demography}c in the main text).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Test-set balanced accuracy for detecting an adjacent hungry child across representation layers (matched-state comparison).}
+\label{tab:probes}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Lineage $k$} & \textbf{Raw-Obs MLP Upper Bound} & \textbf{Raw-Obs Linear Probe} & \textbf{Untrained Random Net (\texttt{conv / enc / core.0 / core})} & \textbf{Trained PPO (\texttt{conv / enc / core.0 / core})} & \textbf{\texttt{core} Diff. (PPO $-$ Random)} & \textbf{Max Layer Deviation ($A_k$ vs. PPO)} \\
+\midrule
+0 & $96.9\%$ & \textbf{$93.9\%$} & $86.4\%$ / $86.7\%$ / $86.5\%$ / $85.1\%$ & $76.6\%$ / $66.5\%$ / $63.1\%$ / $58.4\%$ & $-26.7\text{ pp}$ & $\le 0.5\text{ pp}$ \\
+1 & $98.6\%$ & \textbf{$96.4\%$} & $92.6\%$ / $83.8\%$ / $83.2\%$ / $81.2\%$ & $80.6\%$ / $65.8\%$ / $63.8\%$ / $58.0\%$ & $-23.2\text{ pp}$ & $\le 0.2\text{ pp}$ \\
+2 & $99.3\%$ & \textbf{$97.8\%$} & $91.8\%$ / $83.7\%$ / $83.5\%$ / $81.7\%$ & $86.0\%$ / $67.7\%$ / $67.6\%$ / $63.7\%$ & $-18.0\text{ pp}$ & $\le 0.3\text{ pp}$\textsuperscript{\dag} \\
+3 & $97.7\%$ & \textbf{$95.0\%$} & $88.0\%$ / $85.8\%$ / $85.3\%$ / $83.8\%$ & $83.7\%$ / $72.4\%$ / $71.1\%$ / $61.1\%$ & $-22.7\text{ pp}$ & $\le 0.3\text{ pp}$\textsuperscript{\dag} \\
+4 & $99.1\%$ & \textbf{$97.4\%$} & $93.9\%$ / $85.1\%$ / $84.7\%$ / $83.7\%$ & $82.7\%$ / $66.6\%$ / $64.9\%$ / $59.8\%$ & $-23.9\text{ pp}$ & $\le 0.3\text{ pp}$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize \emph{Note}: \textsuperscript{\dag}For lineages 2 and 3, the $A_k$-versus-PPO deviation comes from a separate probe run on a different sample of states (both networks evaluated on the same batch within that run); all other columns come from the matched-state run described above.\end{minipage}
+\end{table}
+
+\section{Reproducibility and Hardware Transparency}\label{app:repro}
+\begin{enumerate}
+\item \textbf{Software and deterministic fingerprints:} All experiments ran on a single frozen codebase with all 135 public unit tests passing (145 in the internal development repository, which included 10 tests for a local GPU job-dispatch wrapper excluded from the public release). The deterministic 100-step CPU state fingerprint of representative policy \texttt{t4\_instinct\_\allowbreak s1\_direct\_y100} is \texttt{living=1234}, \texttt{hash=\allowbreak 31a2446a\allowbreak 09b01033\allowbreak 56f9dc0d}, and the 30-year initial-world baseline fingerprint is \texttt{living=117}, \texttt{hash=\allowbreak ddc3fecf\allowbreak 0c6d19eb\allowbreak 98490bd2}.
+\item \textbf{Hardware platforms and cross-hardware anchor verification:} Queues executed on NVIDIA Tesla T4, NVIDIA L4, and local RTX 4080 GPUs. Every primary comparison matrix maintained homogeneous hardware within its comparison group (25/50/100-year ES and 80-generation extensions on T4; matched PPO, PopArt, Monte Carlo, hyperparameter sweeps, 400M scaling, 23,783D mixed-scale ES, split and distractor cues, training-free perturbation tolerance, and mature four-bin compounding on L4; equal-budget 25-year scan and Table~\ref{tab:baselines} baseline evaluations on RTX 4080), with only historical prototypes $A_0$ and full-head $s_0$ retaining earlier RTX 4080 training provenance. An independent L4 anchor replication of 100-year ES $s_1$ yielded $w=+3.6693$, selectivity $9.4\times$, 250-year survival $90\%$, and 20-map-clustered net gain $+1.789\pm 0.459$, closely matching the T4 lineage ($w=+3.73, 9.0\times, 91\%, +1.763\pm 0.334$) and ruling out T4-versus-L4 hardware differences as drivers of the main conclusions.
+\item \textbf{Complete 23,766-dimensional training-free perturbation tolerance values:} On $A_1 / A_2$, isotropic Gaussian perturbations $\sigma \in \{0, 0.02, 0.05, 0.10, 0.20, 0.50\}$ (corresponding to $\sigma\sqrt{d} \in \{0, 3.08, 7.71, 15.42, 30.83, 77.08\}$) yielded relative 100-year mean fitness retention of $100\% / 100\%$, $93.9\% / 97.5\%$, $79.9\% / 79.4\%$, $36.5\% / 35.1\%$, $5.1\% / 4.0\%$, and $0.9\% / 0.9\%$, with 100-year world survival rates of $84.1\% / 85.3\%$, $85.9\% / 84.1\%$, $84.1\% / 82.5\%$, $64.4\% / 62.5\%$, $1.3\% / 2.8\%$, and $0.0\% / 0.0\%$.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,5 @@
+life=22y | 100y mean_gen=0.56 | births=151 | mean_parent_age=16.4y | alive=5.4
+life=30y | 100y mean_gen=5.68 | births=2265 | mean_parent_age=18.1y | alive=76.9
+life=45y | 100y mean_gen=4.51 | births=5489 | mean_parent_age=22.5y | alive=92.1
+life=60y | 100y mean_gen=3.83 | births=6480 | mean_parent_age=25.9y | alive=120.6
+life=80y | 100y mean_gen=3.65 | births=6257 | mean_parent_age=26.0y | alive=113.0

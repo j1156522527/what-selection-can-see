@@ -1,0 +1,45 @@
+[
+  {
+    "job_id": "01_f3_a1_g9999",
+    "script": "experiments/era_diagnose.py",
+    "args": [
+      "40e6",
+      "--trained-only",
+      "--instinct",
+      "--direct",
+      "--cue",
+      "--two-weights",
+      "--gamma",
+      "0.9999",
+      "--start-from",
+      "t4_instinct_s1_direct_y100",
+      "--seed",
+      "1",
+      "--out",
+      "t4_instinct_s1_ppo_two_g9999"
+    ],
+    "est_sec": 2000,
+    "reason": "F3 pilot: PPO starting from A_1 optimizing identical 2 weights (gamma=0.9999)"
+  },
+  {
+    "job_id": "02_f3_a1_g9999_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s1_ppo_two_g9999"
+    ],
+    "est_sec": 280,
+    "reason": "F3 pilot age and hunger diagnostic for t4_instinct_s1_ppo_two_g9999"
+  },
+  {
+    "job_id": "03_f3_a1_g9999_nogive",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s1_ppo_two_g9999",
+      "--repeats",
+      "1"
+    ],
+    "est_sec": 300,
+    "reason": "F3 pilot giving split diagnostic (repeats=1) for t4_instinct_s1_ppo_two_g9999"
+  }
+]

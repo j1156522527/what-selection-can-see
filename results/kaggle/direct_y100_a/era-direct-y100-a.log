@@ -1,0 +1,16 @@
+[{"stream_name":"stdout","time":9.881497474,"data":"gpus 2\n"}
+,{"stream_name":"stdout","time":10.989173594,"data":"gpu 0 results/era_diag/inputs_a.log exit 0\n"}
+,{"stream_name":"stdout","time":10.989970316,"data":"gpu 1 results/era_diag/inputs_b.log exit 0\n"}
+,{"stream_name":"stdout","time":5637.812056241,"data":"gpu 1 results/era_diag/t4_instinct_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":5863.120098288,"data":"gpu 1 results/era_diag/age_t4_instinct_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":6116.9641957,"data":"gpu 1 results/era_diag/why_no_give_t4_instinct_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":6147.632118197,"data":"gpu 1 results/era_diag/why_no_give_25y_t4_instinct_direct_y25.log exit 0\n"}
+,{"stream_name":"stdout","time":7049.662811175,"data":"gpu 1 results/era_diag/t4_instinct_direct_y25_eval.log exit 0\n"}
+,{"stream_name":"stdout","time":10212.818647613,"data":"gpu 0 results/era_diag/t4_instinct_direct_y100.log exit 0\n"}
+,{"stream_name":"stderr","time":10215.51875223,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10215.518779898,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10215.838738249,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10215.838763214,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10216.743745967,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10217.802139209,"data":"[NbConvertApp] Writing 575362 bytes to __results__.html\n"}
+]

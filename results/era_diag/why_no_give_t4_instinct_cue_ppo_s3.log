@@ -1,0 +1,8 @@
+
+========== t4_instinct_cue_ppo_s3: 4000 steps, 80 worlds, groups per arm [178, 187, 195]
+  as trained   reward per person-step 0.5376  person-steps 894229  births 2480  deaths under 5 per birth 0.64  grown hunger deaths per 1000 grown steps 3.77  children's mean least food 0.207  groups still there 34%  people per group 1.2
+  always give  reward per person-step 0.7367  person-steps 1056251  births 3109  deaths under 5 per birth 0.57  grown hunger deaths per 1000 grown steps 3.75  children's mean least food 0.221  groups still there 34%  people per group 1.6
+  never give   reward per person-step 0.5007  person-steps 930538  births 2556  deaths under 5 per birth 0.66  grown hunger deaths per 1000 grown steps 3.51  children's mean least food 0.193  groups still there 36%  people per group 1.2
+  as trained   chances to give (food, hungry child near) 4620, given 5.5%;  carrying food, no hungry child near 91736, given 5.2%
+  always give  chances to give (food, hungry child near) 2983, given 100.0%;  carrying food, no hungry child near 95854, given 5.5%
+  never give   chances to give (food, hungry child near) 4820, given 0.0%;  carrying food, no hungry child near 81888, given 0.0%

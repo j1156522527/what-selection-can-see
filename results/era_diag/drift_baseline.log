@@ -1,0 +1,7 @@
+1000 runs x 3 numbers, 40 generations, population 64, sigma 0.5, lr 0.1
+final value: median -0.010, 95% range -1.349 to 1.433, mean |value| 0.568, max |value| 2.183
+  share at or below -0.5: 24.600%   |value| >= 0.5: 49.200%
+  share at or below -0.9: 10.567%   |value| >= 0.9: 21.200%
+  share at or below -1.0: 7.833%   |value| >= 1.0: 16.133%
+  share at or below -1.5: 1.300%   |value| >= 1.5: 3.233%
+two independent runs both at or below -0.9: 1.800%

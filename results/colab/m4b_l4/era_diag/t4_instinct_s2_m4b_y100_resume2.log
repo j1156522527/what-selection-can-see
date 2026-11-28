@@ -1,0 +1,17 @@
+=== START 01_t4_instinct_s2_m4b_y100_resume2 ===
+evolving EvolveConfig(maps=('coast_plain_arid', 'coast_plain_cold', 'coast_plain_belts', 'coast_divided_temperate', 'coast_basin_tropical', 'inland_sea_plain_temperate', 'inland_sea_divided_arid', 'inland_sea_divided_tropical', 'inland_sea_basin_cold', 'inland_sea_basin_belts', 'islands_plain_tropical', 'islands_plain_belts', 'islands_divided_cold', 'islands_basin_temperate', 'islands_basin_arid', 'lake_plain_temperate', 'lake_plain_tropical', 'lake_divided_belts', 'lake_basin_arid', 'lake_basin_cold'), copies=32, population=64, sigma=0.02, lr=0.01, weight_decay=0.0, years=100, generations=100, hidden=256, critic_hidden=256, instinct=True, start_from='results/era_diag/t4_instinct_s2_direct_y100.pt', evolve=('move_head', 'direct_head'), cue_evolve=('direct_head.weight[16][-1]', 'direct_head.bias[16]'), cue_sigma=0.5, cue_lr=0.1, direct=True, cue=True, fake_cue=False, split_cues=False, distractors=0, plant=False, starving=False, save_to='results/era_diag/t4_instinct_s2_m4b_y100', resume='results/era_diag/t4_instinct_s2_m4b_y100_state.pt', seed=2, chunk=32)
+  generation   86 centre 0.705 mean 0.895 best 1.193 people   87.1 worlds alive 95% 209s peak 4.3GB
+  generation   87 centre 0.840 mean 0.891 best 1.182 people   88.3 worlds alive 94% 206s peak 4.3GB
+  generation   88 centre 0.835 mean 0.889 best 1.250 people   87.2 worlds alive 95% 207s peak 4.6GB
+  generation   89 centre 0.850 mean 0.891 best 1.295 people   86.2 worlds alive 93% 210s peak 5.0GB
+  generation   90 centre 1.147 mean 0.885 best 1.355 people   87.6 worlds alive 94% 211s peak 5.0GB
+  generation   91 centre 1.023 mean 0.876 best 1.336 people   86.1 worlds alive 93% 211s peak 5.4GB
+  generation   92 centre 0.833 mean 0.893 best 1.232 people   87.2 worlds alive 92% 208s peak 5.4GB
+  generation   93 centre 1.232 mean 0.911 best 1.188 people   89.9 worlds alive 94% 210s peak 5.4GB
+  generation   94 centre 0.926 mean 0.911 best 1.253 people   89.5 worlds alive 94% 210s peak 5.4GB
+  generation   95 centre 0.823 mean 0.909 best 1.293 people   89.3 worlds alive 93% 211s peak 5.4GB
+  generation   96 centre 1.218 mean 0.887 best 1.177 people   89.5 worlds alive 94% 208s peak 5.4GB
+  generation   97 centre 1.150 mean 0.914 best 1.206 people   90.5 worlds alive 94% 207s peak 5.4GB
+  generation   98 centre 0.700 mean 0.902 best 1.335 people   90.2 worlds alive 95% 212s peak 5.4GB
+  generation   99 centre 0.845 mean 0.904 best 1.166 people   89.8 worlds alive 94% 205s peak 5.4GB
+  generation  100 centre 0.706 mean 0.912 best 1.278 people   88.6 worlds alive 94% 211s peak 5.4GB

@@ -1,0 +1,98 @@
+[
+  {
+    "job_id": "01_m3a_eq25_a1",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s1_direct_y100",
+      "--years",
+      "25",
+      "--repeats",
+      "12",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 220,
+    "reason": "M3a equal-budget 25y x 12 repeats (4x samples) fitness scan on A_1"
+  },
+  {
+    "job_id": "02_m3a_eq25_a2",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s2_direct_y100",
+      "--years",
+      "25",
+      "--repeats",
+      "12",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 220,
+    "reason": "M3a equal-budget 25y x 12 repeats (4x samples) fitness scan on A_2"
+  },
+  {
+    "job_id": "03_m3a_eq25_a3",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s3_direct_y100",
+      "--years",
+      "25",
+      "--repeats",
+      "12",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 220,
+    "reason": "M3a equal-budget 25y x 12 repeats (4x samples) fitness scan on A_3"
+  },
+  {
+    "job_id": "04_m3b_aged25_a1",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s1_direct_y100",
+      "--warmup-years",
+      "100",
+      "--years",
+      "25",
+      "--repeats",
+      "3",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 200,
+    "reason": "M3b 25y scan after 100y warmup from founder phase on A_1"
+  },
+  {
+    "job_id": "05_m3b_aged25_a2",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s2_direct_y100",
+      "--warmup-years",
+      "100",
+      "--years",
+      "25",
+      "--repeats",
+      "3",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 200,
+    "reason": "M3b 25y scan after 100y warmup from founder phase on A_2"
+  },
+  {
+    "job_id": "06_m3b_aged25_a3",
+    "script": "experiments/cue_scan.py",
+    "args": [
+      "t4_instinct_s3_direct_y100",
+      "--warmup-years",
+      "100",
+      "--years",
+      "25",
+      "--repeats",
+      "3",
+      "--chunk",
+      "1"
+    ],
+    "est_sec": 200,
+    "reason": "M3b 25y scan after 100y warmup from founder phase on A_3"
+  }
+]

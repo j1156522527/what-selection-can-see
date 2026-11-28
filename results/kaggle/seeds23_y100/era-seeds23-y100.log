@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":8.815736413,"data":"gpus 2\n"}
+,{"stream_name":"stdout","time":10.186835409,"data":"gpu 0 results/era_diag/inputs_t4_instinct_s2_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":10.187529634,"data":"gpu 1 results/era_diag/inputs_t4_instinct_s3_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":22817.119515069,"data":"gpu 1 results/era_diag/t4_instinct_s3_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":23106.852087815,"data":"gpu 1 results/era_diag/age_t4_instinct_s3_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":23474.048618106,"data":"gpu 1 results/era_diag/why_no_give_t4_instinct_s3_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":24441.169684339,"data":"gpu 1 results/era_diag/t4_instinct_s3_direct_y100_eval.log exit 0\n"}
+,{"stream_name":"stdout","time":24998.18226903,"data":"gpu 0 results/era_diag/t4_instinct_s2_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":25295.796023372,"data":"gpu 0 results/era_diag/age_t4_instinct_s2_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":25699.879072502,"data":"gpu 0 results/era_diag/why_no_give_t4_instinct_s2_direct_y100.log exit 0\n"}
+,{"stream_name":"stdout","time":26699.608306542,"data":"gpu 0 results/era_diag/t4_instinct_s2_direct_y100_eval.log exit 0\n"}
+,{"stream_name":"stderr","time":26702.268600626,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":26702.268630048,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26702.56814023,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26702.568166657,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26703.428985299,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26704.431520799,"data":"[NbConvertApp] Writing 605156 bytes to __results__.html\n"}
+]

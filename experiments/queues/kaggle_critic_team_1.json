@@ -1,0 +1,14 @@
+[
+ [
+  ["results/era_diag/t4_instinct_ct.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--critic-team", "--out", "t4_instinct_ct"],
+  ["results/era_diag/why_hungry_t4_instinct_ct.log", "experiments/why_hungry.py", "--instinct", "--critic-team", "t4_instinct_ct"]
+ ],
+ [
+  ["results/era_diag/t4_instinct_ct_s1.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--critic-team", "--seed", "1", "--out", "t4_instinct_ct_s1"],
+  ["results/era_diag/why_hungry_t4_instinct_ct_s1.log", "experiments/why_hungry.py", "--instinct", "--critic-team", "t4_instinct_ct_s1"]
+ ],
+ [
+  ["results/era_diag/t4_instinct_s1.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--seed", "1", "--out", "t4_instinct_s1"],
+  ["results/era_diag/why_hungry_t4_instinct_s1.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s1"]
+ ]
+]

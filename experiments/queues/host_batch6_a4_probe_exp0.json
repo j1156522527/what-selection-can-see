@@ -1,0 +1,34 @@
+[
+  {
+    "job_id": "01_expb_probeb_s4_a4",
+    "script": "experiments/probe_give.py",
+    "args": [
+      "t4_instinct_s4",
+      "t4_instinct_s4_direct_y100",
+      "random_s4"
+    ],
+    "est_sec": 160,
+    "reason": "Exp B probe verification for chain 5 (PPO s4 vs A4 vs random_s4)"
+  },
+  {
+    "job_id": "02_exp0_a4_no_give5",
+    "script": "experiments/why_no_give.py",
+    "args": [
+      "t4_instinct_s4_direct_y100",
+      "--repeats",
+      "5"
+    ],
+    "est_sec": 1850,
+    "reason": "Exp 0 baseline repeats=5 & 3-way care split for A4 (t4_instinct_s4_direct_y100)"
+  },
+  {
+    "job_id": "03_exp0_a4_hungry",
+    "script": "experiments/why_hungry.py",
+    "args": [
+      "--instinct",
+      "t4_instinct_s4_direct_y100"
+    ],
+    "est_sec": 390,
+    "reason": "Exp 0 age & 3-way hunger split diagnostic for A4 (t4_instinct_s4_direct_y100)"
+  }
+]
