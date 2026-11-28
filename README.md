@@ -213,7 +213,7 @@ Reference wall-clock runtimes on an NVIDIA L4 (from `experiments/queues/colab_ru
 
 The L4 learning-rate control shares its stem with the T4 run and is stored at `results/colab/v2_m4alr01_s1_l4/era_diag/`.
 
-Because `.gitignore` excludes `*.pt`, the git repository itself contains only code, logs, and manuscript files (~15 MB); the 79 checkpoints are distributed via the separate checkpoint archive (`checkpoints.tar.gz`). After unpacking the archive into the repository root, verify all 79 policies with:
+Because `.gitignore` excludes `*.pt`, the git repository itself contains only code, logs, and manuscript files (~15 MB); the 79 checkpoints are distributed via the separate checkpoint archive (`checkpoints.tar.gz`) on the repository's [GitHub Releases](https://github.com/j1156522527/what-selection-can-see/releases) page. After unpacking the archive into the repository root, verify all 79 policies with:
 
 ```bash
 python -c "import json,hashlib; m=json.load(open('results/checkpoints_manifest.json')); bad=[x['path'] for x in m if hashlib.sha256(open(x['path'],'rb').read()).hexdigest()!=x['sha256']]; print(len(m)-len(bad), 'ok;', 'bad:', bad)"
