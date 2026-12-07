@@ -1,0 +1,91 @@
+{
+  "label": "results/era_diag/t4_instinct_s0_direct_y100.pt",
+  "steps": 4000,
+  "repeats": 5,
+  "copies": 4,
+  "lifespan": 30,
+  "restart": true,
+  "seeds": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "maps": [
+    "coast_plain_arid",
+    "coast_plain_cold",
+    "coast_plain_belts",
+    "coast_divided_temperate",
+    "coast_basin_tropical",
+    "inland_sea_plain_temperate",
+    "inland_sea_divided_arid",
+    "inland_sea_divided_tropical",
+    "inland_sea_basin_cold",
+    "inland_sea_basin_belts",
+    "islands_plain_tropical",
+    "islands_plain_belts",
+    "islands_divided_cold",
+    "islands_basin_temperate",
+    "islands_basin_arid",
+    "lake_plain_temperate",
+    "lake_plain_tropical",
+    "lake_divided_belts",
+    "lake_basin_arid",
+    "lake_basin_cold"
+  ],
+  "worlds_per_arm": 400,
+  "arms": {
+    "as_trained": {
+      "pooled_reward_per_pstep": 2.8394,
+      "world_reward_mean": 1.5749,
+      "world_reward_se": 0.0709,
+      "valid_worlds": 400,
+      "map_reward_mean": 1.5749,
+      "map_reward_se": 0.2873,
+      "under5_mort_pooled": 0.6075,
+      "under5_mort_world_mean": 0.652,
+      "unrestarted_survival_250y": 0.555,
+      "terminal_pop_unrestarted_mean": 51.98,
+      "terminal_pop_all_mean": 32.52,
+      "person_steps_total": 35417505,
+      "births_total": 200641
+    },
+    "always_give": {
+      "pooled_reward_per_pstep": 3.944,
+      "world_reward_mean": 2.3653,
+      "world_reward_se": 0.0925,
+      "valid_worlds": 400,
+      "map_reward_mean": 2.3653,
+      "map_reward_se": 0.3879,
+      "under5_mort_pooled": 0.5728,
+      "under5_mort_world_mean": 0.6014,
+      "unrestarted_survival_250y": 0.74,
+      "terminal_pop_unrestarted_mean": 67.26,
+      "terminal_pop_all_mean": 52.47,
+      "person_steps_total": 60194153,
+      "births_total": 334808
+    },
+    "never_give": {
+      "pooled_reward_per_pstep": 1.9735,
+      "world_reward_mean": 1.1459,
+      "world_reward_se": 0.0499,
+      "valid_worlds": 400,
+      "map_reward_mean": 1.1459,
+      "map_reward_se": 0.1897,
+      "under5_mort_pooled": 0.6444,
+      "under5_mort_world_mean": 0.6852,
+      "unrestarted_survival_250y": 0.48,
+      "terminal_pop_unrestarted_mean": 35.77,
+      "terminal_pop_all_mean": 21.36,
+      "person_steps_total": 25837186,
+      "births_total": 149332
+    }
+  },
+  "ratios": {
+    "world_always_over_trained": 1.5019,
+    "world_trained_minus_never": 0.429,
+    "map_always_over_trained": 1.5019,
+    "map_trained_minus_never": 0.429
+  }
+}

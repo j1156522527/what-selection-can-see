@@ -130,9 +130,13 @@ def make_fig1():
     ax1.set_title("(a) Horizon × baseline survival", loc="left")
     ax1.set_ylim(-10, 165)
     ax1.legend(loc="upper left", frameon=True, framealpha=0.92)
-    ax1.text(0.97, 0.06, "OLS (% gain ~ log(y) × surv$_{250}$)\n$R^2 = 0.834$, interaction $t = +5.47$",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=7.0,
-             bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.92))
+    ax1.text(0.03, 0.72,
+             "Lineage paired ($n=5$, 200y$-$25y):\n"
+             "peak $t_4 = 4.57$ ($p = 0.010$)\n"
+             "fixed $w=3$: $t_4 = 4.63$ ($p = 0.010$)\n"
+             "Desc. OLS $R^2 = 0.834$ (CR1 $t_4 = 4.82$)",
+             transform=ax1.transAxes, ha="left", va="top", fontsize=6.2,
+             bbox=dict(boxstyle="round,pad=0.28", fc="white", ec="#cccccc", alpha=0.94))
 
     # Panel (b): Mature-start 100->200y binned compounding across all 5 chains (w=3)
     vc = COLAB / "v2_ctrl_l4/era_diag"
@@ -150,14 +154,14 @@ def make_fig1():
                  label=f"$A_{k}$ ({w3_mat[k,0]:+.1f}% → {w3_mat[k,-1]:+.1f}%)")
 
     ax2.plot(xb, w3_mat.mean(axis=0), color="black", lw=2.6, ls="--", marker="D", ms=6,
-             label=f"5-chain mean ({w3_mat[:,0].mean():+.1f}% → {w3_mat[:,-1].mean():+.1f}%)")
+             label=f"5-lineage mean ({w3_mat[:,0].mean():+.1f}% → {w3_mat[:,-1].mean():+.1f}%)")
     ax2.set_xticks(xb)
     ax2.set_xticklabels(bin_lbls)
     ax2.set_ylabel("Fitness Gain at $w = 3$ vs. $w = 0$ (%)")
     ax2.set_title("(b) Mature-start compounding (100–200y)", loc="left")
     ax2.set_ylim(0, 98)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, ncol=1)
-    ax2.text(0.97, 0.06, "All 5/5 mature chains compound\nmonotonically (~2.3×–4.9× Bin 1→4)",
+    ax2.text(0.97, 0.06, "All 5/5 mature lineages compound\nmonotonically (~2.3×–4.9× Bin 1→4)",
              transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.0,
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.92))
 
@@ -187,10 +191,10 @@ def make_fig2():
 
     for k in range(5):
         ax1.plot(xh, net_logit[k], marker="o", ms=6.5, lw=1.8, color=colors_k[k],
-                 label=f"Chain $k={k}$")
+                 label=f"Lineage $k={k}$")
 
     ax1.plot(xh, net_logit.mean(axis=0), color="black", lw=2.6, ls="--", marker="D", ms=6.5,
-             label="5-chain mean")
+             label="5-lineage mean")
     ax1.set_xticks(xh)
     ax1.set_xticklabels(["25y\n(~1.4 gen)", "50y\n(~2.8 gen)", "100y\n(~5.7 gen)"])
     ax1.set_ylabel("Net Cue Logit Increment $w + \\Delta b$ (Gen 40)")
@@ -216,26 +220,36 @@ def make_fig2():
                                 KAGGLE / "m4_d80_23/results/era_diag/t4_instinct_s3_two_y100_g80.jsonl")
     g_s0_25, w_s0_25 = concat_w(KAGGLE / "gf_a4_d25/results/era_diag/t4_instinct_s0_two_y25.jsonl",
                                 COLAB / "v2_ctrl_l4/era_diag/t4_instinct_s0_two_y25_g80.jsonl")
-    g_s1_l4, w_s1_l4, _ = load_jsonl_w(COLAB / "v2_ctrl_l4/era_diag/t4_instinct_s1_two_y100_l4.jsonl")
-    g_s1_t4, w_s1_t4, _ = load_jsonl_w(KAGGLE / "two_weights/results/era_diag/t4_instinct_s1_two_y100.jsonl")
+    # New 25y 80-gen extensions (rebuttal job3, Kaggle T4)
+    g_s3_25, w_s3_25 = concat_w(ERA / "t4_instinct_s3_two_y25.jsonl",
+                                KAGGLE / "rebuttal_25y_g80/results/era_diag/t4_instinct_s3_two_y25_g80.jsonl")
+    g_s1_25_ext, w_s1_25_ext, _ = load_jsonl_w(KAGGLE / "rebuttal_25y_g80/results/era_diag/t4_instinct_s1_two_y25_g80.jsonl")
+    g_s1_25_ext = np.concatenate([[40], g_s1_25_ext + 40])
+    w_s1_25_ext = np.concatenate([[0.4716], w_s1_25_ext])
 
-    ax2.plot(g_s2_80, w_s2_80, color=PALETTE["es"], lw=2.0, label="100y $s_2$ extended (80g → +5.07)")
-    ax2.plot(g_s3_80, w_s3_80, color=PALETTE["green"], lw=2.0, label="100y $s_3$ extended (80g → +5.71)")
-    ax2.plot(g_s0_25, w_s0_25, color=PALETTE["orange"], lw=2.0, ls="-.", label="25y $s_0$ extended (80g → +4.18, $b=-1.67$)")
-    ax2.scatter([40], [3.73], color="black", marker="D", s=58, zorder=7, label="100y $s_1$ T4 (g40 = +3.73)")
-    ax2.scatter([40], [3.6693], color=PALETTE["purple"], marker="*", s=110, zorder=8, edgecolor="black", lw=0.5,
-                label="100y $s_1$ L4 anchor (g40 = +3.67)")
+    ax2.plot(g_s2_80, w_s2_80, color=PALETTE["es"], lw=2.0, label="100y lineage 2 (80g → +5.07)")
+    ax2.plot(g_s3_80, w_s3_80, color=PALETTE["green"], lw=2.0, label="100y lineage 3 (80g → +5.71)")
+    ax2.plot(g_s0_25, w_s0_25, color=PALETTE["orange"], lw=1.9, ls="-.", label="25y lineage 0 (resumed → +4.18, 36.7%)")
+    ax2.plot([0, 40], [0.0, 0.4716], color=PALETTE["ppo"], lw=1.2, ls=":", alpha=0.65)
+    ax2.plot(g_s1_25_ext, w_s1_25_ext, color=PALETTE["ppo"], lw=1.8, ls="--",
+             label="25y lineage 1 (warm-start → +1.55, 1.7%)")
+    ax2.plot(g_s3_25, w_s3_25, color="#5c677d", lw=1.8, ls="-.",
+             label="25y lineage 3 (resumed → +0.01, 0.2%)")
+    ax2.scatter([40], [0.4716], color=PALETTE["ppo"], marker="o", s=24, zorder=6)
+    ax2.scatter([40], [3.73], color="black", marker="D", s=50, zorder=7, label="100y lineage 1 primary (+3.73)")
+    ax2.scatter([40], [3.6693], color=PALETTE["purple"], marker="*", s=98, zorder=8, edgecolor="black", lw=0.45,
+                label="100y lineage 1 cross-GPU rep. (+3.67)")
 
     ax2.axvline(40, color="gray", lw=1.0, ls=":", alpha=0.7)
-    ax2.axhline(1.5, color=PALETTE["ppo"], lw=1.0, ls="--", alpha=0.6)
-    ax2.text(41, 0.3, "Gen 40 snapshot", fontsize=7.0, color="gray")
-    ax2.text(56, 1.62, "Threshold $w = 1.5$", fontsize=6.8, color=PALETTE["ppo"])
+    ax2.axhline(1.5, color=PALETTE["ppo"], lw=0.9, ls="--", alpha=0.45)
+    ax2.text(41.2, -0.32, "Gen 40", fontsize=6.5, color="gray")
+    ax2.text(58.0, 1.66, "Threshold $w = 1.5$", fontsize=6.2, color=PALETTE["ppo"], ha="center")
     ax2.set_xlabel("ES Generation")
     ax2.set_ylabel("Cue Weight $w_{\\mathrm{cue}}$")
-    ax2.set_title("(b) Extended runs and hardware check", loc="left")
+    ax2.set_title("(b) Extended 80-gen runs & replication", loc="left")
     ax2.set_xlim(0, 82)
-    ax2.set_ylim(-0.3, 8.6)
-    ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.8)
+    ax2.set_ylim(-0.55, 9.65)
+    ax2.legend(loc="upper left", frameon=True, framealpha=0.93, fontsize=5.85, labelspacing=0.30, borderpad=0.35)
 
     fig.savefig(OUT / "fig2_evolution_and_trajectories.png")
     plt.close(fig)
@@ -250,37 +264,43 @@ def make_fig3():
     groups = [
         ("PPO\n40M", [1.25, 1.05, 1.28, 0.89, 1.05], PALETTE["ppo"]),
         ("PopArt\n40M", [1.27, 0.94, 1.24, 0.85, 1.09], PALETTE["ppo"]),
-        ("MC\n$\\lambda$=1", [0.94, 1.01], "#a4133c"),
-        ("HP\nscan", [1.41, 1.13, 1.22], PALETTE["ppo_alt"]),
+        ("Civ.\n40M", [1.27, 1.00, 1.06], "#c9184a"),
+        ("Ent=0\n40M", [1.23, 0.91, 0.94], "#5c677d"),
+        ("Monte\nCarlo", [0.94, 1.01], "#800f2f"),
+        ("Tuned\nHP", [1.41, 1.13, 1.22], PALETTE["ppo_alt"]),
         ("PopArt\n400M", [2.16, 1.71], PALETTE["orange"]),
-        ("ES\nT4", [12.2, 9.0, 11.8, 8.1, 8.9], PALETTE["es"]),
-        ("ES\nL4", [9.4], PALETTE["purple"]),
+        ("100y ES\n(5/5)", [12.2, 9.0, 11.8, 8.1, 8.9], PALETTE["es"]),
+        ("ES rep.\n(k=1)", [9.4], PALETTE["purple"]),
     ]
 
     xs = np.arange(len(groups))
     for i, (lbl, vals, col) in enumerate(groups):
         arr = np.array(vals)
-        ax1.bar(i, arr.mean(), width=0.54, color=col, alpha=0.28, edgecolor=col, lw=1.4)
-        jitter = np.linspace(-0.14, 0.14, len(arr)) if len(arr) > 1 else np.array([0.0])
-        ax1.scatter(i + jitter, arr, color=col, edgecolor="black", lw=0.6, s=42, zorder=5)
+        ax1.bar(i, arr.mean(), width=0.58, color=col, alpha=0.28, edgecolor=col, lw=1.3)
+        jitter = np.linspace(-0.15, 0.15, len(arr)) if len(arr) > 1 else np.array([0.0])
+        ax1.scatter(i + jitter, arr, color=col, edgecolor="black", lw=0.55, s=36, zorder=5)
 
     ax1.axhline(2.0, color="black", lw=1.1, ls="--", alpha=0.75)
-    ax1.text(0.05, 2.35, "Selectivity threshold (2.0×)", fontsize=7.0, color="black")
+    ax1.text(0.05, 2.35, "Selectivity threshold (2.0×)", fontsize=6.8, color="black")
     ax1.set_xticks(xs)
-    ax1.set_xticklabels([g[0] for g in groups], fontsize=6.5)
+    ax1.set_xticklabels([g[0] for g in groups], fontsize=5.35)
     ax1.set_ylabel("Selectivity Ratio (Give w/ Hungry Child ÷ Without)")
     ax1.set_title("(a) Selectivity: matched PPO vs. ES", loc="left")
     ax1.set_ylim(0, 14.0)
-    ax1.text(0.03, 0.83, "100y ES vs. PPO & PPO+PopArt:\nMann–Whitney $U=25$, $p=0.00397$\n(Holm $p_{\\mathrm{adj}}=0.0198$)",
-             transform=ax1.transAxes, fontsize=6.8,
-             bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cccccc", alpha=0.92))
+    ax1.text(0.03, 0.83, "100y ES vs. PPO & PPO+PopArt:\nMann–Whitney $U=25$, $p=0.00397$\n(Holm $p_{\\mathrm{adj}}=0.0198$)\nCiv. & Ent=0 (40M): 0/3 pass",
+             transform=ax1.transAxes, fontsize=6.3, va="top",
+             bbox=dict(boxstyle="round,pad=0.28", fc="white", ec="#cccccc", alpha=0.92))
 
-    # Panel (b): Parameter-space (w, delta_b) separating immediate-bias PPO from targeted ES
+    # Panel (b): Parameter-space (w, delta_b) separating entropy-driven bias from ent=0 & targeted ES
     b0 = {0: -0.0045, 1: 0.1019, 2: -0.0431, 3: -0.0573, 4: 0.0947}
     f3_w = [0.3352, 0.3992, 0.2737, 0.2839, 0.2560]
     f3_db = [-0.0840, 0.4562, 0.4580, 0.3377, 0.2356]
     pa_w = [0.3708, 0.2434, 0.2399, 0.2138, 0.3101]
     pa_db = [-0.0768 - b0[0], 0.4465 - b0[1], 0.3411 - b0[2], 0.2652 - b0[3], 0.3794 - b0[4]]
+    civ_w = [0.4087, 0.3495, 0.2663]
+    civ_db = [0.1013 - b0[0], 0.5784 - b0[1], 0.4047 - b0[4]]
+    ent0_w = [0.2282, 0.1678, 0.0705]
+    ent0_db = [-0.4923 - b0[0], 0.0121 - b0[1], -0.1946 - b0[4]]
     f3_400_w = [1.6319, 0.9330]
     f3_400_db = [1.8039 - b0[1], 0.3347 - b0[4]]
     f3_hp_w = [1.0489, 0.3786, 0.8520]
@@ -289,34 +309,40 @@ def make_fig3():
     f3_mc_db = [0.4961 - b0[1], 0.3327 - b0[4]]
     d100_w = [3.76, 3.73, 3.53, 3.39, 3.30]
     d100_db = [-1.22, 0.67, 0.66, 0.085, -0.81]
-    d25_w = [1.956, 0.47, 1.734, 0.375, 1.228]
-    d25_db = [-1.363, -1.13, -0.931, -1.899, -1.061]
+    d25_w = [1.956, 0.4716, 1.734, 0.375, 1.228]
+    d25_db = [-1.363, -1.128, -0.931, -1.899, -1.061]
 
     ax2.axhline(0, color="gray", lw=0.8, alpha=0.6)
     ax2.axvline(1.5, color="gray", lw=0.9, ls="--", alpha=0.6)
-    ax2.scatter(f3_w, f3_db, color=PALETTE["ppo"], marker="o", s=50, edgecolor="black", lw=0.5, label="Matched PPO (40M)")
-    ax2.scatter(pa_w, pa_db, color="#ff6b6b", marker="^", s=50, edgecolor="black", lw=0.5, label="PPO + PopArt (40M)")
-    ax2.scatter(f3_mc_w, f3_mc_db, color="#800f2f", marker="v", s=55, edgecolor="black", lw=0.5, label="PPO + MC ($\\lambda=1$)")
-    ax2.scatter(f3_hp_w, f3_hp_db, color=PALETTE["ppo_alt"], marker="s", s=52, edgecolor="black", lw=0.5, label="PPO HP (lr / ent)")
-    ax2.scatter(f3_400_w, f3_400_db, color=PALETTE["orange"], marker="D", s=60, edgecolor="black", lw=0.7, label="PPO + PopArt 400M")
-    ax2.scatter(d25_w, d25_db, color=PALETTE["null"], marker="x", s=55, lw=1.8, label="25y ES (40g)")
-    ax2.scatter(d100_w, d100_db, color=PALETTE["es"], marker="*", s=130, edgecolor="black", lw=0.5, label="100y ES (40g)")
+    ax2.scatter(f3_w, f3_db, color=PALETTE["ppo"], marker="o", s=44, edgecolor="black", lw=0.45, label="Matched PPO (40M)")
+    ax2.scatter(pa_w, pa_db, color="#ff6b6b", marker="^", s=46, edgecolor="black", lw=0.45, label="PPO + PopArt (40M)")
+    ax2.scatter(civ_w, civ_db, color="#c9184a", marker="P", s=58, edgecolor="black", lw=0.5, zorder=6, label="PPO + PopArt + civ. (40M)")
+    ax2.scatter(ent0_w, ent0_db, color="#2b2d42", marker="o", s=52, edgecolor="white", lw=0.65, zorder=7, label="PPO + PopArt, ent=0 (40M)")
+    ax2.scatter(f3_mc_w, f3_mc_db, color="#800f2f", marker="v", s=48, edgecolor="black", lw=0.45, label="PPO + Monte Carlo")
+    ax2.scatter(f3_hp_w, f3_hp_db, color=PALETTE["ppo_alt"], marker="s", s=48, edgecolor="black", lw=0.45, label="PPO tuned (lr / ent)")
+    ax2.scatter(f3_400_w, f3_400_db, color=PALETTE["orange"], marker="D", s=56, edgecolor="black", lw=0.65, label="PPO + PopArt (400M)")
+    ax2.scatter(d25_w, d25_db, color=PALETTE["null"], marker="x", s=52, lw=1.7, label="25y ES (40 gens)")
+    ax2.scatter(d100_w, d100_db, color=PALETTE["es"], marker="*", s=125, edgecolor="black", lw=0.5, label="100y ES (40 gens)")
 
-    ax2.annotate("PPO inflates indiscriminate bias\n($\\Delta b \\approx +1.7$ to $+2.0$)",
-                 xy=(1.08, 1.96), xytext=(1.75, 2.08), fontsize=6.8, color="#8a2a00",
-                 arrowprops=dict(arrowstyle="->", color="#8a2a00", lw=1.0))
-    ax2.annotate("25y ES suppresses\nindiscriminate bias ($\\Delta b < 0$)",
-                 xy=(1.25, -1.25), xytext=(1.65, -2.10), fontsize=6.8, color="#444444",
-                 arrowprops=dict(arrowstyle="->", color="#444444", lw=1.0))
+    ax2.annotate("Entropy pulls bias up\n($\\Delta b \\approx +1.7$ to $+2.0$)",
+                 xy=(1.08, 1.96), xytext=(1.78, 2.04), fontsize=6.4, color="#8a2a00",
+                 arrowprops=dict(arrowstyle="->", color="#8a2a00", lw=0.95))
+    ax2.annotate("ent=0 flips $\\Delta b < 0$ (3/3)\n& halves $w_{\\mathrm{cue}}$",
+                 xy=(0.23, -0.49), xytext=(0.68, -0.58), fontsize=6.1, color="#2b2d42",
+                 arrowprops=dict(arrowstyle="->", color="#2b2d42", lw=0.95))
+    ax2.annotate("25y ES suppresses\nbias ($\\Delta b < 0$)",
+                 xy=(1.25, -1.25), xytext=(1.95, -2.02), fontsize=6.4, color="#444444",
+                 arrowprops=dict(arrowstyle="->", color="#444444", lw=0.95))
 
     ax2.set_xlabel("Evolved / Learned Cue Weight $w_{\\mathrm{cue}}$")
     ax2.set_ylabel("Indiscriminate Bias Shift $\\Delta b_{16}$")
     ax2.set_title("(b) Cue weight vs. bias shift", loc="left")
-    ax2.set_xlim(-0.15, 4.35)
+    ax2.set_xlim(-0.18, 4.35)
     ax2.set_ylim(-2.35, 2.55)
-    ax2.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=True, framealpha=0.95, fontsize=6.8, ncol=1)
+    ax2.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=True, framealpha=0.95,
+               fontsize=6.15, borderpad=0.55, handletextpad=0.6, labelspacing=0.45, ncol=1)
 
-    fig.savefig(OUT / "fig3_ppo_vs_es_isolation.png")
+    fig.savefig(OUT / "fig3_ppo_vs_es_isolation.png", bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
 
@@ -352,9 +378,9 @@ def make_fig4():
     # (b) Scale separation control comparison (w_cue)
     scale_groups = [
         ("Full\nhead", [-0.030, 0.122, 0.049, -0.207, 0.012], PALETTE["null"]),
-        ("2p\nsmall", [-0.044, 0.075], PALETTE["ppo"]),
-        ("2p\nsmall+lr", [-0.8470, 0.4137], "#a4133c"),
-        ("2p\nlarge", [3.76, 3.73, 3.53, 3.39, 3.30], PALETTE["es"]),
+        ("2D\n$\\sigma$=0.02", [-0.044, 0.075], PALETTE["ppo"]),
+        ("2D\n$\\sigma$=0.02\nhigh lr", [-0.8470, 0.4137], "#a4133c"),
+        ("2D\n$\\sigma$=0.5", [3.76, 3.73, 3.53, 3.39, 3.30], PALETTE["es"]),
         ("Mixed\nscale", [6.997, 6.721], PALETTE["green"]),
     ]
     xs = np.arange(len(scale_groups))
@@ -393,20 +419,20 @@ def make_fig4():
 
     xc = np.arange(4)
     w_bar = 0.20
-    ax3.bar(xc - 1.5*w_bar, f3_att, width=w_bar, color=PALETTE["ppo"], alpha=0.85, label="Matched PPO ($s_1, s_4$)")
+    ax3.bar(xc - 1.5*w_bar, f3_att, width=w_bar, color=PALETTE["ppo"], alpha=0.85, label="Matched PPO ($k=1, 4$)")
     ax3.bar(xc - 0.5*w_bar, d_att, width=w_bar, color=PALETTE["es"], alpha=0.85, label="100y ES (5/5)")
-    ax3.bar(xc + 0.5*w_bar, sp_att, width=w_bar, color=PALETTE["orange"], alpha=0.85, label="Split cues (3p, 2/2)")
-    ax3.bar(xc + 1.5*w_bar, di_att, width=w_bar, color=PALETTE["green"], alpha=0.85, label="6 Distractors (8p, 2/2)")
+    ax3.bar(xc + 0.5*w_bar, sp_att, width=w_bar, color=PALETTE["orange"], alpha=0.85, label="Split cues (3D, 2/2)")
+    ax3.bar(xc + 1.5*w_bar, di_att, width=w_bar, color=PALETTE["green"], alpha=0.85, label="6 Distractors (8D, 2/2)")
 
     ax3.set_xticks(xc)
     ax3.set_xticklabels(["Neither\n(0,0)", "Hungry\n(1,0)", "Child\n(0,1)", "Hungry\nchild (1,1)"], fontsize=6.7)
     ax3.set_ylabel("Give Attempt Rate (%)")
-    ax3.set_xlabel("Context ($h$ = hungry member near, $c$ = child near)", fontsize=6.8)
+    ax3.set_xlabel("Context ($h$ = hungry near, $c$ = child near)", fontsize=6.8)
     ax3.set_title("(c) Giving by context", loc="left")
     ax3.set_ylim(0, 38)
     ax3.legend(loc="upper left", fontsize=6.3, frameon=True, framealpha=0.92)
 
-    fig.savefig(OUT / "fig4_scale_boundary_and_m6.png")
+    fig.savefig(OUT / "fig4_scale_boundary_and_m6.png", bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
 
@@ -419,18 +445,18 @@ def make_fig5():
 
     # (a) 20-map clustered trained - never reward difference (+- map SE)
     items = [
-        ("PPO $s_1$", "t4_instinct_s1_ppo_two_g9999", PALETTE["ppo"]),
-        ("PPO $s_4$", "t4_instinct_s4_ppo_two_g9999", PALETTE["ppo"]),
-        ("ES $s_0$", "t4_instinct_s0_two_y100", PALETTE["es"]),
-        ("ES $s_1$", "t4_instinct_s1_two_y100", PALETTE["es"]),
-        ("ES $s_1$ L4", None, PALETTE["purple"]),
-        ("ES $s_2$", "t4_instinct_s2_two_y100", PALETTE["es"]),
-        ("ES $s_3$", "t4_instinct_s3_two_y100", PALETTE["es"]),
-        ("ES $s_4$", "t4_instinct_s4_two_y100", PALETTE["es"]),
-        ("Split $s_1$", "t4_instinct_s1_split_y100", PALETTE["orange"]),
-        ("Split $s_2$", "t4_instinct_s2_split_y100", PALETTE["orange"]),
-        ("Dist $s_1$", "t4_instinct_s1_dist_y100", PALETTE["green"]),
-        ("Dist $s_2$", "t4_instinct_s2_dist_y100", PALETTE["green"]),
+        ("PPO ($k=1$)", "t4_instinct_s1_ppo_two_g9999", PALETTE["ppo"]),
+        ("PPO ($k=4$)", "t4_instinct_s4_ppo_two_g9999", PALETTE["ppo"]),
+        ("ES ($k=0$)", "t4_instinct_s0_two_y100", PALETTE["es"]),
+        ("ES ($k=1$)", "t4_instinct_s1_two_y100", PALETTE["es"]),
+        ("ES ($k=1$, rep.)", None, PALETTE["purple"]),
+        ("ES ($k=2$)", "t4_instinct_s2_two_y100", PALETTE["es"]),
+        ("ES ($k=3$)", "t4_instinct_s3_two_y100", PALETTE["es"]),
+        ("ES ($k=4$)", "t4_instinct_s4_two_y100", PALETTE["es"]),
+        ("Split ($k=1$)", "t4_instinct_s1_split_y100", PALETTE["orange"]),
+        ("Split ($k=2$)", "t4_instinct_s2_split_y100", PALETTE["orange"]),
+        ("Distr. ($k=1$)", "t4_instinct_s1_dist_y100", PALETTE["green"]),
+        ("Distr. ($k=2$)", "t4_instinct_s2_dist_y100", PALETTE["green"]),
     ]
     means, ses, cols, lbls = [], [], [], []
     for lbl, stem, col in items:
@@ -443,19 +469,36 @@ def make_fig5():
             ses.append(pb["trained_minus_never_map_se"])
 
     yi = np.arange(len(items))
-    ax1.barh(yi, means, xerr=ses, color=cols, alpha=0.78, edgecolor="black", lw=0.5,
-             error_kw=dict(ecolor="black", lw=1.0, capsize=2.5))
+    hom_dir = KAGGLE / "rebuttal_homog_es100/results/era_diag"
+    hom_diffs = {}
+    for k in range(5):
+        hp = hom_dir / f"homog_3arm_ES100_s{k}.json"
+        if hp.exists():
+            hd = json.loads(hp.read_text())
+            hom_diffs[f"ES ($k={k}$)"] = hd["ratios"]["world_trained_minus_never"]
+
+    ax1.barh(yi, means, xerr=ses, height=0.66, color=cols, alpha=0.72, edgecolor="black", lw=0.5,
+             error_kw=dict(ecolor="black", lw=0.9, capsize=2.2))
+    hy, hv = [], []
+    for i, lbl in enumerate(lbls):
+        if lbl in hom_diffs:
+            hy.append(i)
+            hv.append(hom_diffs[lbl])
+    if hy:
+        ax1.scatter(hv, hy, color="#0b2545", marker="D", s=34, zorder=6, edgecolor="white", lw=0.55,
+                    label="Isolated homog.\n(400w/arm, mean 61%)")
+        ax1.legend(loc="upper right", fontsize=5.6, frameon=True, framealpha=0.93, borderpad=0.28, handletextpad=0.35)
     ax1.axvline(0, color="black", lw=0.8)
     ax1.set_yticks(yi)
     ax1.set_yticklabels(lbls, fontsize=6.8)
     ax1.invert_yaxis()
-    ax1.set_xlabel("20-Map Clustered $\\Delta$Reward (Trained − Never, ±SE)")
-    ax1.set_title("(a) Causal benefit", loc="left")
-    ax1.set_xlim(0, 2.8)
+    ax1.set_xlabel("$\\Delta$Reward (Trained − Never; bars ± map SE)")
+    ax1.set_title("(a) Shared vs. isolated gain", loc="left")
+    ax1.set_xlim(0, 2.85)
 
     # (b) Recipient age distribution stacked bars
     age_groups = [
-        ("PPO\n($s_1,s_4$)", ["t4_instinct_s1_ppo_two_g9999", "t4_instinct_s4_ppo_two_g9999"]),
+        ("PPO\n($k=1,4$)", ["t4_instinct_s1_ppo_two_g9999", "t4_instinct_s4_ppo_two_g9999"]),
         ("ES\n(5/5)", [f"t4_instinct_s{k}_two_y100" for k in range(5)]),
         ("Split\n(2/2)", ["t4_instinct_s1_split_y100", "t4_instinct_s2_split_y100"]),
         ("Distr.\n(2/2)", ["t4_instinct_s1_dist_y100", "t4_instinct_s2_dist_y100"]),
@@ -506,7 +549,7 @@ def make_fig5():
         ax3.plot(xl[2:], ppo_b[i, 2:], color=PALETTE["ppo"], alpha=0.28, lw=1.2)
         ax3.plot(xl[2:], rnd_b[i, 2:], color=PALETTE["null"], alpha=0.28, lw=1.2)
 
-    ax3.plot(xl, ppo_b.mean(axis=0), color=PALETTE["ppo"], lw=2.3, marker="o", ms=5.5, label="Trained PPO (5-chain mean)")
+    ax3.plot(xl, ppo_b.mean(axis=0), color=PALETTE["ppo"], lw=2.3, marker="o", ms=5.5, label="Trained PPO (5-lineage mean)")
     ax3.plot(xl, rnd_b.mean(axis=0), color="#444444", lw=2.1, ls="--", marker="s", ms=5.0, label="Untrained random (same batch)")
     ax3.axhline(50, color="gray", lw=0.8, ls=":")
     ax3.set_xticks(xl)

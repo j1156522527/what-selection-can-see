@@ -1,0 +1,430 @@
+{
+  "status": "running",
+  "pid": 5047,
+  "started_at": "2026-11-19T10:35:15Z",
+  "current_job": "17_g9999_popart_400m_s1_hungry",
+  "jobs": [
+    {
+      "id": "01_g9999_popart_mc_s1_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s1_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "40e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--lam",
+        "1.0",
+        "--copies",
+        "2",
+        "--minibatches",
+        "512",
+        "--rollout",
+        "1024",
+        "--start-from",
+        "t4_instinct_s1_direct_y100",
+        "--seed",
+        "1",
+        "--out",
+        "t4_instinct_s1_ppo_two_g9999_popart_mc"
+      ],
+      "status": "succeeded",
+      "pid": 5048,
+      "elapsed_sec": 1628.07,
+      "returncode": 0
+    },
+    {
+      "id": "02_g9999_popart_mc_s1_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s1_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s1_ppo_two_g9999_popart_mc"
+      ],
+      "status": "succeeded",
+      "pid": 11728,
+      "elapsed_sec": 249.26,
+      "returncode": 0
+    },
+    {
+      "id": "03_g9999_popart_mc_s1_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s1_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s1_ppo_two_g9999_popart_mc",
+        "--repeats",
+        "5"
+      ],
+      "status": "succeeded",
+      "pid": 12773,
+      "elapsed_sec": 1345.22,
+      "returncode": 0
+    },
+    {
+      "id": "04_g9999_popart_mc_s4_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s4_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "40e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--lam",
+        "1.0",
+        "--copies",
+        "2",
+        "--minibatches",
+        "512",
+        "--rollout",
+        "1024",
+        "--start-from",
+        "t4_instinct_s4_direct_y100",
+        "--seed",
+        "4",
+        "--out",
+        "t4_instinct_s4_ppo_two_g9999_popart_mc"
+      ],
+      "status": "succeeded",
+      "pid": 18262,
+      "elapsed_sec": 1428.66,
+      "returncode": 0
+    },
+    {
+      "id": "05_g9999_popart_mc_s4_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s4_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s4_ppo_two_g9999_popart_mc"
+      ],
+      "status": "succeeded",
+      "pid": 24112,
+      "elapsed_sec": 258.4,
+      "returncode": 0
+    },
+    {
+      "id": "06_g9999_popart_mc_s4_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_mc_s4_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s4_ppo_two_g9999_popart_mc",
+        "--repeats",
+        "5"
+      ],
+      "status": "succeeded",
+      "pid": 25190,
+      "elapsed_sec": 1306.01,
+      "returncode": 0
+    },
+    {
+      "id": "07_g9999_popart_lr3e3_s1_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s1_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "40e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--lr",
+        "3e-3",
+        "--start-from",
+        "t4_instinct_s1_direct_y100",
+        "--seed",
+        "1",
+        "--out",
+        "t4_instinct_s1_ppo_two_g9999_popart_lr3e3"
+      ],
+      "status": "succeeded",
+      "pid": 30548,
+      "elapsed_sec": 1002.03,
+      "returncode": 0
+    },
+    {
+      "id": "08_g9999_popart_lr3e3_s1_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s1_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s1_ppo_two_g9999_popart_lr3e3"
+      ],
+      "status": "succeeded",
+      "pid": 34661,
+      "elapsed_sec": 258.61,
+      "returncode": 0
+    },
+    {
+      "id": "09_g9999_popart_lr3e3_s1_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s1_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s1_ppo_two_g9999_popart_lr3e3",
+        "--repeats",
+        "5"
+      ],
+      "status": "succeeded",
+      "pid": 35739,
+      "elapsed_sec": 1328.58,
+      "returncode": 0
+    },
+    {
+      "id": "10_g9999_popart_lr3e3_s4_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s4_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "40e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--lr",
+        "3e-3",
+        "--start-from",
+        "t4_instinct_s4_direct_y100",
+        "--seed",
+        "4",
+        "--out",
+        "t4_instinct_s4_ppo_two_g9999_popart_lr3e3"
+      ],
+      "status": "succeeded",
+      "pid": 41180,
+      "elapsed_sec": 983.29,
+      "returncode": 0
+    },
+    {
+      "id": "11_g9999_popart_lr3e3_s4_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s4_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s4_ppo_two_g9999_popart_lr3e3"
+      ],
+      "status": "succeeded",
+      "pid": 45241,
+      "elapsed_sec": 266.88,
+      "returncode": 0
+    },
+    {
+      "id": "12_g9999_popart_lr3e3_s4_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_lr3e3_s4_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s4_ppo_two_g9999_popart_lr3e3",
+        "--repeats",
+        "5"
+      ],
+      "status": "succeeded",
+      "pid": 46354,
+      "elapsed_sec": 1302.83,
+      "returncode": 0
+    },
+    {
+      "id": "13_g9999_popart_ent05_s1_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_ent05_s1_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "40e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--entropy",
+        "0.05",
+        "--start-from",
+        "t4_instinct_s1_direct_y100",
+        "--seed",
+        "1",
+        "--out",
+        "t4_instinct_s1_ppo_two_g9999_popart_ent05"
+      ],
+      "status": "succeeded",
+      "pid": 51686,
+      "elapsed_sec": 1014.63,
+      "returncode": 0
+    },
+    {
+      "id": "14_g9999_popart_ent05_s1_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_ent05_s1_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s1_ppo_two_g9999_popart_ent05"
+      ],
+      "status": "succeeded",
+      "pid": 55860,
+      "elapsed_sec": 264.58,
+      "returncode": 0
+    },
+    {
+      "id": "15_g9999_popart_ent05_s1_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_ent05_s1_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s1_ppo_two_g9999_popart_ent05",
+        "--repeats",
+        "5"
+      ],
+      "status": "succeeded",
+      "pid": 57022,
+      "elapsed_sec": 1319.48,
+      "returncode": 0
+    },
+    {
+      "id": "16_g9999_popart_400m_s1_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s1_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "400e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--start-from",
+        "t4_instinct_s1_direct_y100",
+        "--seed",
+        "1",
+        "--out",
+        "t4_instinct_s1_ppo_two_g9999_popart_400m"
+      ],
+      "status": "succeeded",
+      "pid": 62437,
+      "elapsed_sec": 5188.82,
+      "returncode": 0
+    },
+    {
+      "id": "17_g9999_popart_400m_s1_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s1_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s1_ppo_two_g9999_popart_400m"
+      ],
+      "status": "running",
+      "pid": 83717
+    },
+    {
+      "id": "18_g9999_popart_400m_s1_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s1_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s1_ppo_two_g9999_popart_400m",
+        "--repeats",
+        "5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "19_g9999_popart_400m_s4_train",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s4_train.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/era_diagnose.py",
+        "400e6",
+        "--trained-only",
+        "--instinct",
+        "--direct",
+        "--cue",
+        "--two-weights",
+        "--gamma",
+        "0.9999",
+        "--popart",
+        "--start-from",
+        "t4_instinct_s4_direct_y100",
+        "--seed",
+        "4",
+        "--out",
+        "t4_instinct_s4_ppo_two_g9999_popart_400m"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "20_g9999_popart_400m_s4_hungry",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s4_hungry.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_hungry.py",
+        "--instinct",
+        "t4_instinct_s4_ppo_two_g9999_popart_400m"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "21_g9999_popart_400m_s4_nogive5",
+      "log": "/content/agi_v2_f3ext/results/era_diag/g9999_popart_400m_s4_nogive5.log",
+      "cmd": [
+        "/usr/bin/python3",
+        "-u",
+        "experiments/why_no_give.py",
+        "t4_instinct_s4_ppo_two_g9999_popart_400m",
+        "--repeats",
+        "5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "updated_at": "2026-11-19T15:54:20Z"
+}

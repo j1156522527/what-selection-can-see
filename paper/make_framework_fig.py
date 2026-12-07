@@ -99,7 +99,7 @@ def make_fig0(out_dir: Path | None = None) -> Path:
 
     box(0.30, 2.50, 3.29, 0.80,
         title="Unrestricted Local Food Transfer (give)",
-        body="Transfers to hungriest 3×3 group neighbor\nNo age rule or child bonus; no-op if none\nImmediate same-step gain (+1.10 to +2.15)",
+        body="Auto-targets hungriest 3×3 group neighbor\nNo age rule; lossless no-op if none\n$\\Delta r_{w,g,t} \\leq 0.125$ (copy sum $1.10$–$2.15$)",
         fc=C_BG_CORAL, ec=C_CORAL, lw=1.1, title_color="#991b1b", title_y_offset=0.10)
 
     box(0.30, 1.38, 3.29, 0.78,
@@ -109,7 +109,7 @@ def make_fig0(out_dir: Path | None = None) -> Path:
 
     box(0.30, 0.34, 3.29, 0.72,
         title="Multi-Generational Demographic Compounding",
-        body="1.95×–3.04× return in high-survival colonies\nCompounds monotonically over 3–6+ generations",
+        body="1.95×–3.04× within-world relative return\nCompounds monotonically over 3–6+ generations",
         fc=C_BG_TEAL, ec=C_TEAL, lw=1.2, title_color="#115e59", title_y_offset=0.10)
 
     arrow(1.95, 3.60, 1.95, 3.33, color=C_SLATE)
@@ -129,8 +129,8 @@ def make_fig0(out_dir: Path | None = None) -> Path:
 
     box(6.14, 2.34, 1.82, 1.12,
         title="Residual Channel",
-        body="Linear $W_d x_d + b_d$\nStrict zero init:\n$W_d^{(0)}=0,\\; b_d^{(0)}=0$\nBitwise-identical start\n(Eq. 1; Table 1)",
-        fc=C_BG_TEAL, ec=C_TEAL, lw=1.2, title_color="#115e59", title_size=7.9, body_size=6.85, title_y_offset=0.09)
+        body="Linear $W_d x_d + b_d$\nZero-init new cue weights\n(inherited $b_d^{(0)}$ on $A_k$)\nIdentical initial policy\n(Eq. 1; Table 1)",
+        fc=C_BG_TEAL, ec=C_TEAL, lw=1.2, title_color="#115e59", title_size=7.9, body_size=6.7, title_y_offset=0.09)
 
     circ = patches.Circle((6.07, 1.92), 0.16, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, zorder=3)
     ax.add_patch(circ)
@@ -160,21 +160,21 @@ def make_fig0(out_dir: Path | None = None) -> Path:
 
     # Panel (c)
     box(8.55, 3.30, 3.55, 1.18,
-        title="Boundary 1: Persistence & Horizon (C1–C2)",
-        body="• Training-free scan: 10 baselines × {25..200y}\n• Equal-budget 25y×12 & mature 100–200y bins\n• Cross-horizon 2D ES (25/50/100y; 80g ext.)\n→ Survival × horizon gates gradient ($R^2=0.83$)",
-        fc=C_BG_BLUE, ec=C_BLUE, lw=1.2, title_color=C_NAVY, title_size=8.0, body_size=7.0,
+        title="Boundary 1: Persistence & Horizon",
+        body="• Direct fitness scans: 10 baselines × 25–200y\n• Equal-budget 25y×12 & mature 100–200y bins\n• Cross-horizon 2D ES (25/50/100y; 40–80 gens)\n→ Paired $n=5$ slope $t_4=4.57$ (desc. $R^2=0.83$)",
+        fc=C_BG_BLUE, ec=C_BLUE, lw=1.2, title_color=C_NAVY, title_size=8.0, body_size=6.9,
         title_y_offset=0.10, align="left")
 
     box(8.55, 1.82, 3.55, 1.24,
-        title="Boundary 2: Credit Aggregation (C3)",
-        body="• Matched frozen $A_k$ + 2D cue + $\\gamma=0.9999$\n• 5-stage PPO: Default, PopArt, 64y MC ($\\lambda=1$),\n  HP sweep, 10× budget (400M) vs. 100y ES\n→ PPO chases same-step bias; ES integrates",
-        fc=C_BG_CORAL, ec=C_CORAL, lw=1.2, title_color="#991b1b", title_size=8.0, body_size=7.0,
+        title="Boundary 2: Credit Assignment",
+        body="• Frozen $A_k$ + 2D cue + $\\gamma=0.9999$ vs. 100y ES\n• Default, PopArt, civ. inheritance, ent=0, 64y MC,\n  tuning sweeps, 10× budget (400M)\n→ Civ. fails (0/3); ent=0 flips $\\Delta b<0$; ES learns",
+        fc=C_BG_CORAL, ec=C_CORAL, lw=1.2, title_color="#991b1b", title_size=8.0, body_size=6.8,
         title_y_offset=0.10, align="left")
 
     box(8.55, 0.34, 3.55, 1.24,
-        title="Boundary 3: Exploration Scale (C4)",
-        body="• Isotropic perturbation curve ($d=23{,}766$)\n• Stability cap $\\sigma\\sqrt{d}$ forces $\\sigma\\leq 0.02$ (low SNR)\n• Same-dim mixed-scale ES + split/distractors\n→ Local $\\sigma$, not AND-gates, unlocks learning",
-        fc=C_BG_TEAL, ec=C_TEAL, lw=1.2, title_color="#115e59", title_size=8.0, body_size=7.0,
+        title="Boundary 3: Exploration Scale",
+        body="• Direct perturbation curve ($d=23{,}766$)\n• Stability cap $\\sigma\\sqrt{d}$ forces $\\sigma\\leq 0.02$ (low SNR)\n• Oracle mixed-scale ES + split/distractor cues\n→ Local mutation scale, not fixed rules, unlocks care",
+        fc=C_BG_TEAL, ec=C_TEAL, lw=1.2, title_color="#115e59", title_size=8.0, body_size=6.9,
         title_y_offset=0.10, align="left")
 
     arrow(8.02, 2.55, 8.51, 3.85, color=C_MUTED, lw=1.0, ls="--")

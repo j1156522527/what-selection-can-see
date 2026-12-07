@@ -1,0 +1,32 @@
+[
+  [
+    ["results/era_diag/inputs_rebuttal_ppo_gpu0.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_civ_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--civilisation", "--start-from", "t4_instinct_s4_direct_y100", "--seed", "4", "--out", "t4_instinct_s4_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/age_t4_instinct_s4_ppo_two_g9999_popart_civ.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s4_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/why_no_give_t4_instinct_s4_ppo_two_g9999_popart_civ.log", "experiments/why_no_give.py", "t4_instinct_s4_ppo_two_g9999_popart_civ", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_civ_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_civ.pt"],
+    ["results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_civ_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--civilisation", "--start-from", "t4_instinct_s1_direct_y100", "--seed", "1", "--out", "t4_instinct_s1_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/age_t4_instinct_s1_ppo_two_g9999_popart_civ.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s1_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/why_no_give_t4_instinct_s1_ppo_two_g9999_popart_civ.log", "experiments/why_no_give.py", "t4_instinct_s1_ppo_two_g9999_popart_civ", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_civ_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_civ.pt"],
+    ["results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_civ_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--civilisation", "--start-from", "t4_instinct_s0_direct_y100", "--seed", "0", "--out", "t4_instinct_s0_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/age_t4_instinct_s0_ppo_two_g9999_popart_civ.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s0_ppo_two_g9999_popart_civ"],
+    ["results/era_diag/why_no_give_t4_instinct_s0_ppo_two_g9999_popart_civ.log", "experiments/why_no_give.py", "t4_instinct_s0_ppo_two_g9999_popart_civ", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_civ_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_civ.pt"]
+  ],
+  [
+    ["results/era_diag/inputs_rebuttal_ppo_gpu1.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_ent0_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--entropy", "0", "--start-from", "t4_instinct_s0_direct_y100", "--seed", "0", "--out", "t4_instinct_s0_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/age_t4_instinct_s0_ppo_two_g9999_popart_ent0.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s0_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/why_no_give_t4_instinct_s0_ppo_two_g9999_popart_ent0.log", "experiments/why_no_give.py", "t4_instinct_s0_ppo_two_g9999_popart_ent0", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_ent0_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_ent0.pt"],
+    ["results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent0_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--entropy", "0", "--start-from", "t4_instinct_s1_direct_y100", "--seed", "1", "--out", "t4_instinct_s1_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/age_t4_instinct_s1_ppo_two_g9999_popart_ent0.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s1_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/why_no_give_t4_instinct_s1_ppo_two_g9999_popart_ent0.log", "experiments/why_no_give.py", "t4_instinct_s1_ppo_two_g9999_popart_ent0", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent0_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent0.pt"],
+    ["results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_ent0_train.log", "experiments/era_diagnose.py", "40e6", "--trained-only", "--instinct", "--direct", "--cue", "--two-weights", "--gamma", "0.9999", "--popart", "--entropy", "0", "--start-from", "t4_instinct_s4_direct_y100", "--seed", "4", "--out", "t4_instinct_s4_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/age_t4_instinct_s4_ppo_two_g9999_popart_ent0.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s4_ppo_two_g9999_popart_ent0"],
+    ["results/era_diag/why_no_give_t4_instinct_s4_ppo_two_g9999_popart_ent0.log", "experiments/why_no_give.py", "t4_instinct_s4_ppo_two_g9999_popart_ent0", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_ent0_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_ent0.pt"]
+  ]
+]

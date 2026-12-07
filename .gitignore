@@ -8,12 +8,16 @@ venv/
 dist/
 build/
 
-# Large model checkpoints & step-level replay chronicles (not tracked in git)
+# Large model checkpoints, release archives & step-level replay chronicles (not tracked in git)
 *.pt
 *.pth
 *_chronicle.jsonl
+*.tar
 *.tar.gz
+*.tar.gz.sha256
 *.zip
+*.tmp
+*.log.tmp
 
 # LaTeX build intermediates
 paper/latex/*.aux

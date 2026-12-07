@@ -1,0 +1,13 @@
+[
+  [
+    ["results/era_diag/inputs_homog_baselines_gpu0.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/homog_3arm_A0.log", "experiments/eval_homogeneous_3arm.py", "results/era_diag/t4_instinct_s0_direct_y100.pt", "--steps", "4000", "--repeats", "5", "--copies", "4", "--lifespan", "30", "--out", "results/era_diag/homog_3arm_A0.json"],
+    ["results/era_diag/homog_3arm_A3.log", "experiments/eval_homogeneous_3arm.py", "results/era_diag/t4_instinct_s3_direct_y100.pt", "--steps", "4000", "--repeats", "5", "--copies", "4", "--lifespan", "30", "--out", "results/era_diag/homog_3arm_A3.json"],
+    ["results/era_diag/homog_3arm_A4.log", "experiments/eval_homogeneous_3arm.py", "results/era_diag/t4_instinct_s4_direct_y100.pt", "--steps", "4000", "--repeats", "5", "--copies", "4", "--lifespan", "30", "--out", "results/era_diag/homog_3arm_A4.json"]
+  ],
+  [
+    ["results/era_diag/inputs_homog_baselines_gpu1.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/homog_3arm_A1.log", "experiments/eval_homogeneous_3arm.py", "results/era_diag/t4_instinct_s1_direct_y100.pt", "--steps", "4000", "--repeats", "5", "--copies", "4", "--lifespan", "30", "--out", "results/era_diag/homog_3arm_A1.json"],
+    ["results/era_diag/homog_3arm_A2.log", "experiments/eval_homogeneous_3arm.py", "results/era_diag/t4_instinct_s2_direct_y100.pt", "--steps", "4000", "--repeats", "5", "--copies", "4", "--lifespan", "30", "--out", "results/era_diag/homog_3arm_A2.json"]
+  ]
+]

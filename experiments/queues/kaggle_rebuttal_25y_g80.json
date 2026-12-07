@@ -1,0 +1,16 @@
+[
+  [
+    ["results/era_diag/inputs_rebuttal_y25_s1.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/t4_instinct_s1_two_y25_g80.log", "experiments/era_evolve.py", "--generations", "40", "--years", "25", "--sigma", "0.5", "--lr", "0.1", "--seed", "101", "--start-from", "results/era_diag/t4_instinct_s1_two_y25.pt", "--direct", "--cue", "--evolve", "direct_head.weight[16][-1],direct_head.bias[16]", "--weight-decay", "0", "--chunk", "16", "--out", "t4_instinct_s1_two_y25_g80"],
+    ["results/era_diag/age_t4_instinct_s1_two_y25_g80.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s1_two_y25_g80"],
+    ["results/era_diag/why_no_give_t4_instinct_s1_two_y25_g80.log", "experiments/why_no_give.py", "t4_instinct_s1_two_y25_g80", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s1_two_y25_g80_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s1_two_y25_g80.pt"]
+  ],
+  [
+    ["results/era_diag/inputs_rebuttal_y25_s3.log", "experiments/kaggle_inputs.py"],
+    ["results/era_diag/t4_instinct_s3_two_y25_g80.log", "experiments/era_evolve.py", "--generations", "80", "--years", "25", "--sigma", "0.5", "--lr", "0.1", "--seed", "3", "--resume", "results/era_diag/t4_instinct_s3_two_y25_state.pt", "--direct", "--cue", "--evolve", "direct_head.weight[16][-1],direct_head.bias[16]", "--weight-decay", "0", "--chunk", "16", "--out", "t4_instinct_s3_two_y25_g80"],
+    ["results/era_diag/age_t4_instinct_s3_two_y25_g80.log", "experiments/why_hungry.py", "--instinct", "t4_instinct_s3_two_y25_g80"],
+    ["results/era_diag/why_no_give_t4_instinct_s3_two_y25_g80.log", "experiments/why_no_give.py", "t4_instinct_s3_two_y25_g80", "--steps", "4000", "--repeats", "5", "--lifespan", "30"],
+    ["results/era_diag/t4_instinct_s3_two_y25_g80_eval.log", "experiments/era_diagnose.py", "0", "--instinct", "--evaluate", "results/era_diag/t4_instinct_s3_two_y25_g80.pt"]
+  ]
+]

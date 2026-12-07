@@ -1,0 +1,12 @@
+
+========== t4_instinct_s0_ppo_two_g9999_popart_civ: 4000 steps x 5 repeats (400 worlds, lifespan 30y), groups per arm [914, 927, 959]
+  as trained   reward per person-step 3.1802 (world 1.2361±0.0757 (372w))  person-steps 11920219  births 67229  deaths under 5 per birth 0.60 (world 0.7248±0.0080 (369w))  grown hunger deaths per 1000 grown steps 0.28  children's mean least food 0.228  groups still there 28%  people per group 4.9
+  always give  reward per person-step 4.2746 (world 1.9915±0.1069 (372w))  person-steps 22758352  births 126647  deaths under 5 per birth 0.57 (world 0.6688±0.0082 (371w))  grown hunger deaths per 1000 grown steps 0.18  children's mean least food 0.244  groups still there 41%  people per group 9.7
+  never give   reward per person-step 1.7062 (world 0.8110±0.0376 (369w))  person-steps 7179037  births 41507  deaths under 5 per birth 0.65 (world 0.7588±0.0070 (365w))  grown hunger deaths per 1000 grown steps 0.44  children's mean least food 0.200  groups still there 20%  people per group 2.0
+  as trained   chances to give (food, hungry child near) 388649, given 11.9% (world 7.9%±0.3% (365w));  carrying food, no hungry child near 3338913, given 9.4% (world 6.1%±0.2% (371w))
+  always give  chances to give (food, hungry child near) 314789, given 100.0% (world 100.0%±0.0% (370w));  carrying food, no hungry child near 5356486, given 9.0% (world 6.3%±0.2% (372w))
+  never give   chances to give (food, hungry child near) 315606, given 0.0% (world 0.0%±0.0% (358w));  carrying food, no hungry child near 2236003, given 0.0% (world 0.0%±0.0% (368w))
+  split by hungry child (grown with food, as trained):
+    own hungry child  all 11.9% (338063, world 8.0%±0.3% (364w)) | not starving 11.9% (337935, world 8.0%±0.3% (364w)) | starving 0.0% (128, world 0.0%±0.0% (43w))
+    only other child  all 12.3% (62856, world 7.9%±0.5% (310w)) | not starving 12.3% (62750, world 8.0%±0.5% (309w)) | starving 0.0% (106, world 0.0%±0.0% (27w))
+    no hungry child   all 9.3% (3326643, world 6.0%±0.2% (371w)) | not starving 9.4% (3309126, world 6.1%±0.2% (371w)) | starving 1.4% (17517, world 0.5%±0.1% (210w))

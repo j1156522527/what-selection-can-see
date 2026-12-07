@@ -44,6 +44,7 @@ class EraConfig:
     conv: bool = True  # read the cells around a person with convolutions
     team_norm: bool = True  # scale advantages among people of teams of like size, so large teams do not drown out small ones
     popart: bool = False  # when the return scale changes, change the critic's output with it so that its values keep their meaning
+    offload_obs: bool = True  # store rollout uint8 observations in CPU RAM on CUDA and pack in-place without torch.cat doubling
     fused: bool = True  # the optimiser's work in one call on the GPU
     save_every: int = 0  # keep a checkpoint each time this many more steps have been lived
     save_to: str = ""  # path prefix of the checkpoints
@@ -82,6 +83,29 @@ def highest_era(env: EraWorld) -> torch.Tensor:
 
 def to_bytes(obs: torch.Tensor) -> torch.Tensor:
     return (obs * 255).round().clamp(0, 255).to(torch.uint8)
+
+
+def _pack_obs(kept: List[torch.Tensor], total_n: int, obs_dim: int, target_device: torch.device) -> torch.Tensor:
+    """Assemble rollout uint8 observations in-place while popping chunks to avoid 2x peak RAM."""
+    flat = torch.empty((total_n, obs_dim), dtype=torch.uint8, device=target_device)
+    pos = total_n
+    while kept:
+        chunk = kept.pop()
+        n_rows = chunk.shape[0]
+        pos -= n_rows
+        if n_rows:
+            flat[pos:pos + n_rows].copy_(chunk)
+        del chunk
+    if pos != 0:
+        raise RuntimeError(f"Observation row mismatch in _pack_obs: expected {total_n}, leftover {pos}")
+    return flat
+
+
+def _gather_obs(flat_obs: torch.Tensor, rows: torch.Tensor, device: torch.device, cols: Optional[int] = None) -> torch.Tensor:
+    """Fetch minibatch uint8 observations onto `device` without altering device RNG state."""
+    idx = rows.cpu() if flat_obs.device != rows.device else rows
+    sel = flat_obs[idx] if cols is None else flat_obs[idx, :cols]
+    return sel.to(device, non_blocking=True) if sel.device != device else sel
 
 
 def clip_gradients(policy: Policy, max_norm: float) -> None:
@@ -189,6 +213,9 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
     lived_before = lived
     next_save = (lived // cfg.save_every + 1) * cfg.save_every if cfg.save_every else 0
 
+    offload_obs = cfg.offload_obs and device.type == "cuda"
+    obs_dev = torch.device("cpu") if offload_obs else device
+
     while lived < cfg.total_steps:
         update += 1
         for g in opt.param_groups:
@@ -198,11 +225,13 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
         for t in range(S):
             idx = alive.nonzero().squeeze(1)
             act = torch.zeros(N, dtype=torch.long, device=device)
-            kept.append(to_bytes(obs))  # the policy acts on exactly what it is later trained on
+            obs_b = to_bytes(obs)  # the policy acts on exactly what it is later trained on
+            kept.append(obs_b.cpu() if offload_obs else obs_b)
             if cfg.memory and t % L == 0:
                 buf_h[t // L] = h[0]
             state = h[:, idx] if cfg.memory else None
-            move, topic, item, logp, value, state, can_topics, can_items = decide(policy, env, kept[t].float() / 255, state)
+            move, topic, item, logp, value, state, can_topics, can_items = decide(policy, env, obs_b.float() / 255, state)
+            del obs_b
             kept_topic.append(topic)
             kept_item.append(item)
             kept_topics.append(can_topics)
@@ -266,7 +295,7 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
                 best_groups = lived_in & (per_group >= bar)
                 n = index % N
                 copy = best_groups.view(-1)[(n // env.A) * NUM_GROUPS + (n % env.A) // GROUP_SIZE]  # a group is a block of slots
-        flat_obs = torch.cat(kept)  # in the same order as `index`
+        flat_obs = _pack_obs(kept, len(index), D, obs_dev) if cfg.offload_obs else torch.cat(kept)  # in the same order as `index`
         flat_topic, flat_item, flat_topics, flat_items = torch.cat(kept_topic), torch.cat(kept_item), torch.cat(kept_topics), torch.cat(kept_items)
         kept, kept_topic, kept_item, kept_topics, kept_items = [], [], [], [], []
         batch = [x.reshape(-1)[index] for x in (buf_act, buf_logp, adv, ret)]
@@ -282,7 +311,8 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
             """Yields logits, features, value, action, old log-probability, advantage, return and row of living people."""
             if not cfg.memory:
                 for chunk in torch.randperm(count, device=device).chunk(cfg.minibatches):
-                    logits, _, value, _ = policy(flat_obs[chunk].float().unsqueeze(0) / 255, None)
+                    mb_obs = _gather_obs(flat_obs, chunk, device)
+                    logits, _, value, _ = policy(mb_obs.float().unsqueeze(0) / 255, None)
                     yield (logits[0], policy.features[0], value[0], *(b[chunk] for b in batch), chunk)
                 return
             runs = buf_alive.view(S // L, L, N).any(1).nonzero()
@@ -292,9 +322,10 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
                 times = run * L + torch.arange(L, device=device).unsqueeze(1)  # (L, B)
                 living = buf_alive[times, slot]
                 inputs = torch.zeros(L, len(slot), D, device=device)
-                inputs[living] = flat_obs[position[times, slot][living]].float() / 255
+                pos_rows = position[times, slot][living]
+                inputs[living] = _gather_obs(flat_obs, pos_rows, device).float() / 255
                 logits, value = policy.unroll(inputs, buf_h[run, slot].unsqueeze(0), buf_reset[times, slot])
-                yield (logits[living], policy.features[living], value[living], *(b[times, slot][living] for b in (buf_act, buf_logp, adv, ret)), position[times, slot][living])
+                yield (logits[living], policy.features[living], value[living], *(b[times, slot][living] for b in (buf_act, buf_logp, adv, ret)), pos_rows)
 
         if cfg.memory:  # a new person in a slot starts with an empty state
             position = torch.zeros(S * N, dtype=torch.long, device=device)
@@ -316,12 +347,14 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
                 if cfg.imitate_share > 0:
                     loss = loss - cfg.imitate_coef * ((dist.log_prob(act) + extra_logp) * copy[rows]).mean()
                 if cfg.aux_coef > 0:
-                    aux_error = (policy.aux_head(features) - flat_obs[rows, :D - env.critic_columns].float() / 255).pow(2).sum(-1).mean()
+                    aux_obs = _gather_obs(flat_obs, rows, device, cols=D - env.critic_columns)
+                    aux_error = (policy.aux_head(features) - aux_obs.float() / 255).pow(2).sum(-1).mean()
                     loss = loss + cfg.aux_coef * aux_error
                 opt.zero_grad()
                 loss.backward()
                 clip_gradients(policy, cfg.max_grad_norm)
                 opt.step()
+        del flat_obs, flat_topic, flat_item, flat_topics, flat_items, adv, ret, index
         torch.cuda.empty_cache()  # batches grow with the population, and on Windows a full card pages to RAM instead of failing
 
         era = highest_era(env).float()
@@ -334,6 +367,7 @@ def train_era(cfg: EraConfig, device: torch.device, log: Optional[Callable[[Dict
                "actions": (torch.bincount(batch[0], minlength=env.ACTIONS).float() / count).tolist(),
                "copied": copy.float().mean().item(), "aux_error": aux_error.item() if cfg.aux_coef > 0 else 0.0,
                **env.labour_stats()}
+        del batch, copy
         if cue_col is not None and policy.direct_head is not None:
             row["weights"] = {
                 "direct_head.weight[16][-1]": float(policy.direct_head.weight[16, cue_col].item()),

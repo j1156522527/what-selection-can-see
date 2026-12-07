@@ -1,555 +1,611 @@
 [
- {
-  "name": "t4_instinct_s1_m4a_lr01_y100.pt (L4 rerun)",
-  "path": "results/colab/v2_m4alr01_s1_l4/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
-  "copied_from": "results/colab/v2_m4alr01_s1_l4/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
-  "sha256": "56613fe7683dab138be1b89121a1b6a57fcc8e109bc9be77656eac7a6cf60efc",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct.pt",
-  "path": "results/era_diag/t4_instinct.pt",
-  "copied_from": "results/era_diag/t4_instinct.pt",
-  "sha256": "6e9e97d54cfb278def97253f0aac0585505986f6357011fb2028c16ba4dccebe",
-  "bytes": 6038813
- },
- {
-  "name": "t4_instinct_400m.pt",
-  "path": "results/era_diag/t4_instinct_400m.pt",
-  "copied_from": "results/era_diag/t4_instinct_400m.pt",
-  "sha256": "9c286108ac5a7628a2428f2736228b5001eddc1e9108f09988ec3b2ec88f0409",
-  "bytes": 6039013
- },
- {
-  "name": "t4_instinct_cue_ppo_s0.pt",
-  "path": "results/era_diag/t4_instinct_cue_ppo_s0.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_ppo_s0.pt",
-  "sha256": "f013e04f07c7852839e9408dd5586a37443a7b4c5cc3eae4e861f9fc2f063657",
-  "bytes": 6117250
- },
- {
-  "name": "t4_instinct_cue_ppo_s1.pt",
-  "path": "results/era_diag/t4_instinct_cue_ppo_s1.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_ppo_s1.pt",
-  "sha256": "918f070a56796d824430f2d68454cfb3d0a6300675c702020f3e82caacec4e53",
-  "bytes": 6117250
- },
- {
-  "name": "t4_instinct_cue_ppo_s2.pt",
-  "path": "results/era_diag/t4_instinct_cue_ppo_s2.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_ppo_s2.pt",
-  "sha256": "a46e023298ef36595606ffb50547a3944cc10fa8de2de5950ced7bba4de90027",
-  "bytes": 6117250
- },
- {
-  "name": "t4_instinct_cue_ppo_s3.pt",
-  "path": "results/era_diag/t4_instinct_cue_ppo_s3.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_ppo_s3.pt",
-  "sha256": "25ac66c71ba16072dc79cdd97aa7a92bdbfdeada91b27a3642841e49c999b2da",
-  "bytes": 6117250
- },
- {
-  "name": "t4_instinct_cue_ppo_s4.pt",
-  "path": "results/era_diag/t4_instinct_cue_ppo_s4.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_ppo_s4.pt",
-  "sha256": "58e1e33e1d0f95f3101d3e1295b0cd7eb92ccf308a0e258814531f5aa5f13649",
-  "bytes": 6117250
- },
- {
-  "name": "t4_instinct_cue_y100.pt",
-  "path": "results/era_diag/t4_instinct_cue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_cue_y100.pt",
-  "sha256": "67113a7b6e835ced2c6d53aca6aef575a68e424aa899cbf84e922359149f6a84",
-  "bytes": 6117106
- },
- {
-  "name": "t4_instinct_s0_bias_y100.pt",
-  "path": "results/era_diag/t4_instinct_s0_bias_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_bias_y100.pt",
-  "sha256": "6b151524cdb6ee70bd1e5470a5d82283f0c13380347588c75dd2c595dd299366",
-  "bytes": 6117825
- },
- {
-  "name": "t4_instinct_s0_direct_y100.pt",
-  "path": "results/era_diag/t4_instinct_s0_direct_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_direct_y100.pt",
-  "sha256": "0bc8f03a302a52ef7f629cb30b6e45463054ee73c9ea4ae5c4756536b2dec336",
-  "bytes": 6117226
- },
- {
-  "name": "t4_instinct_s0_fakecue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s0_fakecue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_fakecue_y100.pt",
-  "sha256": "330c88f81428b05e3d3df5d0b12dc44488a7809c07f26f8f5454258d47a74a32",
-  "bytes": 6118288
- },
- {
-  "name": "t4_instinct_s0_ppo_two_g9999.pt",
-  "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999.pt",
-  "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s0_ppo_two_g9999.pt",
-  "sha256": "b5c233df508f270a5cba6c32bffc39f7e1b445f0534fe50fbbadc99616c41503",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s0_ppo_two_g9999_popart.pt",
-  "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart.pt",
-  "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s0_ppo_two_g9999_popart.pt",
-  "sha256": "ede8b0b3e19f68ebcee3df46f2f17a4862570caf1ee961550ca41681c940ac59",
-  "bytes": 6118287
- },
- {
-  "name": "t4_instinct_s0_two_y100.pt",
-  "path": "results/era_diag/t4_instinct_s0_two_y100.pt",
-  "copied_from": "results/kaggle/starving/results/era_diag/t4_instinct_s0_two_y100.pt",
-  "sha256": "49fffb4bd4f79d558c5f05ad75920e794ababf67f86479d3bccfaebb29e23f73",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s0_two_y25.pt",
-  "path": "results/era_diag/t4_instinct_s0_two_y25.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_two_y25.pt",
-  "sha256": "d5c1ab3573aa2feedb5320e677572a64032dd43be0792777324380872056feb9",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s0_two_y25_g80.pt",
-  "path": "results/era_diag/t4_instinct_s0_two_y25_g80.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_two_y25_g80.pt",
-  "sha256": "11abbb0ddf20705bf044313400ec5250c7267c63f92799e6b767fa2c763825d4",
-  "bytes": 6117909
- },
- {
-  "name": "t4_instinct_s0_two_y50.pt",
-  "path": "results/era_diag/t4_instinct_s0_two_y50.pt",
-  "copied_from": "results/era_diag/t4_instinct_s0_two_y50.pt",
-  "sha256": "70d8bc05b00e03739fb79da03566a71d11f250cbbd541c1dfcd66e366930e803",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s1.pt",
-  "path": "results/era_diag/t4_instinct_s1.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1.pt",
-  "sha256": "e2c644a93b8fcd214b2864f284c91a326757d9092ddc319e9852ca1cb227cb4c",
-  "bytes": 6038933
- },
- {
-  "name": "t4_instinct_s1_400m.pt",
-  "path": "results/era_diag/t4_instinct_s1_400m.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_400m.pt",
-  "sha256": "f69833daa27046873b355cf56868710c8b87b1953a447cc74ddf350f1d1b81c0",
-  "bytes": 6039197
- },
- {
-  "name": "t4_instinct_s1_bias_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_bias_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_bias_y100.pt",
-  "sha256": "69b16c47e03e14a66626fbec8ae63c5be232aa3643d8ac22793620940d6a7b46",
-  "bytes": 6117825
- },
- {
-  "name": "t4_instinct_s1_cue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_cue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_cue_y100.pt",
-  "sha256": "bcb229ec6fdd69866005e4c4e22c95522adf5adf2e39ce1a970c88c5f745d244",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s1_direct_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_direct_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_direct_y100.pt",
-  "sha256": "c6f9a3b2d916e85e3d02163c55850c8d48d865b4411dddbdae302cbd09608981",
-  "bytes": 6117845
- },
- {
-  "name": "t4_instinct_s1_dist_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_dist_y100.pt",
-  "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s1_dist_y100.pt",
-  "sha256": "9f0fbc34bb297c6f9a18d4bcc4cf8c323a535197b450bdced042e913eabcbf65",
-  "bytes": 6118543
- },
- {
-  "name": "t4_instinct_s1_fakecue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_fakecue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_fakecue_y100.pt",
-  "sha256": "177893a917e2d29f6ec004767ee04ab343bd44bdc0881426e0a38f20b4337f2c",
-  "bytes": 6118288
- },
- {
-  "name": "t4_instinct_s1_m4a_lr01_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
-  "sha256": "d36fdb06d847de7a3fad00636fa5922a749df25b06ad5be2e9e9b0b33c2fdcc7",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s1_m4b_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_m4b_y100.pt",
-  "copied_from": "results/colab/m4b_l4/era_diag/t4_instinct_s1_m4b_y100.pt",
-  "sha256": "2d8a3ba9d106e503a736929792e650bcd7ecf0c58bffaa21211e573352e030e3",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999.pt",
-  "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s1_ppo_two_g9999.pt",
-  "sha256": "6aab00c8a51c44b13cd180d32a6630b44a05a1cd5fd77ef2bd73b35d3e300207",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999_popart.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart.pt",
-  "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart.pt",
-  "sha256": "dedb8c9006139365eb461b26af2730cb931c7114260c6d32463a2180aad7a158",
-  "bytes": 6118287
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
-  "sha256": "fba3b24c5bd3994dd58a939b610dfab09c917b6fc96376d85457016df631121a",
-  "bytes": 6118497
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
-  "sha256": "f24496b5cae83c38dcbc15bae70a70cb9ebc7c730080c86bedc59b1656175c56",
-  "bytes": 6118539
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
-  "sha256": "cb357da30f564c2ed08dcf67afe79c37d427b40863bf80cba046f6c6656e1641",
-  "bytes": 6118539
- },
- {
-  "name": "t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
-  "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
-  "sha256": "5621e4d7b960b9d708e4260a3abca8742e67b11f3e32655304f468bd01746812",
-  "bytes": 6118413
- },
- {
-  "name": "t4_instinct_s1_split_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_split_y100.pt",
-  "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s1_split_y100.pt",
-  "sha256": "39f8d7ab4e92f91b3ee674d7b26ff52959f0afd0c70434b0bb28bba69811dbf1",
-  "bytes": 6118266
- },
- {
-  "name": "t4_instinct_s1_two_s02_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_two_s02_y100.pt",
-  "copied_from": "results/kaggle/m4_sigma02_12/results/era_diag/t4_instinct_s1_two_s02_y100.pt",
-  "sha256": "05e59228190c45091ad3c2542f61f7c6a816d9dfaa06a1de5636128bbedf593d",
-  "bytes": 6117951
- },
- {
-  "name": "t4_instinct_s1_two_y100.pt",
-  "path": "results/era_diag/t4_instinct_s1_two_y100.pt",
-  "copied_from": "results/kaggle/two_weights/results/era_diag/t4_instinct_s1_two_y100.pt",
-  "sha256": "74c0895995efb05beb00d02f7265d53ff6b8c02f99660f21ce3dc3a40ff432c2",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s1_two_y100_l4.pt",
-  "path": "results/era_diag/t4_instinct_s1_two_y100_l4.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_two_y100_l4.pt",
-  "sha256": "c24aaa3b664ab1b7d5111b7ec6857ac03e66676190cdfa51bf7ed44803134854",
-  "bytes": 6117909
- },
- {
-  "name": "t4_instinct_s1_two_y25.pt",
-  "path": "results/era_diag/t4_instinct_s1_two_y25.pt",
-  "copied_from": "results/kaggle/two_weights/results/era_diag/t4_instinct_s1_two_y25.pt",
-  "sha256": "145733e2686a5ab5d5c71dbbeea993a09475d523b93df21926f5b8792821798f",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s1_two_y50.pt",
-  "path": "results/era_diag/t4_instinct_s1_two_y50.pt",
-  "copied_from": "results/era_diag/t4_instinct_s1_two_y50.pt",
-  "sha256": "c6f5a2fa861633579bc588a20b2b196f783d778e9078215647883e3049a88b16",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s2.pt",
-  "path": "results/era_diag/t4_instinct_s2.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2.pt",
-  "sha256": "4567c868b9bbf5a66b929221805a5aa9ec89b8cd0ca71a6f9df5571a0574482e",
-  "bytes": 6038933
- },
- {
-  "name": "t4_instinct_s2_bias_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_bias_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_bias_y100.pt",
-  "sha256": "f2bdd1b3603d16ae25f19491838f26062a317271a71d67f4a1c0db3115344ade",
-  "bytes": 6117825
- },
- {
-  "name": "t4_instinct_s2_cue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_cue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_cue_y100.pt",
-  "sha256": "2024ea973a25d16a93208f5a251dedd8d8ed522ac31db6837c2e91ade2ba813b",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s2_direct_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_direct_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_direct_y100.pt",
-  "sha256": "2920395202debbf31dd35ef7c34679037287558a079a2a61e100b8dd5fbfee49",
-  "bytes": 6117845
- },
- {
-  "name": "t4_instinct_s2_dist_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_dist_y100.pt",
-  "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s2_dist_y100.pt",
-  "sha256": "a3e0ab79794ea3bc7f452a5f2214a10aa73ec131a09d185be0e4402f5894955b",
-  "bytes": 6118543
- },
- {
-  "name": "t4_instinct_s2_fakecue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_fakecue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_fakecue_y100.pt",
-  "sha256": "51ebc2cf2c180760a2238bbc9e1ec537400d8a9deef828df8283f03a5c1b7cdb",
-  "bytes": 6118288
- },
- {
-  "name": "t4_instinct_s2_m4a_lr01_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_m4a_lr01_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_m4a_lr01_y100.pt",
-  "sha256": "298a5aa14a0d7b2fbbfaa11821b6fed4ddbd8360c239d5aa21142e2264f549ac",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s2_m4b_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_m4b_y100.pt",
-  "copied_from": "results/colab/m4b_l4/era_diag/t4_instinct_s2_m4b_y100.pt",
-  "sha256": "c251f3712a3b5ea300fa6008aa546aa99ed4b47f7052858989b520e0072740b9",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s2_ppo_two_g9999.pt",
-  "path": "results/era_diag/t4_instinct_s2_ppo_two_g9999.pt",
-  "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s2_ppo_two_g9999.pt",
-  "sha256": "1186924d2eeafa1de027af4ec4f34573fa16fc6bf1578b13d4b5146cc59f06fc",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s2_ppo_two_g9999_popart.pt",
-  "path": "results/era_diag/t4_instinct_s2_ppo_two_g9999_popart.pt",
-  "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s2_ppo_two_g9999_popart.pt",
-  "sha256": "bcc65cc87850d4d3c9d02bdf3dbc969e45b9e47bf97508e37db92e49f39f98d7",
-  "bytes": 6118287
- },
- {
-  "name": "t4_instinct_s2_split_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_split_y100.pt",
-  "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s2_split_y100.pt",
-  "sha256": "2e40955276bd49dd72b150fcb6e9013083fc435d5e6f89b6549bca6dece00e63",
-  "bytes": 6118266
- },
- {
-  "name": "t4_instinct_s2_two_s02_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_two_s02_y100.pt",
-  "copied_from": "results/kaggle/m4_sigma02_12/results/era_diag/t4_instinct_s2_two_s02_y100.pt",
-  "sha256": "0917f9f2dd616835e12c4a446de83518b65f1f67b3a182db5e40c2f5458ecf52",
-  "bytes": 6117951
- },
- {
-  "name": "t4_instinct_s2_two_y100.pt",
-  "path": "results/era_diag/t4_instinct_s2_two_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_two_y100.pt",
-  "sha256": "7ccc0ac3a14ca7ca026648e35ee559a402dd335a2d7499d131c25c28c871bb2b",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s2_two_y100_g80.pt",
-  "path": "results/era_diag/t4_instinct_s2_two_y100_g80.pt",
-  "copied_from": "results/kaggle/m4_d80_23/results/era_diag/t4_instinct_s2_two_y100_g80.pt",
-  "sha256": "f4b5786bf84a9c18a1eb8c4ad8f0d1228dcf3ec638ff763f02be309ad0d892bc",
-  "bytes": 6117951
- },
- {
-  "name": "t4_instinct_s2_two_y25.pt",
-  "path": "results/era_diag/t4_instinct_s2_two_y25.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_two_y25.pt",
-  "sha256": "e6ce91a7421544630050d017c5e430ed573d4b0e977b1adb30887566001fc29e",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s2_two_y50.pt",
-  "path": "results/era_diag/t4_instinct_s2_two_y50.pt",
-  "copied_from": "results/era_diag/t4_instinct_s2_two_y50.pt",
-  "sha256": "4484bc2f647dc702583382018d13419a4c05c0d3fab29ea7bf42d07e6561c8e1",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s3.pt",
-  "path": "results/era_diag/t4_instinct_s3.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3.pt",
-  "sha256": "4e96776a5ea524b37dbedb9253d9f944aa94d1c66ffd8aa64f622747e947353b",
-  "bytes": 6038933
- },
- {
-  "name": "t4_instinct_s3_bias_y100.pt",
-  "path": "results/era_diag/t4_instinct_s3_bias_y100.pt",
-  "copied_from": "results/kaggle/ed_34_colab/era_diag/t4_instinct_s3_bias_y100.pt",
-  "sha256": "ffd4ba51fccee395eec9006edff9e232370bf3bd57863fb52832c924be219a04",
-  "bytes": 6117825
- },
- {
-  "name": "t4_instinct_s3_cue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s3_cue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3_cue_y100.pt",
-  "sha256": "9d45c304009634c23b3e7029774cee94a6f295a46919fd8ed107fae5fe88fa57",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s3_direct_y100.pt",
-  "path": "results/era_diag/t4_instinct_s3_direct_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3_direct_y100.pt",
-  "sha256": "20eec182ef2254d5eec198933d6bd785f1f463f8d70e091304fa93857589c179",
-  "bytes": 6117845
- },
- {
-  "name": "t4_instinct_s3_fakecue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s3_fakecue_y100.pt",
-  "copied_from": "results/kaggle/ee_34/results/era_diag/t4_instinct_s3_fakecue_y100.pt",
-  "sha256": "babdb66edffb7ac314c4ed55e7c61dc4a3b9e8bce4875e9a9a82557164cc4863",
-  "bytes": 6118288
- },
- {
-  "name": "t4_instinct_s3_ppo_two_g9999.pt",
-  "path": "results/era_diag/t4_instinct_s3_ppo_two_g9999.pt",
-  "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s3_ppo_two_g9999.pt",
-  "sha256": "67d2ffd73277f29ab7c83d349dce0617be3a378d4ef2782e2e3a1355a69e7532",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s3_ppo_two_g9999_popart.pt",
-  "path": "results/era_diag/t4_instinct_s3_ppo_two_g9999_popart.pt",
-  "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s3_ppo_two_g9999_popart.pt",
-  "sha256": "a52bf72ff20a9658695851f8f0cea544267e7384d2e07d0244000f1229ce9d59",
-  "bytes": 6118287
- },
- {
-  "name": "t4_instinct_s3_two_y100.pt",
-  "path": "results/era_diag/t4_instinct_s3_two_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3_two_y100.pt",
-  "sha256": "c8a6b3237e820fe8d798b62e7e1d3712789415834e7c5f80063340ec6c8d4c99",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s3_two_y100_g80.pt",
-  "path": "results/era_diag/t4_instinct_s3_two_y100_g80.pt",
-  "copied_from": "results/kaggle/m4_d80_23/results/era_diag/t4_instinct_s3_two_y100_g80.pt",
-  "sha256": "8e1db9db7b1710cbaa8cdfc74ccf6517f9939f7d6f9dab624231be8d5cca8cb5",
-  "bytes": 6117951
- },
- {
-  "name": "t4_instinct_s3_two_y25.pt",
-  "path": "results/era_diag/t4_instinct_s3_two_y25.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3_two_y25.pt",
-  "sha256": "4bf0d4e4241d5eb2314a4080f5e1719a0840c5c32bbdaace5e23da5a089b32ad",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s3_two_y50.pt",
-  "path": "results/era_diag/t4_instinct_s3_two_y50.pt",
-  "copied_from": "results/era_diag/t4_instinct_s3_two_y50.pt",
-  "sha256": "a8d320901d1e23ac4c1eeba62eb2ccfce70510a13ea16684347e945cbcda3252",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s4.pt",
-  "path": "results/era_diag/t4_instinct_s4.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4.pt",
-  "sha256": "9037973226716c51bd16bf1993ad29fdc3c00eb522cae952bf275eda687710b2",
-  "bytes": 6038933
- },
- {
-  "name": "t4_instinct_s4_bias_y100.pt",
-  "path": "results/era_diag/t4_instinct_s4_bias_y100.pt",
-  "copied_from": "results/kaggle/ed_34_colab/era_diag/t4_instinct_s4_bias_y100.pt",
-  "sha256": "2eacb803acee6caf60411fa37a397a6d12c72e7fdc1048b8a4fccd6694401d2c",
-  "bytes": 6117825
- },
- {
-  "name": "t4_instinct_s4_cue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s4_cue_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4_cue_y100.pt",
-  "sha256": "8a15eb792f04243c247268e1310fa97ab22aecec01a6ad00544e973953a44a3d",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s4_direct_y100.pt",
-  "path": "results/era_diag/t4_instinct_s4_direct_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4_direct_y100.pt",
-  "sha256": "0f3f1d496eca165ed5640125ca51e412ef55de0f5b907f16a3e43f677c9d192b",
-  "bytes": 6117845
- },
- {
-  "name": "t4_instinct_s4_fakecue_y100.pt",
-  "path": "results/era_diag/t4_instinct_s4_fakecue_y100.pt",
-  "copied_from": "results/kaggle/ee_34/results/era_diag/t4_instinct_s4_fakecue_y100.pt",
-  "sha256": "11b05f0c2e4ec8670131e347880a360bc89a400a4af21d10314fffefc20a7a2a",
-  "bytes": 6118288
- },
- {
-  "name": "t4_instinct_s4_ppo_two_g9999.pt",
-  "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999.pt",
-  "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s4_ppo_two_g9999.pt",
-  "sha256": "289ccdd891405f117c9559f0805d652a0a9a964bee5b9174a1b30418f9a3f757",
-  "bytes": 6117993
- },
- {
-  "name": "t4_instinct_s4_ppo_two_g9999_popart.pt",
-  "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart.pt",
-  "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart.pt",
-  "sha256": "3a96815769d814743f66f0dec6ac9ef6f6043c5e365c65e992b932876d53f147",
-  "bytes": 6118287
- },
- {
-  "name": "t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
-  "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
-  "sha256": "a7af1576a37f30c9281e217bc91cd319aa62deb58d2f85eb00e97dffee2d382b",
-  "bytes": 6118497
- },
- {
-  "name": "t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
-  "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
-  "sha256": "b9cdf369318a6d4f4fff331b647dd008a95b346eab2b2c29cc0869174a6bd30d",
-  "bytes": 6118539
- },
- {
-  "name": "t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
-  "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
-  "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
-  "sha256": "9ff28112f12f3f1c5725f3d8e8514f2a629f601d397eb97b23821752c79826b3",
-  "bytes": 6118413
- },
- {
-  "name": "t4_instinct_s4_two_y100.pt",
-  "path": "results/era_diag/t4_instinct_s4_two_y100.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4_two_y100.pt",
-  "sha256": "53ab7ae804ef566d4b75ffd3253ecccd3b27223d88ac10251a37de4bcec71f36",
-  "bytes": 6117783
- },
- {
-  "name": "t4_instinct_s4_two_y25.pt",
-  "path": "results/era_diag/t4_instinct_s4_two_y25.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4_two_y25.pt",
-  "sha256": "e5d83f59bd4864d52f7fee03ffa929e892227eb7c3222fd52a021ef96868a67e",
-  "bytes": 6117677
- },
- {
-  "name": "t4_instinct_s4_two_y50.pt",
-  "path": "results/era_diag/t4_instinct_s4_two_y50.pt",
-  "copied_from": "results/era_diag/t4_instinct_s4_two_y50.pt",
-  "sha256": "439b60a8083ec37c9ea0ff8ddff8494b1127b4f52d36f952c5d9929f15c6b427",
-  "bytes": 6117677
- }
+  {
+    "name": "t4_instinct_s1_m4a_lr01_y100.pt (L4 rerun)",
+    "path": "results/colab/v2_m4alr01_s1_l4/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
+    "copied_from": "results/colab/v2_m4alr01_s1_l4/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
+    "sha256": "56613fe7683dab138be1b89121a1b6a57fcc8e109bc9be77656eac7a6cf60efc",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct.pt",
+    "path": "results/era_diag/t4_instinct.pt",
+    "copied_from": "results/era_diag/t4_instinct.pt",
+    "sha256": "6e9e97d54cfb278def97253f0aac0585505986f6357011fb2028c16ba4dccebe",
+    "bytes": 6038813
+  },
+  {
+    "name": "t4_instinct_400m.pt",
+    "path": "results/era_diag/t4_instinct_400m.pt",
+    "copied_from": "results/era_diag/t4_instinct_400m.pt",
+    "sha256": "9c286108ac5a7628a2428f2736228b5001eddc1e9108f09988ec3b2ec88f0409",
+    "bytes": 6039013
+  },
+  {
+    "name": "t4_instinct_cue_ppo_s0.pt",
+    "path": "results/era_diag/t4_instinct_cue_ppo_s0.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_ppo_s0.pt",
+    "sha256": "f013e04f07c7852839e9408dd5586a37443a7b4c5cc3eae4e861f9fc2f063657",
+    "bytes": 6117250
+  },
+  {
+    "name": "t4_instinct_cue_ppo_s1.pt",
+    "path": "results/era_diag/t4_instinct_cue_ppo_s1.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_ppo_s1.pt",
+    "sha256": "918f070a56796d824430f2d68454cfb3d0a6300675c702020f3e82caacec4e53",
+    "bytes": 6117250
+  },
+  {
+    "name": "t4_instinct_cue_ppo_s2.pt",
+    "path": "results/era_diag/t4_instinct_cue_ppo_s2.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_ppo_s2.pt",
+    "sha256": "a46e023298ef36595606ffb50547a3944cc10fa8de2de5950ced7bba4de90027",
+    "bytes": 6117250
+  },
+  {
+    "name": "t4_instinct_cue_ppo_s3.pt",
+    "path": "results/era_diag/t4_instinct_cue_ppo_s3.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_ppo_s3.pt",
+    "sha256": "25ac66c71ba16072dc79cdd97aa7a92bdbfdeada91b27a3642841e49c999b2da",
+    "bytes": 6117250
+  },
+  {
+    "name": "t4_instinct_cue_ppo_s4.pt",
+    "path": "results/era_diag/t4_instinct_cue_ppo_s4.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_ppo_s4.pt",
+    "sha256": "58e1e33e1d0f95f3101d3e1295b0cd7eb92ccf308a0e258814531f5aa5f13649",
+    "bytes": 6117250
+  },
+  {
+    "name": "t4_instinct_cue_y100.pt",
+    "path": "results/era_diag/t4_instinct_cue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_cue_y100.pt",
+    "sha256": "67113a7b6e835ced2c6d53aca6aef575a68e424aa899cbf84e922359149f6a84",
+    "bytes": 6117106
+  },
+  {
+    "name": "t4_instinct_s0_bias_y100.pt",
+    "path": "results/era_diag/t4_instinct_s0_bias_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_bias_y100.pt",
+    "sha256": "6b151524cdb6ee70bd1e5470a5d82283f0c13380347588c75dd2c595dd299366",
+    "bytes": 6117825
+  },
+  {
+    "name": "t4_instinct_s0_direct_y100.pt",
+    "path": "results/era_diag/t4_instinct_s0_direct_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_direct_y100.pt",
+    "sha256": "0bc8f03a302a52ef7f629cb30b6e45463054ee73c9ea4ae5c4756536b2dec336",
+    "bytes": 6117226
+  },
+  {
+    "name": "t4_instinct_s0_fakecue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s0_fakecue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_fakecue_y100.pt",
+    "sha256": "330c88f81428b05e3d3df5d0b12dc44488a7809c07f26f8f5454258d47a74a32",
+    "bytes": 6118288
+  },
+  {
+    "name": "t4_instinct_s0_ppo_two_g9999.pt",
+    "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999.pt",
+    "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s0_ppo_two_g9999.pt",
+    "sha256": "b5c233df508f270a5cba6c32bffc39f7e1b445f0534fe50fbbadc99616c41503",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s0_ppo_two_g9999_popart.pt",
+    "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart.pt",
+    "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s0_ppo_two_g9999_popart.pt",
+    "sha256": "ede8b0b3e19f68ebcee3df46f2f17a4862570caf1ee961550ca41681c940ac59",
+    "bytes": 6118287
+  },
+  {
+    "name": "t4_instinct_s0_ppo_two_g9999_popart_civ.pt",
+    "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_civ.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_civ.pt",
+    "sha256": "ac52f4f368069b1dd76e2f534dff9cabaa879a4bb6c8b9e300476054fb544aba",
+    "bytes": 6118455
+  },
+  {
+    "name": "t4_instinct_s0_ppo_two_g9999_popart_ent0.pt",
+    "path": "results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_ent0.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s0_ppo_two_g9999_popart_ent0.pt",
+    "sha256": "31dcaa446ed8ca91bbb4b58be23fd1bc64ae849535d6b60d2f33d1e275800243",
+    "bytes": 6118497
+  },
+  {
+    "name": "t4_instinct_s0_two_y100.pt",
+    "path": "results/era_diag/t4_instinct_s0_two_y100.pt",
+    "copied_from": "results/kaggle/starving/results/era_diag/t4_instinct_s0_two_y100.pt",
+    "sha256": "49fffb4bd4f79d558c5f05ad75920e794ababf67f86479d3bccfaebb29e23f73",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s0_two_y25.pt",
+    "path": "results/era_diag/t4_instinct_s0_two_y25.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_two_y25.pt",
+    "sha256": "d5c1ab3573aa2feedb5320e677572a64032dd43be0792777324380872056feb9",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s0_two_y25_g80.pt",
+    "path": "results/era_diag/t4_instinct_s0_two_y25_g80.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_two_y25_g80.pt",
+    "sha256": "11abbb0ddf20705bf044313400ec5250c7267c63f92799e6b767fa2c763825d4",
+    "bytes": 6117909
+  },
+  {
+    "name": "t4_instinct_s0_two_y50.pt",
+    "path": "results/era_diag/t4_instinct_s0_two_y50.pt",
+    "copied_from": "results/era_diag/t4_instinct_s0_two_y50.pt",
+    "sha256": "70d8bc05b00e03739fb79da03566a71d11f250cbbd541c1dfcd66e366930e803",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s1.pt",
+    "path": "results/era_diag/t4_instinct_s1.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1.pt",
+    "sha256": "e2c644a93b8fcd214b2864f284c91a326757d9092ddc319e9852ca1cb227cb4c",
+    "bytes": 6038933
+  },
+  {
+    "name": "t4_instinct_s1_400m.pt",
+    "path": "results/era_diag/t4_instinct_s1_400m.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_400m.pt",
+    "sha256": "f69833daa27046873b355cf56868710c8b87b1953a447cc74ddf350f1d1b81c0",
+    "bytes": 6039197
+  },
+  {
+    "name": "t4_instinct_s1_bias_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_bias_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_bias_y100.pt",
+    "sha256": "69b16c47e03e14a66626fbec8ae63c5be232aa3643d8ac22793620940d6a7b46",
+    "bytes": 6117825
+  },
+  {
+    "name": "t4_instinct_s1_cue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_cue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_cue_y100.pt",
+    "sha256": "bcb229ec6fdd69866005e4c4e22c95522adf5adf2e39ce1a970c88c5f745d244",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s1_direct_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_direct_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_direct_y100.pt",
+    "sha256": "c6f9a3b2d916e85e3d02163c55850c8d48d865b4411dddbdae302cbd09608981",
+    "bytes": 6117845
+  },
+  {
+    "name": "t4_instinct_s1_dist_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_dist_y100.pt",
+    "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s1_dist_y100.pt",
+    "sha256": "9f0fbc34bb297c6f9a18d4bcc4cf8c323a535197b450bdced042e913eabcbf65",
+    "bytes": 6118543
+  },
+  {
+    "name": "t4_instinct_s1_fakecue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_fakecue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_fakecue_y100.pt",
+    "sha256": "177893a917e2d29f6ec004767ee04ab343bd44bdc0881426e0a38f20b4337f2c",
+    "bytes": 6118288
+  },
+  {
+    "name": "t4_instinct_s1_m4a_lr01_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_m4a_lr01_y100.pt",
+    "sha256": "d36fdb06d847de7a3fad00636fa5922a749df25b06ad5be2e9e9b0b33c2fdcc7",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s1_m4b_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_m4b_y100.pt",
+    "copied_from": "results/colab/m4b_l4/era_diag/t4_instinct_s1_m4b_y100.pt",
+    "sha256": "2d8a3ba9d106e503a736929792e650bcd7ecf0c58bffaa21211e573352e030e3",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999.pt",
+    "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s1_ppo_two_g9999.pt",
+    "sha256": "6aab00c8a51c44b13cd180d32a6630b44a05a1cd5fd77ef2bd73b35d3e300207",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart.pt",
+    "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart.pt",
+    "sha256": "dedb8c9006139365eb461b26af2730cb931c7114260c6d32463a2180aad7a158",
+    "bytes": 6118287
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_400m.pt",
+    "sha256": "fba3b24c5bd3994dd58a939b610dfab09c917b6fc96376d85457016df631121a",
+    "bytes": 6118497
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_civ.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_civ.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_civ.pt",
+    "sha256": "1510bc365700f3fa7bb5d2f306d913d421dd9dea051e32cd253c83f020f20732",
+    "bytes": 6118455
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_ent0.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent0.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent0.pt",
+    "sha256": "1920a331d4502daac1fe3beb8a4a5e871bc0634493f4b5be3b0695f516965122",
+    "bytes": 6118497
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_ent05.pt",
+    "sha256": "f24496b5cae83c38dcbc15bae70a70cb9ebc7c730080c86bedc59b1656175c56",
+    "bytes": 6118539
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_lr3e3.pt",
+    "sha256": "cb357da30f564c2ed08dcf67afe79c37d427b40863bf80cba046f6c6656e1641",
+    "bytes": 6118539
+  },
+  {
+    "name": "t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
+    "path": "results/era_diag/t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s1_ppo_two_g9999_popart_mc.pt",
+    "sha256": "5621e4d7b960b9d708e4260a3abca8742e67b11f3e32655304f468bd01746812",
+    "bytes": 6118413
+  },
+  {
+    "name": "t4_instinct_s1_split_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_split_y100.pt",
+    "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s1_split_y100.pt",
+    "sha256": "39f8d7ab4e92f91b3ee674d7b26ff52959f0afd0c70434b0bb28bba69811dbf1",
+    "bytes": 6118266
+  },
+  {
+    "name": "t4_instinct_s1_two_s02_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_s02_y100.pt",
+    "copied_from": "results/kaggle/m4_sigma02_12/results/era_diag/t4_instinct_s1_two_s02_y100.pt",
+    "sha256": "05e59228190c45091ad3c2542f61f7c6a816d9dfaa06a1de5636128bbedf593d",
+    "bytes": 6117951
+  },
+  {
+    "name": "t4_instinct_s1_two_y100.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_y100.pt",
+    "copied_from": "results/kaggle/two_weights/results/era_diag/t4_instinct_s1_two_y100.pt",
+    "sha256": "74c0895995efb05beb00d02f7265d53ff6b8c02f99660f21ce3dc3a40ff432c2",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s1_two_y100_l4.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_y100_l4.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_two_y100_l4.pt",
+    "sha256": "c24aaa3b664ab1b7d5111b7ec6857ac03e66676190cdfa51bf7ed44803134854",
+    "bytes": 6117909
+  },
+  {
+    "name": "t4_instinct_s1_two_y25.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_y25.pt",
+    "copied_from": "results/kaggle/two_weights/results/era_diag/t4_instinct_s1_two_y25.pt",
+    "sha256": "145733e2686a5ab5d5c71dbbeea993a09475d523b93df21926f5b8792821798f",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s1_two_y25_g80.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_y25_g80.pt",
+    "copied_from": "results/kaggle/rebuttal_25y_g80/results/era_diag/t4_instinct_s1_two_y25_g80.pt",
+    "sha256": "489af67d4a738283f2f4fb2d23d9b7bac2dbca85a74226d30c57a1a4de39dc1f",
+    "bytes": 6117909
+  },
+  {
+    "name": "t4_instinct_s1_two_y50.pt",
+    "path": "results/era_diag/t4_instinct_s1_two_y50.pt",
+    "copied_from": "results/era_diag/t4_instinct_s1_two_y50.pt",
+    "sha256": "c6f5a2fa861633579bc588a20b2b196f783d778e9078215647883e3049a88b16",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s2.pt",
+    "path": "results/era_diag/t4_instinct_s2.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2.pt",
+    "sha256": "4567c868b9bbf5a66b929221805a5aa9ec89b8cd0ca71a6f9df5571a0574482e",
+    "bytes": 6038933
+  },
+  {
+    "name": "t4_instinct_s2_bias_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_bias_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_bias_y100.pt",
+    "sha256": "f2bdd1b3603d16ae25f19491838f26062a317271a71d67f4a1c0db3115344ade",
+    "bytes": 6117825
+  },
+  {
+    "name": "t4_instinct_s2_cue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_cue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_cue_y100.pt",
+    "sha256": "2024ea973a25d16a93208f5a251dedd8d8ed522ac31db6837c2e91ade2ba813b",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s2_direct_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_direct_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_direct_y100.pt",
+    "sha256": "2920395202debbf31dd35ef7c34679037287558a079a2a61e100b8dd5fbfee49",
+    "bytes": 6117845
+  },
+  {
+    "name": "t4_instinct_s2_dist_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_dist_y100.pt",
+    "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s2_dist_y100.pt",
+    "sha256": "a3e0ab79794ea3bc7f452a5f2214a10aa73ec131a09d185be0e4402f5894955b",
+    "bytes": 6118543
+  },
+  {
+    "name": "t4_instinct_s2_fakecue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_fakecue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_fakecue_y100.pt",
+    "sha256": "51ebc2cf2c180760a2238bbc9e1ec537400d8a9deef828df8283f03a5c1b7cdb",
+    "bytes": 6118288
+  },
+  {
+    "name": "t4_instinct_s2_m4a_lr01_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_m4a_lr01_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_m4a_lr01_y100.pt",
+    "sha256": "298a5aa14a0d7b2fbbfaa11821b6fed4ddbd8360c239d5aa21142e2264f549ac",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s2_m4b_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_m4b_y100.pt",
+    "copied_from": "results/colab/m4b_l4/era_diag/t4_instinct_s2_m4b_y100.pt",
+    "sha256": "c251f3712a3b5ea300fa6008aa546aa99ed4b47f7052858989b520e0072740b9",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s2_ppo_two_g9999.pt",
+    "path": "results/era_diag/t4_instinct_s2_ppo_two_g9999.pt",
+    "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s2_ppo_two_g9999.pt",
+    "sha256": "1186924d2eeafa1de027af4ec4f34573fa16fc6bf1578b13d4b5146cc59f06fc",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s2_ppo_two_g9999_popart.pt",
+    "path": "results/era_diag/t4_instinct_s2_ppo_two_g9999_popart.pt",
+    "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s2_ppo_two_g9999_popart.pt",
+    "sha256": "bcc65cc87850d4d3c9d02bdf3dbc969e45b9e47bf97508e37db92e49f39f98d7",
+    "bytes": 6118287
+  },
+  {
+    "name": "t4_instinct_s2_split_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_split_y100.pt",
+    "copied_from": "results/colab/m6_l4/era_diag/t4_instinct_s2_split_y100.pt",
+    "sha256": "2e40955276bd49dd72b150fcb6e9013083fc435d5e6f89b6549bca6dece00e63",
+    "bytes": 6118266
+  },
+  {
+    "name": "t4_instinct_s2_two_s02_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_two_s02_y100.pt",
+    "copied_from": "results/kaggle/m4_sigma02_12/results/era_diag/t4_instinct_s2_two_s02_y100.pt",
+    "sha256": "0917f9f2dd616835e12c4a446de83518b65f1f67b3a182db5e40c2f5458ecf52",
+    "bytes": 6117951
+  },
+  {
+    "name": "t4_instinct_s2_two_y100.pt",
+    "path": "results/era_diag/t4_instinct_s2_two_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_two_y100.pt",
+    "sha256": "7ccc0ac3a14ca7ca026648e35ee559a402dd335a2d7499d131c25c28c871bb2b",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s2_two_y100_g80.pt",
+    "path": "results/era_diag/t4_instinct_s2_two_y100_g80.pt",
+    "copied_from": "results/kaggle/m4_d80_23/results/era_diag/t4_instinct_s2_two_y100_g80.pt",
+    "sha256": "f4b5786bf84a9c18a1eb8c4ad8f0d1228dcf3ec638ff763f02be309ad0d892bc",
+    "bytes": 6117951
+  },
+  {
+    "name": "t4_instinct_s2_two_y25.pt",
+    "path": "results/era_diag/t4_instinct_s2_two_y25.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_two_y25.pt",
+    "sha256": "e6ce91a7421544630050d017c5e430ed573d4b0e977b1adb30887566001fc29e",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s2_two_y50.pt",
+    "path": "results/era_diag/t4_instinct_s2_two_y50.pt",
+    "copied_from": "results/era_diag/t4_instinct_s2_two_y50.pt",
+    "sha256": "4484bc2f647dc702583382018d13419a4c05c0d3fab29ea7bf42d07e6561c8e1",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s3.pt",
+    "path": "results/era_diag/t4_instinct_s3.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3.pt",
+    "sha256": "4e96776a5ea524b37dbedb9253d9f944aa94d1c66ffd8aa64f622747e947353b",
+    "bytes": 6038933
+  },
+  {
+    "name": "t4_instinct_s3_bias_y100.pt",
+    "path": "results/era_diag/t4_instinct_s3_bias_y100.pt",
+    "copied_from": "results/kaggle/ed_34_colab/era_diag/t4_instinct_s3_bias_y100.pt",
+    "sha256": "ffd4ba51fccee395eec9006edff9e232370bf3bd57863fb52832c924be219a04",
+    "bytes": 6117825
+  },
+  {
+    "name": "t4_instinct_s3_cue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s3_cue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3_cue_y100.pt",
+    "sha256": "9d45c304009634c23b3e7029774cee94a6f295a46919fd8ed107fae5fe88fa57",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s3_direct_y100.pt",
+    "path": "results/era_diag/t4_instinct_s3_direct_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3_direct_y100.pt",
+    "sha256": "20eec182ef2254d5eec198933d6bd785f1f463f8d70e091304fa93857589c179",
+    "bytes": 6117845
+  },
+  {
+    "name": "t4_instinct_s3_fakecue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s3_fakecue_y100.pt",
+    "copied_from": "results/kaggle/ee_34/results/era_diag/t4_instinct_s3_fakecue_y100.pt",
+    "sha256": "babdb66edffb7ac314c4ed55e7c61dc4a3b9e8bce4875e9a9a82557164cc4863",
+    "bytes": 6118288
+  },
+  {
+    "name": "t4_instinct_s3_ppo_two_g9999.pt",
+    "path": "results/era_diag/t4_instinct_s3_ppo_two_g9999.pt",
+    "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s3_ppo_two_g9999.pt",
+    "sha256": "67d2ffd73277f29ab7c83d349dce0617be3a378d4ef2782e2e3a1355a69e7532",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s3_ppo_two_g9999_popart.pt",
+    "path": "results/era_diag/t4_instinct_s3_ppo_two_g9999_popart.pt",
+    "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s3_ppo_two_g9999_popart.pt",
+    "sha256": "a52bf72ff20a9658695851f8f0cea544267e7384d2e07d0244000f1229ce9d59",
+    "bytes": 6118287
+  },
+  {
+    "name": "t4_instinct_s3_two_y100.pt",
+    "path": "results/era_diag/t4_instinct_s3_two_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3_two_y100.pt",
+    "sha256": "c8a6b3237e820fe8d798b62e7e1d3712789415834e7c5f80063340ec6c8d4c99",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s3_two_y100_g80.pt",
+    "path": "results/era_diag/t4_instinct_s3_two_y100_g80.pt",
+    "copied_from": "results/kaggle/m4_d80_23/results/era_diag/t4_instinct_s3_two_y100_g80.pt",
+    "sha256": "8e1db9db7b1710cbaa8cdfc74ccf6517f9939f7d6f9dab624231be8d5cca8cb5",
+    "bytes": 6117951
+  },
+  {
+    "name": "t4_instinct_s3_two_y25.pt",
+    "path": "results/era_diag/t4_instinct_s3_two_y25.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3_two_y25.pt",
+    "sha256": "4bf0d4e4241d5eb2314a4080f5e1719a0840c5c32bbdaace5e23da5a089b32ad",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s3_two_y25_g80.pt",
+    "path": "results/era_diag/t4_instinct_s3_two_y25_g80.pt",
+    "copied_from": "results/kaggle/rebuttal_25y_g80/results/era_diag/t4_instinct_s3_two_y25_g80.pt",
+    "sha256": "3df0cd67b860a5a9688187fc66398dba07c36a20024cf6fef99d17e332a8a55e",
+    "bytes": 6117909
+  },
+  {
+    "name": "t4_instinct_s3_two_y50.pt",
+    "path": "results/era_diag/t4_instinct_s3_two_y50.pt",
+    "copied_from": "results/era_diag/t4_instinct_s3_two_y50.pt",
+    "sha256": "a8d320901d1e23ac4c1eeba62eb2ccfce70510a13ea16684347e945cbcda3252",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s4.pt",
+    "path": "results/era_diag/t4_instinct_s4.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4.pt",
+    "sha256": "9037973226716c51bd16bf1993ad29fdc3c00eb522cae952bf275eda687710b2",
+    "bytes": 6038933
+  },
+  {
+    "name": "t4_instinct_s4_bias_y100.pt",
+    "path": "results/era_diag/t4_instinct_s4_bias_y100.pt",
+    "copied_from": "results/kaggle/ed_34_colab/era_diag/t4_instinct_s4_bias_y100.pt",
+    "sha256": "2eacb803acee6caf60411fa37a397a6d12c72e7fdc1048b8a4fccd6694401d2c",
+    "bytes": 6117825
+  },
+  {
+    "name": "t4_instinct_s4_cue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s4_cue_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4_cue_y100.pt",
+    "sha256": "8a15eb792f04243c247268e1310fa97ab22aecec01a6ad00544e973953a44a3d",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s4_direct_y100.pt",
+    "path": "results/era_diag/t4_instinct_s4_direct_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4_direct_y100.pt",
+    "sha256": "0f3f1d496eca165ed5640125ca51e412ef55de0f5b907f16a3e43f677c9d192b",
+    "bytes": 6117845
+  },
+  {
+    "name": "t4_instinct_s4_fakecue_y100.pt",
+    "path": "results/era_diag/t4_instinct_s4_fakecue_y100.pt",
+    "copied_from": "results/kaggle/ee_34/results/era_diag/t4_instinct_s4_fakecue_y100.pt",
+    "sha256": "11b05f0c2e4ec8670131e347880a360bc89a400a4af21d10314fffefc20a7a2a",
+    "bytes": 6118288
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999.pt",
+    "copied_from": "results/colab/f3_l4/era_diag/t4_instinct_s4_ppo_two_g9999.pt",
+    "sha256": "289ccdd891405f117c9559f0805d652a0a9a964bee5b9174a1b30418f9a3f757",
+    "bytes": 6117993
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart.pt",
+    "copied_from": "results/colab/f3_popart_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart.pt",
+    "sha256": "3a96815769d814743f66f0dec6ac9ef6f6043c5e365c65e992b932876d53f147",
+    "bytes": 6118287
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_400m.pt",
+    "sha256": "a7af1576a37f30c9281e217bc91cd319aa62deb58d2f85eb00e97dffee2d382b",
+    "bytes": 6118497
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart_civ.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_civ.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_civ.pt",
+    "sha256": "b41138c570db9a9a99474ec8e6fcfb0cddeb25adb342d62c731bc252e939b58d",
+    "bytes": 6118455
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart_ent0.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_ent0.pt",
+    "copied_from": "results/kaggle/rebuttal_ppo_civ_ent0/results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_ent0.pt",
+    "sha256": "a81fb18335883a7b77241f8787b7e73b2f1cd3cace3914ffbcd549a9daf982a4",
+    "bytes": 6118497
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_lr3e3.pt",
+    "sha256": "b9cdf369318a6d4f4fff331b647dd008a95b346eab2b2c29cc0869174a6bd30d",
+    "bytes": 6118539
+  },
+  {
+    "name": "t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
+    "path": "results/era_diag/t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
+    "copied_from": "results/colab/v2_f3ext_l4/era_diag/t4_instinct_s4_ppo_two_g9999_popart_mc.pt",
+    "sha256": "9ff28112f12f3f1c5725f3d8e8514f2a629f601d397eb97b23821752c79826b3",
+    "bytes": 6118413
+  },
+  {
+    "name": "t4_instinct_s4_two_y100.pt",
+    "path": "results/era_diag/t4_instinct_s4_two_y100.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4_two_y100.pt",
+    "sha256": "53ab7ae804ef566d4b75ffd3253ecccd3b27223d88ac10251a37de4bcec71f36",
+    "bytes": 6117783
+  },
+  {
+    "name": "t4_instinct_s4_two_y25.pt",
+    "path": "results/era_diag/t4_instinct_s4_two_y25.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4_two_y25.pt",
+    "sha256": "e5d83f59bd4864d52f7fee03ffa929e892227eb7c3222fd52a021ef96868a67e",
+    "bytes": 6117677
+  },
+  {
+    "name": "t4_instinct_s4_two_y50.pt",
+    "path": "results/era_diag/t4_instinct_s4_two_y50.pt",
+    "copied_from": "results/era_diag/t4_instinct_s4_two_y50.pt",
+    "sha256": "439b60a8083ec37c9ea0ff8ddff8494b1127b4f52d36f952c5d9929f15c6b427",
+    "bytes": 6117677
+  }
 ]

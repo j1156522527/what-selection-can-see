@@ -6,7 +6,7 @@ Code, run records, raw logs, and trained policies for the paper:
 >
 > Qingwen Ji — Nanjing Institute of Technology, Nanjing 211167, China (`j1156522527@gmail.com`)
 
-This release matches the manuscript in `paper/latex/` (formatted for submission to *Artificial Life*, MIT Press).
+This **v1.2** release matches the finalized resubmission manuscript in `paper/latex/` (formatted for *Artificial Life*, MIT Press), adding the targeted rebuttal controls (isolated homogeneous-world 3-arm SUTVA controls, 25-year 80-generation ES extensions on $s_1, s_3$, and 40M `--civilisation` / `--entropy 0` PPO controls), the reproducible statistical audit pipeline (`experiments/revision_audit.py`), and all **87** verified trained policy checkpoints.
 
 EraWorld is a GPU-vectorized, non-episodic multi-agent ecology with birth, juvenile development, senescence, mortality, and local food transfer. In high-survival colonies, mandating food transfer to adjacent hungry juveniles of one's own group raises long-term collective return by 1.95×–3.04×, yet parameter-sharing, group-reward PPO trained from scratch settles on rare, indiscriminate giving. The paper isolates three coupled boundaries governing when cross-generational cooperation enters selection or learning gradients:
 
@@ -21,13 +21,14 @@ EraWorld is a GPU-vectorized, non-episodic multi-agent ecology with birth, juven
 | Path | What it holds |
 |---|---|
 | `tensorworld/` | The EraWorld simulator (`eraworld.py`, `maps.py`), policy network (`agent.py`), group-reward PPO with PopArt (`erappo.py`), and OpenAI-ES (`evolution.py`, `evolve.py`). |
-| `experiments/` | Training, evolution, evaluation, and diagnostic scripts (see [Where each result comes from](#where-each-result-comes-from)). |
-| `experiments/queues/` | The exact job lists from which runs were launched: Kaggle (`kaggle_*.json`), local GPU (`local_*.sh`, `host_batch*.json`), and Colab (`colab_runs.json`). |
-| `results/` | Raw logs and JSON summaries for every run in the paper, organized by platform (`era_diag/` local, `kaggle/`, `colab/`, `host_batches/`). |
-| `results/era_diag/*.pt` | The 79 trained policies reported in the paper (482.8 MB; excluded from git via `.gitignore`, archived separately; see [Trained policies](#trained-policies)). |
-| `results/checkpoints_manifest.json` | Provenance, byte size, and SHA-256 digest for all 79 trained policies. |
+| `experiments/` | Training, evolution, evaluation, rebuttal control (`eval_homogeneous_3arm.py`), and statistical audit (`revision_audit.py`) scripts (see [Where each result comes from](#where-each-result-comes-from)). |
+| `experiments/queues/` | The exact job lists from which runs were launched: Kaggle (`kaggle_*.json`, including `kaggle_rebuttal_*.json`), local GPU (`local_*.sh`, `host_batch*.json`), and Colab (`colab_runs.json`). |
+| `scripts/` | Reproducible batch launcher (`rebuttal_reruns.sh`) for the targeted v1.2 rebuttal controls. |
+| `results/` | Raw logs and JSON summaries for every run in the paper, organized by platform (`era_diag/` local, `kaggle/`, `colab/`, `host_batches/`), plus `revision_audit_summary.json`. |
+| `results/era_diag/*.pt` | The 87 trained policies reported in the paper (531.7 MB / 507.1 MiB; excluded from git via `.gitignore`, archived separately; see [Trained policies](#trained-policies)). |
+| `results/checkpoints_manifest.json` | Provenance, byte size, and SHA-256 digest for all 87 trained policies. |
 | `tests/test_env.py` | 135 unit tests covering the simulator, cue channels, PPO with PopArt, and OpenAI-ES. |
-| `paper/` | The authoritative LaTeX manuscript and compiled PDFs (`latex/`), figure scripts (`make_figures.py`, `make_framework_fig.py`), and headline statistics script (`reproduce_stats.py`). |
+| `paper/` | The authoritative LaTeX manuscript and compiled PDFs (`latex/`), figure scripts (`make_figures.py`, `make_framework_fig.py`, `make_ecology_fig.py`), and headline statistics script (`reproduce_stats.py`). |
 
 ---
 
@@ -74,7 +75,9 @@ These commands require only the logs in `results/` and finish in a few seconds:
 
 ```bash
 python paper/reproduce_stats.py
+python experiments/revision_audit.py
 python paper/make_figures.py
+python paper/make_ecology_fig.py
 ```
 
 `reproduce_stats.py` prints:
@@ -87,7 +90,7 @@ python paper/make_figures.py
 
 The regression, compounding test, and map-clustered net gains are computed directly from raw files in `results/`. Page's test and the Mann–Whitney tests take per-lineage summary values verified against the logs and checkpoints.
 
-`make_figures.py` writes all six manuscript figures (`fig0_framework.png` through `fig5_demography_and_probes.png`) to `paper/latex/figures/`.
+`make_figures.py` and `make_ecology_fig.py` write all seven manuscript figures (`fig0_framework.png` through `fig5_demography_and_probes.png`, plus `fig_eraworld_ecology.png`) to `paper/latex/figures/`. `experiments/revision_audit.py` recomputes all rebuttal and lineage-level audit tables into `results/revision_audit_summary.json`.
 
 To recompile the manuscript PDF using [Tectonic](https://tectonic-typesetting.github.io/) (or any LaTeX distribution with BibTeX and `apacite`):
 
@@ -112,7 +115,7 @@ Every run has a canonical stem shared across all log and output files in `result
 | `_bias_y100`, `_fakecue_y100` | Bias-only (1D) and zero-correlation sham-cue (2D) controls |
 | `_two_s02_y100`, `_m4a_lr01_y100`, `_m4b_y100` | Small-scale ($\sigma = 0.02$), learning-rate ($\sigma = 0.02, \mathrm{lr} = 0.1$), and mixed-scale ES |
 | `_split_y100`, `_dist_y100` | Split cues (3D) and 6-distractor cues (8D) |
-| `t4_instinct_s<k>_ppo_two_g9999[_popart[_mc, _lr3e3, _ent05, _400m]]` | Matched PPO on the same 2 parameters ($\gamma = 0.9999$), plus PopArt, 64y Monte Carlo ($\lambda = 1.0$), hyperparameter sweeps ($\mathrm{lr} = 3\times 10^{-3}$ or entropy $0.05$), and 400M budget |
+| `t4_instinct_s<k>_ppo_two_g9999[_popart[_mc, _lr3e3, _ent05, _ent0, _civ, _400m]]` | Matched PPO on the same 2 parameters ($\gamma = 0.9999$), plus PopArt, 64y Monte Carlo ($\lambda = 1.0$), hyperparameter sweeps ($\mathrm{lr} = 3\times 10^{-3}$, entropy $0.05$, or entropy $0$), cross-death `--civilisation` return, and 400M budget |
 | `t4_instinct_cue_ppo_s<k>`, `t4_instinct{,_s1}_400m` | From-scratch direct-cue PPO (40M) and scaled uncued PPO (400M) |
 
 Files per run:
@@ -143,6 +146,9 @@ Files per run:
 | Table 9, Figure 6a–b | `post_eval_details.py` | `results/colab/v2_ctrl_l4/era_diag/post_eval_*.json` |
 | Table A1, Figure 6c | `probe_give.py` | `results/era_diag/probe_b_s<k>.log`, `results/host_batches/precheck_hs1_probeb/logs/` |
 | Generation time (§3.1) | `measure_gens.py` (scripted reference forager) | `results/era_diag/measure_gens.log` |
+| Isolated 3-arm SUTVA controls | `eval_homogeneous_3arm.py` | `results/kaggle/rebuttal_homog_{baselines,es100}/results/era_diag/homog_3arm_*.{json,log}` |
+| Rebuttal PPO (`--civilisation`, `--entropy 0`) & 25y 80g ES | `scripts/rebuttal_reruns.sh`, `era_diagnose.py`, `era_evolve.py` | `results/kaggle/rebuttal_ppo_civ_ent0/`, `results/kaggle/rebuttal_25y_g80/` |
+| Full statistical audit summary | `experiments/revision_audit.py` | `results/revision_audit_summary.json` |
 | Fingerprint (Appendix B) | `world_fingerprint.py` | See [Check the installation](#check-the-installation) |
 
 ---
@@ -205,15 +211,15 @@ Reference wall-clock runtimes on an NVIDIA L4 (from `experiments/queues/colab_ru
 
 ## Trained policies
 
-`results/era_diag/` holds the 79 trained policies reported in the paper (482.8 MB total):
+`results/era_diag/` holds the 87 trained policies reported in the paper (531.7 MB / 507.1 MiB total):
 
 - the 5 from-scratch PPO baselines ($\text{PPO}_0$–$\text{PPO}_4$) and 5 high-survival baselines ($A_0$–$\text{A}_4$);
-- the final policy of every ES, PPO, ablation, and scale-control run in Tables 5–9;
+- the final policy of every ES, PPO, ablation, scale-control, and v1.2 rebuttal-control run (`_civ`, `_ent0`, `s1`/`s3` 25y 80g ES);
 - the from-scratch direct-cue (40M) and scaled uncued (400M) PPO baselines.
 
 The L4 learning-rate control shares its stem with the T4 run and is stored at `results/colab/v2_m4alr01_s1_l4/era_diag/`.
 
-Because `.gitignore` excludes `*.pt`, the git repository itself contains only code, logs, and manuscript files (~15 MB); the 79 checkpoints are distributed via the separate checkpoint archive (`checkpoints.tar.gz`) on the repository's [GitHub Releases](https://github.com/j1156522527/what-selection-can-see/releases) page. After unpacking the archive into the repository root, verify all 79 policies with:
+Because `.gitignore` excludes `*.pt`, the git repository itself contains only code, logs, and manuscript files; all 87 checkpoints are distributed via the separate checkpoint archive (`checkpoints.tar.gz`) on the repository's [GitHub Releases](https://github.com/j1156522527/what-selection-can-see/releases) page. After unpacking the archive into the repository root, verify all 87 policies with:
 
 ```bash
 python -c "import json,hashlib; m=json.load(open('results/checkpoints_manifest.json')); bad=[x['path'] for x in m if hashlib.sha256(open(x['path'],'rb').read()).hexdigest()!=x['sha256']]; print(len(m)-len(bad), 'ok;', 'bad:', bad)"

@@ -1,0 +1,88 @@
+capacity estimate: people one map can feed from wild plants alone, year round, perfect harvest
+  coast_plain_arid               plant cells 4225 rate 0.0044 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_cold               plant cells 4575 rate 0.0041 plants/step 14.00 staple feeds     70 protein feeds     70
+  coast_plain_belts              plant cells 5587 rate 0.0080 plants/step 33.52 staple feeds    168 protein feeds    168
+  coast_divided_temperate        plant cells 8968 rate 0.0080 plants/step 53.81 staple feeds    269 protein feeds    269
+  coast_basin_tropical           plant cells 7971 rate 0.0120 plants/step 95.65 staple feeds    478 protein feeds    478
+  inland_sea_plain_temperate     plant cells 8397 rate 0.0080 plants/step 50.38 staple feeds    252 protein feeds    252
+  inland_sea_divided_arid        plant cells 3663 rate 0.0051 plants/step 14.00 staple feeds     70 protein feeds     70
+  inland_sea_divided_tropical    plant cells 8159 rate 0.0120 plants/step 97.91 staple feeds    490 protein feeds    490
+  inland_sea_basin_cold          plant cells 5011 rate 0.0040 plants/step 15.03 staple feeds     75 protein feeds     75
+  inland_sea_basin_belts         plant cells 7535 rate 0.0080 plants/step 45.21 staple feeds    226 protein feeds    226
+  islands_plain_tropical         plant cells 4296 rate 0.0120 plants/step 51.55 staple feeds    258 protein feeds    258
+  islands_plain_belts            plant cells 2886 rate 0.0080 plants/step 17.32 staple feeds     87 protein feeds     87
+  islands_divided_cold           plant cells 2193 rate 0.0085 plants/step 14.00 staple feeds     70 protein feeds     70
+  islands_basin_temperate        plant cells 4240 rate 0.0080 plants/step 25.44 staple feeds    127 protein feeds    127
+  islands_basin_arid             plant cells 1856 rate 0.0101 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_plain_temperate           plant cells 10736 rate 0.0080 plants/step 64.42 staple feeds    322 protein feeds    322
+  lake_plain_tropical            plant cells 10638 rate 0.0120 plants/step 127.66 staple feeds    638 protein feeds    638
+  lake_divided_belts             plant cells 7269 rate 0.0080 plants/step 43.61 staple feeds    218 protein feeds    218
+  lake_basin_arid                plant cells 4435 rate 0.0042 plants/step 14.00 staple feeds     70 protein feeds     70
+  lake_basin_cold                plant cells 5987 rate 0.0040 plants/step 17.96 staple feeds     90 protein feeds     90
+
+training without memory person lambda 0.99 instinct stage from t4_instinct_s1_direct_y100
+     1.3M people   24.8 reward 0.58 ended 0 birth 8.6% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.012 b16 +0.090 27k/s peak 14.1GB
+     1.9M people   10.4 reward 0.43 ended 8 birth 11.6% idle 35% made_nothing 7% only_took 0% gini 0.15 w_cue +0.028 b16 +0.053 24k/s peak 14.1GB
+     2.5M people   16.1 reward 0.56 ended 7 birth 13.7% idle 39% made_nothing 2% only_took 0% gini 0.05 w_cue +0.039 b16 +0.035 23k/s peak 14.1GB
+     3.1M people   14.1 reward 0.74 ended 3 birth 13.1% idle 37% made_nothing 2% only_took 0% gini 0.07 w_cue +0.053 b16 +0.034 23k/s peak 14.1GB
+     3.8M people   19.3 reward 0.95 ended 7 birth 15.1% idle 40% made_nothing 0% only_took 0% gini 0.06 w_cue +0.042 b16 +0.049 23k/s peak 14.1GB
+     4.6M people   20.8 reward 1.23 ended 1 birth 13.5% idle 37% made_nothing 1% only_took 0% gini 0.06 w_cue +0.068 b16 +0.058 23k/s peak 14.1GB
+     5.5M people   23.2 reward 1.46 ended 7 birth 14.6% idle 39% made_nothing 1% only_took 0% gini 0.07 w_cue +0.072 b16 +0.070 23k/s peak 14.1GB
+     6.5M people   26.0 reward 1.69 ended 5 birth 13.4% idle 38% made_nothing 1% only_took 0% gini 0.06 w_cue +0.073 b16 +0.087 24k/s peak 14.1GB
+     7.6M people   26.7 reward 1.86 ended 5 birth 13.6% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.073 b16 +0.088 24k/s peak 14.1GB
+     8.7M people   30.2 reward 2.14 ended 0 birth 13.3% idle 38% made_nothing 0% only_took 0% gini 0.06 w_cue +0.083 b16 +0.092 24k/s peak 14.1GB
+    10.0M people   32.8 reward 2.48 ended 3 birth 13.1% idle 38% made_nothing 0% only_took 0% gini 0.06 w_cue +0.081 b16 +0.089 25k/s peak 14.1GB
+    11.4M people   36.6 reward 2.78 ended 3 birth 13.2% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.106 b16 +0.093 25k/s peak 14.3GB
+    13.0M people   39.2 reward 3.06 ended 4 birth 12.9% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.123 b16 +0.095 25k/s peak 14.4GB
+    14.6M people   42.1 reward 3.33 ended 1 birth 12.9% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.136 b16 +0.074 26k/s peak 14.4GB
+    16.4M people   44.7 reward 3.55 ended 4 birth 12.7% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.148 b16 +0.072 26k/s peak 14.4GB
+    18.3M people   47.3 reward 3.74 ended 3 birth 12.6% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.150 b16 +0.056 26k/s peak 14.4GB
+    20.3M people   50.0 reward 3.94 ended 4 birth 12.6% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.163 b16 +0.041 27k/s peak 14.4GB
+    22.3M people   50.4 reward 4.20 ended 1 birth 12.6% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.161 b16 +0.029 27k/s peak 14.4GB
+    24.4M people   51.6 reward 4.41 ended 3 birth 12.6% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.165 b16 +0.034 27k/s peak 14.4GB
+    26.5M people   51.9 reward 4.65 ended 1 birth 12.5% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.170 b16 +0.033 27k/s peak 14.4GB
+    28.7M people   53.8 reward 4.85 ended 5 birth 12.5% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.169 b16 +0.029 28k/s peak 14.4GB
+    30.9M people   54.9 reward 5.10 ended 4 birth 12.5% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.169 b16 +0.020 28k/s peak 14.4GB
+    33.2M people   54.8 reward 5.33 ended 4 birth 12.5% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.166 b16 +0.018 28k/s peak 14.4GB
+    35.3M people   51.4 reward 5.34 ended 0 birth 12.4% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.167 b16 +0.015 28k/s peak 14.4GB
+    37.4M people   51.3 reward 5.24 ended 5 birth 12.3% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.168 b16 +0.014 28k/s peak 14.4GB
+    39.5M people   52.9 reward 5.44 ended 4 birth 12.3% idle 39% made_nothing 0% only_took 0% gini 0.06 w_cue +0.168 b16 +0.012 28k/s peak 14.4GB
+    41.7M people   53.5 reward 5.67 ended 3 birth 12.2% idle 39% made_nothing 0% only_took 0% gini 0.07 w_cue +0.168 b16 +0.012 28k/s peak 14.4GB
+
+training curve (lived M, people, reward, ended per rollout)
+     1.3M   24.8 0.58 0
+     3.1M   14.1 0.74 3
+     5.5M   23.2 1.46 7
+     8.7M   30.2 2.14 0
+    13.0M   39.2 3.06 4
+    18.3M   47.3 3.74 3
+    24.4M   51.6 4.41 3
+    30.9M   54.9 5.10 4
+    37.4M   51.3 5.24 5
+
+== trained 40M: 4000 steps ==
+people per world 48.5 (start 28), worlds ended 22, mean world life 1501
+people per world in the last quarter of the run 68.8
+mean fed staple 0.54 protein 0.57, wild plants per world 4132
+death causes {'illness': '37%', 'no staple': '31%', 'old age': '26%', 'both foods': '3%', 'other': '3%', 'no protein': '0%'} deaths 86261 mean age at death 179.0
+deaths by season {'summer': 75570, 'winter': 10691}
+by group {'farm': 35001, 'fish': 24789, 'herd': 26471}
+actions {'N': '12%', 'S': '13%', 'W': '15%', 'E': '16%', 'gather': '29%', 'work': '0%', 'plant': '0%', 'store': '0%', 'eat': '0%', 'teach': '0%', 'birth': '12%', 'take': '0%', 'watch': '0%', 'seize': '1%', 'trade': '0%', 'materials': '0%', 'give': '1%'}
+chose birth when able, by group size {'under 10': '19.8% of 270487', '10-24': '21.5% of 358919', '25+': '22.8% of 939416'}
+energy era mean 0.00 max 0
+era mean 0.00 max 0, technologies known per world 1.0, fields per world 0.0, herds per world 0.0, land held per world 5587 cells
+what each civilisation lives on (fruit, crop, fish, game, herd): {'farm': [1516409, 0, 3361, 10383, 0], 'fish': [1120684, 0, 4410, 7518, 0], 'herd': [1178815, 0, 2454, 12859, 0]}
+labour {'idle': 0.391, 'made_nothing': 0.0, 'only_took': 0.0, 'food_gini': 0.062, 'specialists': 1.0, 'raids': 623.0, 'trades': 0.0, 'cooked_share': 0.0} effect {'gather': '86%', 'work': '2%', 'plant': '0%', 'store': '0%', 'eat': '68%', 'teach': '0%', 'birth': '5%', 'take': '0%', 'watch': '43%', 'seize': '98%', 'trade': '0%', 'materials': '96%', 'give': '7%'}
+ended by map:
+   1 coast_plain_arid               2
+   2 coast_plain_cold               2
+   3 coast_plain_belts              1
+   7 inland_sea_divided_arid        5
+   9 inland_sea_basin_cold          3
+  12 islands_plain_belts            2
+  13 islands_divided_cold           2
+  15 islands_basin_arid             3
+  18 lake_divided_belts             1
+  19 lake_basin_arid                1
+
+== trained 40M, no restart: worlds still going at 25, 50, 100, 150, 200, 250 years ['100%', '95%', '93%', '89%', '88%', '85%']; median life 250 years; people in the worlds left 81.0
